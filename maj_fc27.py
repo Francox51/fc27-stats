@@ -7,6 +7,7 @@ from pathlib import Path
 from fc_clubs_api import FC27API
 
 CLUB_NAME = "Azertyteam"
+CLUB_ID = 73986
 PLATFORM = "common-gen5"
 TIMEZONE = "Europe/Paris"
 
@@ -137,7 +138,8 @@ def save_csv(rows: list, filename: Path):
 
 def main():
     api = FC27API(platform=PLATFORM, timezone=TIMEZONE)
-    club_id = api.find_club_id(CLUB_NAME)
+    club_id = CLUB_ID
+    print(f"Club ciblé : {CLUB_NAME} (ID {club_id})")
 
     existing_matches = load_json_list(MATCHS_JSON)
     seen_matches = {match_key(m) for m in existing_matches}
