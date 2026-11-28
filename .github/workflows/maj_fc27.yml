@@ -2,10 +2,6 @@ name: Mise a jour FC 27
 
 on:
   workflow_dispatch: {}
-  schedule:
-    # GitHub cron is UTC: 22 h 30 et 1 h à Paris en hiver.
-    - cron: "30 21 * * *"
-    - cron: "0 0 * * *"
 
 permissions:
   contents: write
