@@ -2038,9 +2038,9 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
 <script id="devAxesScript">
 (function(){
   const BENCH = {
-    shots:   { min: 10.8, max: 67.5, top75: 25.0, ref: 40.9, top25: 53.3, q1: 25.0, med: 41.2, q3: 53.3, label: "Tirs" },
-    passes:  { min: 65.8, max: 92.3, top75: 72.5, ref: 78.4, top25: 85.7, q1: 72.5, med: 80.0, q3: 85.7, label: "Passes" },
-    tackles: { min: 0, max: 67.9, top75: 14.3, ref: 34.0, top25: 50.0, q1: 14.3, med: 32.0, q3: 50.0, label: "Tacles" }
+    shots:   { min: 10.8, max: 67.5, top75: 25.0, top25: 53.3, q1: 25.0, med: 41.2, q3: 53.3, label: "Tirs" },
+    passes:  { min: 65.8, max: 92.3, top75: 72.5, top25: 85.7, q1: 72.5, med: 80.0, q3: 85.7, label: "Passes" },
+    tackles: { min: 0, max: 67.9, top75: 14.3, top25: 50.0, q1: 14.3, med: 32.0, q3: 50.0, label: "Tacles" }
   };
 
   function getHistories(){
@@ -2132,7 +2132,6 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
         <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold">
           <span class="text-amber-400">Top 75 : ${cfg.top75.toFixed(1)}%</span>
           <span class="text-emerald-300">Médiane : ${cfg.med.toFixed(1)}%</span>
-          <span class="text-slate-300">Moy. : ${cfg.ref.toFixed(1)}%</span>
           <span class="text-emerald-500">Top 25 : ${cfg.top25.toFixed(1)}%</span>
         </div>
 
