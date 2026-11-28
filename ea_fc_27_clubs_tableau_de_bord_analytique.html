@@ -1841,9 +1841,9 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
 <script id="devAxesScript">
 (function(){
   const BENCH = {
-    shots:   { min: 15, max: 55, top75: 30.8, ref: 42.0, top25: 51.9, q1: 30.8, med: 40.0, q3: 51.9, label: "Tirs" },
-    passes:  { min: 70, max: 90, top75: 76.5, ref: 79.7, top25: 83.5, q1: 76.5, med: 80.5, q3: 83.5, label: "Passes" },
-    tackles: { min: 10, max: 60, top75: 25.3, ref: 34.2, top25: 42.4, q1: 25.3, med: 33.8, q3: 42.4, label: "Tacles" }
+    shots:   { min: 10.8, max: 67.5, top75: 25.0, ref: 40.9, top25: 53.3, q1: 25.0, med: 41.2, q3: 53.3, label: "Tirs" },
+    passes:  { min: 65.8, max: 92.3, top75: 72.5, ref: 78.4, top25: 85.7, q1: 72.5, med: 80.0, q3: 85.7, label: "Passes" },
+    tackles: { min: 0, max: 67.9, top75: 14.3, ref: 34.0, top25: 50.0, q1: 14.3, med: 32.0, q3: 50.0, label: "Tacles" }
   };
 
   function getHistories(){
@@ -1857,28 +1857,36 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       if (byClub.length > 0) filtered = byClub;
     }
 
+    const matchOrder = new Map((Array.isArray(st.matches) ? st.matches : [])
+      .map((match, index, matches) => [String(match.id), matches.length - index]));
+    filtered.sort((a, b) =>
+      (matchOrder.get(String(a.matchId)) || 0) - (matchOrder.get(String(b.matchId)) || 0)
+    );
+
     const map = new Map();
     filtered.forEach(r => {
       const name = String(r.name).trim();
       if (!name) return;
+      const playerKey = r.playerId !== undefined && r.playerId !== null ? String(r.playerId) : name;
       const shots = Number(r.shots), goals = Number(r.goals);
       const passesMade = Number(r.passesMade), passAttempts = Number(r.passAttempts);
       const tacklesMade = Number(r.tacklesMade), tackleAttempts = Number(r.tackleAttempts);
 
-      const shotPct = (Number.isFinite(shots) && shots > 0 && Number.isFinite(goals)) ? (goals / shots) * 100 : null;
-      const passPct = (Number.isFinite(passAttempts) && passAttempts > 0 && Number.isFinite(passesMade)) ? (passesMade / passAttempts) * 100 : null;
-      const tacklePct = (Number.isFinite(tackleAttempts) && tackleAttempts > 0 && Number.isFinite(tacklesMade)) ? (tacklesMade / tackleAttempts) * 100 : null;
-
-      if (!map.has(name)) map.set(name, { name, position: r.position || "", shots: [], passes: [], tackles: [] });
-      const e = map.get(name);
-      if (shotPct !== null) e.shots.push(shotPct);
-      if (passPct !== null) e.passes.push(passPct);
-      if (tacklePct !== null) e.tackles.push(tacklePct);
+      if (!map.has(playerKey)) map.set(playerKey, { name, position: r.position || "", shots: [], passes: [], tackles: [] });
+      const e = map.get(playerKey);
+      if (Number.isFinite(shots) && shots >= 2 && Number.isFinite(goals)) e.shots.push({ made: goals, attempts: shots });
+      if (Number.isFinite(passAttempts) && passAttempts > 0 && Number.isFinite(passesMade)) e.passes.push({ made: passesMade, attempts: passAttempts });
+      if (Number.isFinite(tackleAttempts) && tackleAttempts > 0 && Number.isFinite(tacklesMade)) e.tackles.push({ made: tacklesMade, attempts: tackleAttempts });
     });
     return map;
   }
 
-  function avg(arr){ return (!arr || !arr.length) ? null : arr.reduce((a, b) => a + b, 0) / arr.length; }
+  function rate(arr){
+    if (!arr || !arr.length) return null;
+    const made = arr.reduce((sum, item) => sum + item.made, 0);
+    const attempts = arr.reduce((sum, item) => sum + item.attempts, 0);
+    return attempts > 0 ? (made / attempts) * 100 : null;
+  }
   function fmtPct(v){ return (typeof v === "number" && Number.isFinite(v)) ? v.toFixed(1) + "%" : "N/A"; }
   function fmtDelta(allV, lastV){
     if (typeof allV !== "number" || typeof lastV !== "number") return "N/A";
@@ -1888,13 +1896,28 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
 
   function gaugeHtml(metricKey, allArr, lastArr){
     const cfg = BENCH[metricKey];
-    const allV = avg(allArr), lastV = avg(lastArr);
-    const span = Math.max(1, cfg.max - cfg.min);
-    const pctPos = v => Math.max(0, Math.min(100, ((v - cfg.min) / span) * 100));
+    const allV = rate(allArr), lastV = rate(lastArr);
+    const scalePos = v => {
+      if (typeof v !== "number" || !Number.isFinite(v)) return null;
+      const stops = [
+        { value: cfg.min, position: 0 },
+        { value: cfg.q1, position: 25 },
+        { value: cfg.med, position: 50 },
+        { value: cfg.q3, position: 75 },
+        { value: cfg.max, position: 100 }
+      ];
+      if (v <= stops[0].value) return 0;
+      for (let i = 0; i < stops.length - 1; i++) {
+        const from = stops[i], to = stops[i + 1];
+        if (v <= to.value) {
+          return from.position + ((v - from.value) / (to.value - from.value)) * (to.position - from.position);
+        }
+      }
+      return 100;
+    };
 
-    const pQ1 = pctPos(cfg.q1), pMed = pctPos(cfg.med), pQ3 = pctPos(cfg.q3);
-    const allP = typeof allV === "number" ? pctPos(allV) : null;
-    const lastP = typeof lastV === "number" ? pctPos(lastV) : null;
+    const allP = scalePos(allV);
+    const lastP = scalePos(lastV);
 
     const deltaText = fmtDelta(allV, lastV);
     const deltaColor = deltaText === "N/A" ? "text-slate-400" : (lastV - allV >= 0 ? "text-emerald-300" : "text-rose-400");
@@ -1911,23 +1934,25 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
 
         <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold">
           <span class="text-amber-400">Top 75 : ${cfg.top75.toFixed(1)}%</span>
-          <span class="text-emerald-300">Moy. : ${cfg.ref.toFixed(1)}%</span>
+          <span class="text-emerald-300">Médiane : ${cfg.med.toFixed(1)}%</span>
+          <span class="text-slate-300">Moy. : ${cfg.ref.toFixed(1)}%</span>
           <span class="text-emerald-500">Top 25 : ${cfg.top25.toFixed(1)}%</span>
         </div>
 
         <div class="space-y-1.5">
           <div class="relative h-7 w-full rounded-xl overflow-visible flex border border-slate-600/70">
-            <div class="h-full bg-rose-500/70 rounded-l-xl" style="width:${pQ1}%"></div>
-            <div class="h-full bg-amber-500/75" style="width:${Math.max(0, pMed - pQ1)}%"></div>
-            <div class="h-full bg-emerald-400/75" style="width:${Math.max(0, pQ3 - pMed)}%"></div>
-            <div class="h-full bg-emerald-800/90 rounded-r-xl" style="width:${Math.max(0, 100 - pQ3)}%"></div>
+            <div class="h-full w-1/4 bg-rose-500/70 rounded-l-xl"></div>
+            <div class="h-full w-1/4 bg-amber-500/75"></div>
+            <div class="h-full w-1/4 bg-emerald-400/75"></div>
+            <div class="h-full w-1/4 bg-emerald-800/90 rounded-r-xl"></div>
             ${allP !== null ? `<div class="absolute -top-1.5 -bottom-1.5 w-1.5 -translate-x-1/2 rounded-full bg-indigo-400 border border-slate-950 shadow" style="left:${allP}%"></div>` : ""}
             ${lastP !== null ? `<div class="absolute -top-1.5 -bottom-1.5 w-1.5 -translate-x-1/2 rounded-full bg-white border border-slate-950 shadow" style="left:${lastP}%"></div>` : ""}
           </div>
           <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
-            <span>${cfg.min}%</span>
-            <span>${cfg.max}%</span>
+            <span>${fmtPct(cfg.min)}</span>
+            <span>${fmtPct(cfg.max)}</span>
           </div>
+          <div class="text-[10px] text-slate-500">Échelle relative : quartiles de largeur égale</div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -1956,7 +1981,9 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
     if (!sel || !body) return;
 
     const hist = getHistories();
-    const players = [...hist.keys()].sort((a, b) => a.localeCompare(b, "fr"));
+    const players = [...hist.keys()].sort((a, b) =>
+      hist.get(a).name.localeCompare(hist.get(b).name, "fr")
+    );
     if (!players.length) {
       sel.innerHTML = `<option value="">Aucun joueur</option>`;
       body.innerHTML = `<div class="text-sm text-slate-400">Aucune donnée joueur disponible.</div>`;
@@ -1964,13 +1991,17 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
     }
 
     const prev = sel.value;
-    sel.innerHTML = players.map(name => {
-      const pos = hist.get(name)?.position ? ` (${hist.get(name).position})` : "";
-      return `<option value="${name.replace(/"/g, "&quot;")}">${name}${pos}</option>`;
+    sel.innerHTML = players.map(playerKey => {
+      const player = hist.get(playerKey);
+      const pos = player.position ? ` (${player.position})` : "";
+      return `<option value="${playerKey.replace(/"/g, "&quot;")}">${player.name}${pos}</option>`;
     }).join("");
 
     if (prev && hist.has(prev)) sel.value = prev;
-    else if (hist.has("domo0078")) sel.value = "domo0078";
+    else {
+      const defaultPlayer = players.find(playerKey => hist.get(playerKey).name === "domo0078");
+      if (defaultPlayer) sel.value = defaultPlayer;
+    }
 
     const pData = hist.get(sel.value || players[0]);
     body.innerHTML = `
