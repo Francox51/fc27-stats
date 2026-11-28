@@ -492,5 +492,99 @@
         "Profil équilibré / standard"
       ]
     }
+  },
+  "217960939370365": {
+    "matchId": 217960939370365,
+    "club": {
+      "note_20": 9.9,
+      "tendances": [
+        "Profil équilibré / standard"
+      ]
+    },
+    "adversaire": {
+      "note_20": 10.7,
+      "tendances": [
+        "Construction propre et efficace",
+        "Jeu direct tranchant"
+      ]
+    }
+  },
+  "218206356260122": {
+    "matchId": 218206356260122,
+    "club": {
+      "note_20": 13.7,
+      "tendances": [
+        "Jeu direct tranchant"
+      ]
+    },
+    "adversaire": {
+      "note_20": 10.1,
+      "tendances": [
+        "Match subi",
+        "Stérilité offensive"
+      ]
+    }
+  },
+  "218296584640140": {
+    "matchId": 218296584640140,
+    "club": {
+      "note_20": 17.7,
+      "tendances": [
+        "Stérilité offensive"
+      ]
+    },
+    "adversaire": {
+      "note_20": 13.2,
+      "tendances": [
+        "Stérilité offensive"
+      ]
+    }
+  },
+  "218344373560030": {
+    "matchId": 218344373560030,
+    "club": {
+      "note_20": 15.3,
+      "tendances": [
+        "Construction propre et efficace",
+        "Jeu direct tranchant"
+      ]
+    },
+    "adversaire": {
+      "note_20": 9.8,
+      "tendances": [
+        "Stérilité offensive",
+        "Match disputé"
+      ]
+    }
+  },
+  "218354513630394": {
+    "matchId": 218354513630394,
+    "club": {
+      "note_20": 16.7,
+      "tendances": [
+        "Construction propre et efficace"
+      ]
+    },
+    "adversaire": {
+      "note_20": 11.4,
+      "tendances": [
+        "Stérilité offensive"
+      ]
+    }
+  },
+  "218362243120152": {
+    "matchId": 218362243120152,
+    "club": {
+      "note_20": 13.5,
+      "tendances": [
+        "Profil équilibré / standard"
+      ]
+    },
+    "adversaire": {
+      "note_20": 10.2,
+      "tendances": [
+        "Stérilité offensive"
+      ]
+    }
   }
 }

@@ -75,13 +75,14 @@
   <!-- Barre supérieure -->
   <header class="sticky top-0 z-30 border-b border-white/10 bg-pitch-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-volt to-emerald-500 text-pitch-950 shadow-lg shadow-volt/20">
-          <i data-lucide="trophy" class="h-5 w-5 stroke-[2.5]"></i>
+      <div class="flex min-w-0 items-center gap-3">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-volt/20 to-emerald-500/10 shadow-lg shadow-volt/10">
+          <img id="clubLogo" class="hidden h-full w-full object-contain p-1.5" alt="" />
+          <i id="clubLogoFallback" data-lucide="trophy" aria-hidden="true" class="h-5 w-5 text-volt"></i>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="font-display text-lg font-bold tracking-tight text-white sm:text-xl">EA FC 27 CLUBS</h1>
+            <h1 id="clubNameDisplay" class="truncate font-display text-lg font-bold tracking-tight text-white sm:text-xl">EA FC 27 CLUBS</h1>
             <span class="rounded-md bg-volt/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-volt border border-volt/30">Analytics</span>
           </div>
           <p id="clubSubtitle" class="text-xs text-slate-400">Chargement automatique de matchs_fc27.json &amp; joueurs_matchs_fc27.json...</p>
@@ -121,21 +122,14 @@
       </div>
     </div>
 
-    <!-- Zone d'importation des fichiers -->
-    <section id="importSection" class="glass-card rounded-2xl p-5 sm:p-6">
-      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-        <div>
-          <h2 class="font-display text-base font-bold text-white sm:text-lg flex items-center gap-2">
-            <i data-lucide="folder-up" class="h-5 w-5 text-volt"></i>
-            Source des données (<code class="text-xs text-volt">matchs_fc27.json</code> &amp; <code class="text-xs text-cyanfc">joueurs_matchs_fc27.json</code>)
-          </h2>
-          <p class="mt-1 text-xs text-slate-400 sm:text-sm">
-            Chargement automatique depuis <code class="rounded bg-white/5 px-1.5 py-0.5 text-slate-200">Francox51/fc27-stats</code> à l'ouverture. Tu peux aussi glisser tes fichiers locaux ici en secours.
-          </p>
-        </div>
-
-        <!-- Badges d'état des fichiers chargés -->
-        <div class="flex flex-wrap items-center gap-2">
+    <!-- Import manuel accessible en secours -->
+    <details id="importSection" class="glass-card rounded-2xl p-4 sm:p-5">
+      <summary class="flex cursor-pointer flex-wrap items-center justify-between gap-3">
+        <span class="flex items-center gap-2 text-sm font-semibold text-white">
+          <i data-lucide="folder-up" class="h-4 w-4 text-volt"></i>
+          Import manuel (dépannage)
+        </span>
+        <span class="flex flex-wrap items-center gap-2">
           <span id="statusMatches" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-pitch-900 px-3 py-1.5 text-xs text-slate-400">
             <span class="h-2 w-2 rounded-full bg-slate-600"></span>
             Matchs : démo
@@ -144,26 +138,25 @@
             <span class="h-2 w-2 rounded-full bg-slate-600"></span>
             Joueurs : démo
           </span>
-        </div>
-      </div>
-
-      <!-- Dropzone -->
+        </span>
+      </summary>
+      <p class="mt-3 text-xs text-slate-400">
+        Les données sont chargées automatiquement à l’ouverture. Si ce chargement échoue, importe ici tes fichiers JSON ou CSV ; ils resteront dans ton navigateur.
+      </p>
       <div id="dropZone" class="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-pitch-900/60 px-4 py-6 text-center transition hover:border-volt/60 hover:bg-pitch-900">
         <input id="fileInput" type="file" accept=".json,.csv" multiple class="hidden" />
         <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-volt/10 text-volt">
           <i data-lucide="upload-cloud" class="h-6 w-6"></i>
         </div>
         <p class="mt-2.5 text-sm font-semibold text-white">
-          Clique ici ou glisse <span class="text-volt">matchs_fc27.json</span> et <span class="text-cyanfc">joueurs_matchs_fc27.json</span> en import manuel
+          Clique ici ou glisse <span class="text-volt">matchs_fc27.json</span> et <span class="text-cyanfc">joueurs_matchs_fc27.json</span>
         </p>
         <p class="mt-1 text-xs text-slate-400">
-          Extraction automatique des scores, efficacité par 90 min, précision aux tirs et performances individuelles
+          L’import remplace les données affichées pour cette session seulement.
         </p>
       </div>
-
-      <!-- Zone de message / notification -->
-      <div id="toastBox" class="mt-3 hidden rounded-xl border px-4 py-2.5 text-xs font-medium"></div>
-    </section>
+    </details>
+    <div id="toastBox" class="mt-3 hidden rounded-xl border px-4 py-2.5 text-xs font-medium"></div>
 
     <!-- Contenu principal du Dashboard -->
     <div id="dashboardContent" class="space-y-6">
@@ -259,44 +252,25 @@
         </div>
       </section>
 
-      <!-- Graphiques -->
-      <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <!-- Évolution Buts Marqués vs Encaissés -->
-        <div class="glass-card rounded-2xl p-5">
-          <div class="mb-4 flex items-center justify-between">
-            <div>
-              <h3 class="font-display text-base font-bold text-white">Évolution des Scores</h3>
-              <p class="text-xs text-slate-400">Buts marqués vs buts encaissés par match (ordre chronologique)</p>
-            </div>
-            <div id="formStrip" class="flex items-center gap-1"></div>
+      <!-- Comparatif Joueurs -->
+      <section class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-base font-bold text-white">Comparatif des Joueurs</h3>
+            <p class="text-xs text-slate-400">Top 8 selon la statistique sélectionnée · valeur exacte affichée</p>
           </div>
-          <div class="relative h-64 w-full">
-            <canvas id="matchesChart"></canvas>
-          </div>
+          <select id="playerChartMetric" class="rounded-xl border border-white/10 bg-pitch-900 px-3 py-2 text-xs font-medium text-white focus:border-volt focus:outline-none">
+            <option value="gaPer90">Efficacité G+A / 90 min</option>
+            <option value="shotPct">Précision Tirs (%)</option>
+            <option value="ga">Buts + Passes D. (G+A)</option>
+            <option value="goals">Buts Marqués</option>
+            <option value="assists">Passes Décisives</option>
+            <option value="shots">Tirs Totaux</option>
+            <option value="passPct">Précision Passes (%)</option>
+            <option value="tacklesMade">Tacles Réussis</option>
+          </select>
         </div>
-
-        <!-- Comparatif Joueurs -->
-        <div class="glass-card rounded-2xl p-5">
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-display text-base font-bold text-white">Comparatif des Joueurs</h3>
-              <p class="text-xs text-slate-400">Performances cumulées, moyennes ou efficacité par 90 min</p>
-            </div>
-            <select id="playerChartMetric" class="rounded-xl border border-white/10 bg-pitch-900 px-3 py-1.5 text-xs font-medium text-white focus:border-volt focus:outline-none">
-<option value="gaPer90">Efficacité G+A / 90 min</option>
-              <option value="shotPct">Précision Tirs (%)</option>
-              <option value="ga">Buts + Passes D. (G+A)</option>
-              <option value="goals">Buts Marqués</option>
-              <option value="assists">Passes Décisives</option>
-              <option value="shots">Tirs Totaux</option>
-              <option value="passPct">Précision Passes (%)</option>
-              <option value="tacklesMade">Tacles Réussis</option>
-            </select>
-          </div>
-          <div class="relative h-64 w-full">
-            <canvas id="playersChart"></canvas>
-          </div>
-        </div>
+        <div id="playersChart"></div>
       </section>
 
       <!-- Tableau Classement & Stats des Joueurs -->
@@ -422,10 +396,6 @@
       sortDir: 'desc',
       searchQuery: '',
       posFilter: 'ALL',
-      charts: {
-        matches: null,
-        players: null,
-      },
     };
     window.state = state;
 
@@ -624,11 +594,13 @@
         if (m.clubId !== undefined && m.clubId !== null) {
           const cid = String(m.clubId);
           const name = String(m.clubName || `Club #${cid}`);
+          const crestUrl = String(m.crestUrl || m.clubCrestUrl || '');
           if (!counts.has(cid)) {
-            counts.set(cid, { id: cid, name, count: 0 });
+            counts.set(cid, { id: cid, name, crestUrl, count: 0 });
           }
           const entry = counts.get(cid);
           entry.count += 1;
+          if (!entry.crestUrl && crestUrl) entry.crestUrl = crestUrl;
           if (entry.name.startsWith('Club #') && !name.startsWith('Club #')) {
             entry.name = name;
           }
@@ -649,11 +621,13 @@
         clubIds.forEach((cid) => {
           const cObj = m.clubs ? m.clubs[cid] : null;
           const name = extractClubNameFromEntry(cid, cObj);
+          const crestUrl = String(cObj?.crestUrl || cObj?.clubCrestUrl || cObj?.logoUrl || '');
           if (!counts.has(cid)) {
-            counts.set(cid, { id: cid, name, count: 0 });
+            counts.set(cid, { id: cid, name, crestUrl, count: 0 });
           }
           const entry = counts.get(cid);
           entry.count += 1;
+          if (!entry.crestUrl && crestUrl) entry.crestUrl = crestUrl;
           if (entry.name.startsWith('Club #') && !name.startsWith('Club #')) {
             entry.name = name;
           }
@@ -1097,13 +1071,36 @@
           : `${state.matches.length} matchs et ${state.playersSummary.length} joueurs analysés`;
       }
 
+      const activeClub = state.isDemo
+        ? null
+        : state.detectedClubs.find((club) => club.id === state.selectedClubId);
+      const clubNameDisplay = document.getElementById('clubNameDisplay');
+      const clubLogo = document.getElementById('clubLogo');
+      const clubLogoFallback = document.getElementById('clubLogoFallback');
+      clubNameDisplay.textContent = activeClub?.name || 'EA FC 27 CLUBS';
+      clubLogo.onerror = () => {
+        clubLogo.classList.add('hidden');
+        clubLogoFallback.classList.remove('hidden');
+      };
+      if (activeClub?.crestUrl) {
+        clubLogo.alt = `Écusson ${activeClub.name}`;
+        clubLogo.src = activeClub.crestUrl;
+        clubLogo.classList.remove('hidden');
+        clubLogoFallback.classList.add('hidden');
+      } else {
+        clubLogo.removeAttribute('src');
+        clubLogo.alt = '';
+        clubLogo.classList.add('hidden');
+        clubLogoFallback.classList.remove('hidden');
+      }
+
       const sm = document.getElementById('statusMatches');
       const sp = document.getElementById('statusPlayers');
       sm.innerHTML = `<span class="h-2 w-2 rounded-full ${state.isDemo ? 'bg-amber-400' : 'bg-volt'}"></span> Matchs : <strong class="text-white">${state.matches.length}</strong>${state.isDemo ? ' (démo)' : ''}`;
       sp.innerHTML = `<span class="h-2 w-2 rounded-full ${state.isDemo ? 'bg-amber-400' : 'bg-cyanfc'}"></span> Joueurs : <strong class="text-white">${state.playersSummary.length}</strong>${state.isDemo ? ' (démo)' : ''}`;
 
       renderKPIs();
-      renderCharts();
+      renderPlayersChart();
       populatePositionFilter();
       renderPlayersTable();
       renderMatchesList();
@@ -1210,67 +1207,9 @@
       document.getElementById('kpiTackleAcc').textContent = tackleAcc;
       document.getElementById('kpiTackleVolume').textContent = `${totalTacklesMade} / ${totalTackleAttempts} tacles`;
 
-      const formStrip = document.getElementById('formStrip');
-      formStrip.innerHTML = '';
-      mList.slice(0, 6).forEach((m) => {
-        const span = document.createElement('span');
-        const map = {
-          W: { label: 'V', cls: 'bg-emerald-500 text-pitch-950' },
-          D: { label: 'N', cls: 'bg-amber-400 text-pitch-950' },
-          L: { label: 'D', cls: 'bg-rose-500 text-white' },
-        };
-        const cfg = map[m.outcome] || map.D;
-        span.className = `flex h-6 w-6 items-center justify-center rounded-md text-[11px] font-bold ${cfg.cls}`;
-        span.textContent = cfg.label;
-        span.title = `${m.gf}-${m.ga} vs ${m.opponentName}`;
-        formStrip.appendChild(span);
-      });
     }
 
-    // --- GRAPHIQUES ---
-    function renderCharts() {
-      const chronoMatches = [...state.matches].reverse();
-      const labels = chronoMatches.map((m, idx) => `M${idx + 1} (${m.gf}-${m.ga})`);
-      const gfData = chronoMatches.map((m) => m.gf);
-      const gaData = chronoMatches.map((m) => m.ga);
-
-      if (state.charts.matches) state.charts.matches.destroy();
-      const ctxMatches = document.getElementById('matchesChart').getContext('2d');
-      state.charts.matches = new Chart(ctxMatches, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Buts marqués',
-              data: gfData,
-              backgroundColor: '#a3e635',
-              borderRadius: 6,
-            },
-            {
-              label: 'Buts encaissés',
-              data: gaData,
-              backgroundColor: '#f43f5e',
-              borderRadius: 6,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
-          },
-          scales: {
-            x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
-            y: { beginAtZero: true, ticks: { stepSize: 1, color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          },
-        },
-      });
-
-      renderPlayersChart();
-    }
-
+    // --- COMPARATIF JOUEURS ---
     function renderPlayersChart() {
       const metric = document.getElementById('playerChartMetric').value;
       const metricConfig = {
@@ -1287,43 +1226,57 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       const topPlayers = [...state.playersSummary]
         .sort((a, b) => b[cfg.key] - a[cfg.key])
         .slice(0, 8);
+      const container = document.getElementById('playersChart');
+      if (!container) return;
+      if (!topPlayers.length) {
+        container.innerHTML = '<p class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-8 text-center text-sm text-slate-400">Aucune statistique joueur disponible.</p>';
+        return;
+      }
 
-      if (state.charts.players) state.charts.players.destroy();
-      const ctxPlayers = document.getElementById('playersChart').getContext('2d');
-      state.charts.players = new Chart(ctxPlayers, {
-        type: 'bar',
-        data: {
-          labels: topPlayers.map((p) => p.name),
-          datasets: [
-            {
-              label: cfg.label,
-              data: topPlayers.map((p) => Number(p[cfg.key].toFixed(2))),
-              backgroundColor: cfg.color,
-              borderRadius: 6,
-            },
-          ],
-        },
-        options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-          },
-          scales: {
-            x: {
-              beginAtZero: true,
-              max: cfg.max,
-              ticks: { color: '#94a3b8', font: { size: 10 } },
-              grid: { color: 'rgba(255,255,255,0.06)' },
-            },
-            y: {
-              ticks: { color: '#e2e8f0', font: { size: 11, weight: '600' } },
-              grid: { display: false },
-            },
-          },
-        },
-      });
+      const values = topPlayers.map((player) => Number(player[cfg.key]) || 0);
+      const scaleMax = cfg.max || Math.max(...values, 1);
+      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[char]);
+      const formatValue = (value) => {
+        const decimals = metric === 'gaPer90' ? 2 : (metric === 'shotPct' || metric === 'passPct' ? 1 : 0);
+        const formatted = value.toLocaleString('fr-FR', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+        if (metric === 'shotPct' || metric === 'passPct') return `${formatted}%`;
+        if (metric === 'gaPer90') return `${formatted} /90`;
+        return formatted;
+      };
+
+      container.innerHTML = `
+        <ol class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          ${topPlayers.map((player, index) => {
+            const value = Number(player[cfg.key]) || 0;
+            const width = Math.max(0, Math.min(100, (value / scaleMax) * 100));
+            const position = player.position ? escapeHtml(player.position) : 'Poste inconnu';
+            return `
+              <li class="rounded-xl border border-white/[0.08] bg-pitch-950/60 p-4 transition hover:border-white/20 hover:bg-pitch-900/80">
+                <div class="mb-3 flex items-center gap-3">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-display text-sm font-bold text-slate-300">${String(index + 1).padStart(2, '0')}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="truncate text-sm font-semibold text-white">${escapeHtml(player.name)}</div>
+                    <div class="mt-0.5 text-[11px] text-slate-500">${position}</div>
+                  </div>
+                  <span class="shrink-0 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-display text-lg font-bold text-white">${formatValue(value)}</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-white/[0.06]">
+                  <div class="h-full rounded-full transition-all duration-500" style="width:${width}%;background-color:${cfg.color}"></div>
+                </div>
+              </li>
+            `;
+          }).join('')}
+        </ol>
+      `;
     }
 
     // --- TABLEAU JOUEURS ---
@@ -1503,7 +1456,10 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
               ? trends.map((t) => `<span class="inline-block rounded border border-volt/35 bg-volt/10 px-1.5 py-0.5 text-[11px] font-semibold text-volt whitespace-nowrap">${t}</span>`).join('')
               : `<span class="text-[11px] text-slate-500">Aucune tendance</span>`;
             const trendCellHtml = `<div class="flex flex-wrap items-center gap-1.5">${noteVal}${trendBadgesHtml}</div>`;
-            return `<tr data-match-id="${m.id}" class="match-card-btn cursor-pointer transition ${sel ? 'bg-volt/15 text-white' : 'hover:bg-white/5 text-slate-200'}"><td class="px-3 py-2 text-xs text-slate-400 whitespace-nowrap">${dt}</td><td class="px-3 py-2 text-xs font-medium text-white">${m.opponentName || 'Adversaire'}</td><td class="px-3 py-2 text-center"><span class="inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${res.c}">${res.l}</span></td><td class="px-3 py-2 text-center font-display text-sm font-bold text-white whitespace-nowrap">${gf} - ${ga}</td><td class="px-3 py-2 text-center text-xs font-semibold ${diff > 0 ? 'text-emerald-400' : diff < 0 ? 'text-rose-400' : 'text-slate-400'}">${fmtDiff(diff)}</td><td class="px-3 py-2 text-left">${trendCellHtml}</td><td class="px-3 py-2 text-right">${statsHtml}</td></tr>`;
+            const dnfBadge = m.dnf
+              ? '<span title="Déconnexion sans fin de match" class="inline-block rounded border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-amber-300">DNF</span>'
+              : '';
+            return `<tr data-match-id="${m.id}" class="match-card-btn cursor-pointer transition ${sel ? 'bg-volt/15 text-white' : 'hover:bg-white/5 text-slate-200'}"><td class="px-3 py-2 text-xs text-slate-400 whitespace-nowrap">${dt}</td><td class="px-3 py-2 text-xs font-medium text-white">${m.opponentName || 'Adversaire'}</td><td class="px-3 py-2 text-center"><div class="inline-flex items-center gap-1.5"><span class="inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${res.c}">${res.l}</span>${dnfBadge}</div></td><td class="px-3 py-2 text-center font-display text-sm font-bold text-white whitespace-nowrap">${gf} - ${ga}</td><td class="px-3 py-2 text-center text-xs font-semibold ${diff > 0 ? 'text-emerald-400' : diff < 0 ? 'text-rose-400' : 'text-slate-400'}">${fmtDiff(diff)}</td><td class="px-3 py-2 text-left">${trendCellHtml}</td><td class="px-3 py-2 text-right">${statsHtml}</td></tr>`;
           }).join('')
         : `<tr><td colspan="7" class="px-3 py-4 text-center text-xs text-slate-400">Aucun match.</td></tr>`;
 
