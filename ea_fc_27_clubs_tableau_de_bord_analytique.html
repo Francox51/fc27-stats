@@ -392,6 +392,7 @@
       normalizedPlayers: [],
       playersSummary: [],
       selectedMatchId: null,
+      matchHistoryTab: null,
       sortKey: 'ga',
       sortDir: 'desc',
       searchQuery: '',
@@ -551,6 +552,7 @@
         state.detectedClubs = detectClubsInRawMatches(state.rawMatches);
         state.selectedClubId = state.detectedClubs[0]?.id || null;
         state.selectedMatchId = null;
+        state.matchHistoryTab = null;
 
         updateClubSelectorUI();
         refreshAll();
@@ -999,6 +1001,7 @@
         state.detectedClubs = detectClubsInRawMatches(state.rawMatches);
         state.selectedClubId = state.detectedClubs[0]?.id || null;
         state.selectedMatchId = null;
+        state.matchHistoryTab = null;
 
         updateClubSelectorUI();
         refreshAll();
@@ -1495,6 +1498,10 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       }
       const league = state.matches.filter((m) => (m.matchType || 'leagueMatch') === 'leagueMatch');
       const playoffs = state.matches.filter((m) => m.matchType === 'playoffMatch');
+      const selectedMatch = state.matches.find((m) => String(m.id) === String(state.selectedMatchId));
+      const activeTab = state.matchHistoryTab
+        || (selectedMatch && selectedMatch.matchType === 'playoffMatch' ? 'playoffMatch' : 'leagueMatch');
+      state.matchHistoryTab = activeTab;
       const mkOpts = (arr) => arr.map((m) => {
         const gf = Number(m.gf ?? m.goals ?? 0) || 0;
         const ga = Number(m.ga ?? 0) || 0;
@@ -1502,37 +1509,63 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
         const sel = String(m.id) === String(state.selectedMatchId) ? ' selected' : '';
         return `<option value="${m.id}"${sel}>[${lbl}] ${getMatchDateLabel(m)} — ${m.opponentName || 'Adversaire'} (${gf}-${ga})</option>`;
       }).join('');
+      const historyTabsHtml = [
+        { id: 'leagueMatch', label: 'Ligue', count: league.length, active: activeTab === 'leagueMatch', activeCls: 'border-cyanfc/35 bg-cyanfc/10 text-cyanfc' },
+        { id: 'playoffMatch', label: 'Playoffs', count: playoffs.length, active: activeTab === 'playoffMatch', activeCls: 'border-volt/35 bg-volt/10 text-volt' },
+      ].map(({ id, label, count, active, activeCls }) => `
+        <button type="button" data-match-tab="${id}" aria-pressed="${active}"
+          class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition ${active ? activeCls : 'border-white/10 bg-pitch-950/50 text-slate-400 hover:border-white/20 hover:text-white'}">
+          <span>${label}</span>
+          <span class="rounded bg-black/20 px-1.5 py-0.5 text-[10px]">${count}</span>
+        </button>
+      `).join('');
+      const activeMatches = activeTab === 'playoffMatch' ? playoffs : league;
+      const historyTableHtml = activeTab === 'playoffMatch'
+        ? renderMatchTable('Playoffs', 'PLAYOFFS', 'border-volt/30 bg-volt/15 text-volt', activeMatches)
+        : renderMatchTable('Championnat', 'LIGUE', 'border-cyanfc/30 bg-cyanfc/15 text-cyanfc', activeMatches);
 
       container.innerHTML = `
-        <div class="mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/10 bg-pitch-900/60 px-3.5 py-2.5">
+        <div class="mb-3 flex flex-col gap-3 rounded-xl border border-white/10 bg-pitch-900/60 p-3.5">
           <label for="matchSelectDropdown" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Accès rapide / matchs plus anciens (${state.matches.length})</label>
-          <select id="matchSelectDropdown" class="w-full sm:w-auto min-w-[270px] rounded-lg border border-white/15 bg-pitch-950 px-3 py-1.5 text-xs text-white focus:border-volt focus:outline-none">
+          <select id="matchSelectDropdown" class="w-full rounded-lg border border-white/15 bg-pitch-950 px-3 py-2 text-xs text-white focus:border-volt focus:outline-none">
             ${league.length ? `<optgroup label="Championnat (${league.length})">${mkOpts(league)}</optgroup>` : ''}
             ${playoffs.length ? `<optgroup label="Playoffs (${playoffs.length})">${mkOpts(playoffs)}</optgroup>` : ''}
           </select>
         </div>
-        <div class="space-y-4">
-          ${renderMatchTable('Championnat (leagueMatch)', 'LIGUE', 'border-cyanfc/30 bg-cyanfc/15 text-cyanfc', league)}
-          ${renderMatchTable('Playoffs (playoffMatch)', 'PLAYOFFS', 'border-volt/30 bg-volt/15 text-volt', playoffs)}
+        <div class="mb-3 grid grid-cols-2 gap-2" aria-label="Filtrer l'historique par compétition">
+          ${historyTabsHtml}
         </div>
+        ${historyTableHtml}
       `;
+
+      container.querySelectorAll('button[data-match-tab]').forEach((button) => {
+        button.onclick = () => {
+          const nextTab = button.dataset.matchTab;
+          const nextMatches = nextTab === 'playoffMatch' ? playoffs : league;
+          state.matchHistoryTab = nextTab;
+          if (!nextMatches.some((m) => String(m.id) === String(state.selectedMatchId)) && nextMatches.length) {
+            state.selectedMatchId = nextMatches[0].id;
+            renderMatchDetail(state.selectedMatchId);
+          }
+          renderMatchesList();
+        };
+      });
 
       const selEl = document.getElementById('matchSelectDropdown');
       if (selEl) {
         selEl.onchange = () => {
           state.selectedMatchId = selEl.value;
+          const selected = state.matches.find((m) => String(m.id) === String(state.selectedMatchId));
+          state.matchHistoryTab = selected && selected.matchType === 'playoffMatch' ? 'playoffMatch' : 'leagueMatch';
+          renderMatchesList();
           renderMatchDetail(state.selectedMatchId);
-          container.querySelectorAll('tr.match-card-btn').forEach((tr) => {
-            const active = String(tr.dataset.matchId) === String(state.selectedMatchId);
-            tr.classList.toggle('bg-volt/15', active);
-            tr.classList.toggle('text-white', active);
-          });
         };
       }
 
       container.querySelectorAll('tr.match-card-btn').forEach((tr) => {
         tr.onclick = () => {
           state.selectedMatchId = tr.dataset.matchId;
+          state.matchHistoryTab = activeTab;
           if (selEl) selEl.value = String(state.selectedMatchId);
           renderMatchDetail(state.selectedMatchId);
           container.querySelectorAll('tr.match-card-btn').forEach((row) => {
@@ -1774,6 +1807,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       state.detectedClubs = detectClubsInRawMatches(state.rawMatches);
       state.selectedClubId = '73986';
       state.selectedMatchId = 'demo_105';
+      state.matchHistoryTab = null;
       updateClubSelectorUI();
       refreshAll();
     }
@@ -1802,6 +1836,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       document.getElementById('clubSelect').addEventListener('change', (e) => {
         state.selectedClubId = e.target.value;
         state.selectedMatchId = null;
+        state.matchHistoryTab = null;
         refreshAll();
       });
 
@@ -1813,6 +1848,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       document.getElementById('btnReset').addEventListener('click', () => {
         fileInput.value = '';
         state.selectedMatchId = null;
+        state.matchHistoryTab = null;
         document.getElementById('toastBox').classList.add('hidden');
         refreshAll();
       });
