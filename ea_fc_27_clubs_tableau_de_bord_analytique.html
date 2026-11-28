@@ -1441,6 +1441,12 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             const ev = typeof getMatchEvaluationEntry === 'function' ? getMatchEvaluationEntry(m.id) : null;
             const clubEv = ev && ev.club ? ev.club : null;
             const trends = clubEv && Array.isArray(clubEv.tendances) ? clubEv.tendances : [];
+            const primaryTrend = clubEv && clubEv.tendance_principale
+              ? clubEv.tendance_principale
+              : trends[0] || null;
+            const secondaryTrends = clubEv && Array.isArray(clubEv.tendances_secondaires)
+              ? clubEv.tendances_secondaires
+              : trends.filter((trend) => trend !== primaryTrend);
             const rawNote = clubEv ? clubEv.note_20 : null;
             const numNote = rawNote !== null && rawNote !== undefined && rawNote !== '' ? Number(rawNote) : NaN;
             const hasNote = !Number.isNaN(numNote);
@@ -1452,27 +1458,32 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
                   ? 'border-cyanfc/40 bg-cyanfc/15 text-cyanfc'
                   : 'border-rose-500/40 bg-rose-500/15 text-rose-300';
             const noteVal = `<span class="inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold whitespace-nowrap ${noteBadgeCls}">${hasNote ? `${numNote.toFixed(1)}/20` : '—/20'}</span>`;
-            const trendBadgesHtml = trends.length
-              ? trends.map((t) => {
-                  const isPrimary = t === (clubEv && clubEv.tendance_principale);
-                  const cls = isPrimary
-                    ? 'border-volt/50 bg-volt/15 font-bold text-volt'
-                    : 'border-white/10 bg-white/5 text-slate-300';
-                  const prefix = isPrimary ? 'Principale · ' : '';
-                  return `<span class="inline-block rounded border px-1.5 py-0.5 text-[11px] whitespace-nowrap ${cls}">${prefix}${t}</span>`;
-                }).join('')
-              : `<span class="text-[11px] text-slate-500">Aucune tendance</span>`;
-            const trendCellHtml = `<div class="flex flex-wrap items-center gap-1.5">${noteVal}${trendBadgesHtml}</div>`;
+            const primaryTrendHtml = primaryTrend
+              ? `<span class="inline-block rounded border border-volt/50 bg-volt/15 px-1.5 py-0.5 text-[11px] font-bold text-volt">${primaryTrend}</span>`
+              : '<span class="text-slate-500">—</span>';
+            const secondaryTrendsHtml = secondaryTrends.length
+              ? secondaryTrends.map((trend) => `<span class="inline-block rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[11px] text-slate-300">${trend}</span>`).join('')
+              : '<span class="text-slate-500">—</span>';
             const dnfBadge = m.dnf
               ? '<span title="Déconnexion sans fin de match" class="inline-block rounded border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-amber-300">DNF</span>'
               : '';
-            return `<tr data-match-id="${m.id}" class="match-card-btn cursor-pointer transition ${sel ? 'bg-volt/15 text-white' : 'hover:bg-white/5 text-slate-200'}"><td class="px-3 py-2 text-xs text-slate-400 whitespace-nowrap">${dt}</td><td class="px-3 py-2 text-xs font-medium text-white">${m.opponentName || 'Adversaire'}</td><td class="px-3 py-2 text-center"><div class="inline-flex items-center gap-1.5"><span class="inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${res.c}">${res.l}</span>${dnfBadge}</div></td><td class="px-3 py-2 text-center font-display text-sm font-bold text-white whitespace-nowrap">${gf} - ${ga}</td><td class="px-3 py-2 text-center text-xs font-semibold ${diff > 0 ? 'text-emerald-400' : diff < 0 ? 'text-rose-400' : 'text-slate-400'}">${fmtDiff(diff)}</td><td class="px-3 py-2 text-left">${trendCellHtml}</td><td class="px-3 py-2 text-right">${statsHtml}</td></tr>`;
+            return `<tr data-match-id="${m.id}" class="match-card-btn cursor-pointer transition ${sel ? 'bg-volt/15 text-white' : 'hover:bg-white/5 text-slate-200'}">
+              <td class="px-3 py-2 text-xs text-slate-400 whitespace-nowrap">${dt}</td>
+              <td class="px-3 py-2 text-xs font-medium text-white">${m.opponentName || 'Adversaire'}</td>
+              <td class="px-3 py-2 text-center"><div class="inline-flex items-center gap-1.5"><span class="inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${res.c}">${res.l}</span>${dnfBadge}</div></td>
+              <td class="px-3 py-2 text-center font-display text-sm font-bold text-white whitespace-nowrap">${gf} - ${ga}</td>
+              <td class="px-3 py-2 text-center text-xs font-semibold ${diff > 0 ? 'text-emerald-400' : diff < 0 ? 'text-rose-400' : 'text-slate-400'}">${fmtDiff(diff)}</td>
+              <td class="px-3 py-2 text-left whitespace-nowrap">${primaryTrendHtml}</td>
+              <td class="px-3 py-2 text-left"><div class="flex flex-wrap gap-1.5">${secondaryTrendsHtml}</div></td>
+              <td class="px-3 py-2 text-center">${noteVal}</td>
+              <td class="px-3 py-2 text-right">${statsHtml}</td>
+            </tr>`;
           }).join('')
-        : `<tr><td colspan="7" class="px-3 py-4 text-center text-xs text-slate-400">Aucun match.</td></tr>`;
+        : `<tr><td colspan="9" class="px-3 py-4 text-center text-xs text-slate-400">Aucun match.</td></tr>`;
 
       const countNote = matches.length > 10 ? `<span class="text-[11px] text-slate-400">(10 derniers sur ${matches.length})</span>` : '';
 
-      return `<div class="rounded-xl border border-white/10 bg-pitch-900/60 overflow-hidden"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-pitch-950/60 px-3.5 py-2.5"><div class="flex flex-wrap items-center gap-2"><span class="rounded border px-2 py-0.5 text-[11px] font-bold ${badgeCls}">${badge}</span><h4 class="font-display text-sm font-bold text-white">${title}</h4>${countNote}${renderFormTrend(matches)}</div><div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-300"><span class="rounded bg-white/5 px-2 py-0.5">MJ <strong class="text-white">${s.mj}</strong></span><span class="rounded bg-emerald-500/10 px-2 py-0.5 text-emerald-300">V <strong>${s.v}</strong></span><span class="rounded bg-amber-500/10 px-2 py-0.5 text-amber-300">N <strong>${s.n}</strong></span><span class="rounded bg-rose-500/10 px-2 py-0.5 text-rose-300">D <strong>${s.d}</strong></span><span class="rounded bg-white/5 px-2 py-0.5">BP <strong class="text-white">${s.bp}</strong></span><span class="rounded bg-white/5 px-2 py-0.5">BC <strong class="text-white">${s.bc}</strong></span><span class="rounded bg-white/5 px-2 py-0.5">Diff <strong class="${s.diff > 0 ? 'text-emerald-400' : s.diff < 0 ? 'text-rose-400' : 'text-white'}">${fmtDiff(s.diff)}</strong></span></div></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead class="border-b border-white/10 bg-pitch-950/30 text-[11px] uppercase tracking-wider text-slate-400"><tr><th class="px-3 py-2">Date</th><th class="px-3 py-2">Adversaire</th><th class="px-3 py-2 text-center">Rés.</th><th class="px-3 py-2 text-center">Score</th><th class="px-3 py-2 text-center">Diff</th><th class="px-3 py-2 text-left">Tendance</th><th class="px-3 py-2 text-right">Stats match</th></tr></thead><tbody class="divide-y divide-white/5">${body}</tbody></table></div></div>`;
+      return `<div class="rounded-xl border border-white/10 bg-pitch-900/60 overflow-hidden"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-pitch-950/60 px-3.5 py-2.5"><div class="flex flex-wrap items-center gap-2"><span class="rounded border px-2 py-0.5 text-[11px] font-bold ${badgeCls}">${badge}</span><h4 class="font-display text-sm font-bold text-white">${title}</h4>${countNote}${renderFormTrend(matches)}</div><div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-300"><span class="rounded bg-white/5 px-2 py-0.5">MJ <strong class="text-white">${s.mj}</strong></span><span class="rounded bg-emerald-500/10 px-2 py-0.5 text-emerald-300">V <strong>${s.v}</strong></span><span class="rounded bg-amber-500/10 px-2 py-0.5 text-amber-300">N <strong>${s.n}</strong></span><span class="rounded bg-rose-500/10 px-2 py-0.5 text-rose-300">D <strong>${s.d}</strong></span><span class="rounded bg-white/5 px-2 py-0.5">BP <strong class="text-white">${s.bp}</strong></span><span class="rounded bg-white/5 px-2 py-0.5">BC <strong class="text-white">${s.bc}</strong></span><span class="rounded bg-white/5 px-2 py-0.5">Diff <strong class="${s.diff > 0 ? 'text-emerald-400' : s.diff < 0 ? 'text-rose-400' : 'text-white'}">${fmtDiff(s.diff)}</strong></span></div></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead class="border-b border-white/10 bg-pitch-950/30 text-[11px] uppercase tracking-wider text-slate-400"><tr><th class="px-3 py-2">Date</th><th class="px-3 py-2">Adversaire</th><th class="px-3 py-2 text-center">Rés.</th><th class="px-3 py-2 text-center">Score</th><th class="px-3 py-2 text-center">Diff</th><th class="px-3 py-2 text-left">Tendance principale</th><th class="px-3 py-2 text-left">Tendances secondaires</th><th class="px-3 py-2 text-center">Note</th><th class="px-3 py-2 text-right">Stats match</th></tr></thead><tbody class="divide-y divide-white/5">${body}</tbody></table></div></div>`;
     }
 
     function renderMatchesList() {
