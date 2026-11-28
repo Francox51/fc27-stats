@@ -700,5 +700,53 @@
     "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
     "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99060112.png",
     "season": 2
+  },
+  {
+    "matchId": 220646226900386,
+    "timestamp": "2026-11-28T22:18:20+01:00",
+    "matchType": "playoffMatch",
+    "clubId": 73986,
+    "clubName": "AZERTYTEAM",
+    "opponentId": 196277,
+    "opponentName": "Oies sauvages",
+    "goals": 2,
+    "goalsAgainst": 4,
+    "result": "loss",
+    "dnf": false,
+    "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
+    "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l689.png",
+    "season": 2
+  },
+  {
+    "matchId": 220570238620106,
+    "timestamp": "2026-11-28T22:01:35+01:00",
+    "matchType": "playoffMatch",
+    "clubId": 73986,
+    "clubName": "AZERTYTEAM",
+    "opponentId": 716217,
+    "opponentName": "AS Bellicourt",
+    "goals": 9,
+    "goalsAgainst": 1,
+    "result": "win",
+    "dnf": true,
+    "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
+    "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l111111.png",
+    "season": 2
+  },
+  {
+    "matchId": 220618146200376,
+    "timestamp": "2026-11-28T21:46:16+01:00",
+    "matchType": "playoffMatch",
+    "clubId": 73986,
+    "clubName": "AZERTYTEAM",
+    "opponentId": 1221387,
+    "opponentName": "Hasbateur fc",
+    "goals": 3,
+    "goalsAgainst": 0,
+    "result": "win",
+    "dnf": true,
+    "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
+    "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160303.png",
+    "season": 2
   }
 ]
