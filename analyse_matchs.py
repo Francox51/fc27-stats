@@ -8,6 +8,20 @@ JOUEURS_ADV_JSON = Path("adversaires_joueurs_fc27.json")
 MATCHS_JSON = Path("matchs_fc27.json")
 EVALUATIONS_JSON = Path("evaluation_matchs_fc27.json")
 
+# Médianes et intervalles interquartiles figés sur les 20 matchs événementiels
+# disponibles au calibrage initial.
+NOTE_20_BENCHMARKS = {
+    "shots": (5.144096942, 3.542836383),
+    "shots_on_target": (4.160231251, 2.570446696),
+    "goals": (4.5, 3.0),
+    "pass_accuracy": (0.7627877238, 0.07163461538),
+    "passes_completed": (14.88243591, 2.807666681),
+    "forward_passes": (10.33270451, 5.344226625),
+    "dribbles": (17.05782898, 4.522369513),
+    "defensive_actions": (1.959916837, 1.106813694),
+    "goals_against": (3.0, 2.25),
+}
+
 
 def load_json_list(path: Path) -> list[dict]:
     if not path.exists():
@@ -183,18 +197,75 @@ def stats_evenement_match(rows: list[dict]) -> dict | None:
 
     return {
         "shots": per_90(shots),
+        "shots_on_target": per_90(total("shotsOnTarget")),
         "shots_total": shots,
         "forward_passes": per_90(forward_passes),
         "high_recoveries": per_90(high_recoveries),
         "defensive_losses": per_90(defensive_losses),
         "crosses": per_90(crosses),
         "dribbles": per_90(dribbles),
+        "defensive_actions": per_90(total("interceptions") + total("tacklesWon")),
         "aggressive_actions": per_90(aggressive_actions),
+        "passes_completed": per_90(completed_passes),
         "pass_accuracy": (
             completed_passes / (completed_passes + failed_passes)
             if completed_passes + failed_passes
             else 0.0
         ),
+    }
+
+
+def _note_indicateur(value: float, benchmark: str, lower_is_better: bool = False) -> float:
+    median, interquartile_range = NOTE_20_BENCHMARKS[benchmark]
+    direction = -1 if lower_is_better else 1
+    score = 2.5 + direction * 1.5 * (value - median) / interquartile_range
+    return max(0.0, min(5.0, score))
+
+
+def _note_axe(stats: dict, indicators: list[tuple[str, float, bool]]) -> float:
+    weighted_score = sum(
+        weight * _note_indicateur(stats[key], key, lower_is_better)
+        for key, weight, lower_is_better in indicators
+    )
+    return weighted_score / sum(weight for _, weight, _ in indicators)
+
+
+def evaluer_note_collective_evenementielle(
+    rows: list[dict],
+    goals_for: int,
+    goals_against: int,
+) -> dict | None:
+    stats = stats_evenement_match(rows)
+    if stats is None:
+        return None
+
+    stats["goals"] = goals_for
+    stats["goals_against"] = goals_against
+    axes = {
+        "attaque_5": _note_axe(
+            stats,
+            [("shots", 2, False), ("shots_on_target", 2, False), ("goals", 1, False)],
+        ),
+        "construction_5": _note_axe(
+            stats,
+            [("pass_accuracy", 2.5, False), ("passes_completed", 2.5, False)],
+        ),
+        "progression_5": _note_axe(
+            stats,
+            [("forward_passes", 3, False), ("dribbles", 2, False)],
+        ),
+        "defense_5": _note_axe(
+            stats,
+            [
+                ("defensive_actions", 3.5, False),
+                ("goals_against", 1.5, True),
+            ],
+        ),
+    }
+
+    return {
+        "note_20": round(sum(axes.values()), 1),
+        "detail_notes": {name: round(score, 1) for name, score in axes.items()},
     }
 
 
@@ -330,6 +401,11 @@ def construire_evaluations_matchs(
         if match and match.get("goals") is not None and match.get("goalsAgainst") is not None:
             goals_for = _entier_fc27(match.get("goals"))
             goals_against = _entier_fc27(match.get("goalsAgainst"))
+            collective_note = evaluer_note_collective_evenementielle(
+                c_rows, goals_for, goals_against
+            )
+            if collective_note is not None:
+                entry["club"].update(collective_note)
             club_trends = classer_tendances_match(c_rows, a_rows, goals_for, goals_against)
             opponent_trends = classer_tendances_match(
                 a_rows, c_rows, goals_against, goals_for

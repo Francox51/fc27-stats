@@ -1,6 +1,10 @@
 import unittest
 
-from analyse_matchs import classer_tendances_match, construire_evaluations_matchs
+from analyse_matchs import (
+    classer_tendances_match,
+    construire_evaluations_matchs,
+    evaluer_note_collective_evenementielle,
+)
 
 
 def event_row(
@@ -12,14 +16,20 @@ def event_row(
     crosses=0,
     dribbles=0,
     aggressive_actions=0,
+    shots_off_target=0,
+    through_passes=0,
+    passes_completed=0,
+    passes_failed=0,
+    interceptions=0,
+    tackles_won=0,
 ):
     return {
         "position": "ST",
         "secondsPlayed": 5400,
         "shotsOnTarget": shots,
-        "shotsOffTarget": 0,
+        "shotsOffTarget": shots_off_target,
         "passesCompletedForward": forward_passes,
-        "throughPasses": 0,
+        "throughPasses": through_passes,
         "possessionWonAttackingThird": high_recoveries,
         "possessionLostDefensiveThird": defensive_losses,
         "passesCompletedCross": crosses,
@@ -27,8 +37,10 @@ def event_row(
         "dribblesCompleted": dribbles,
         "dangerousTackles": aggressive_actions,
         "foulsConceded": 0,
-        "passesCompleted": 0,
-        "passesFailed": 0,
+        "passesCompleted": passes_completed,
+        "passesFailed": passes_failed,
+        "interceptions": interceptions,
+        "tacklesWon": tackles_won,
     }
 
 
@@ -71,7 +83,7 @@ class MatchTrendsTests(unittest.TestCase):
 
         self.assertEqual(trends[0], "Match ouvert")
 
-    def test_existing_collective_scores_are_preserved_while_trends_update(self):
+    def test_event_match_collective_score_is_recalculated_with_new_model(self):
         existing = {
             "1": {
                 "matchId": 1,
@@ -94,10 +106,65 @@ class MatchTrendsTests(unittest.TestCase):
             existing,
         )
 
-        self.assertEqual(result["1"]["club"]["note_20"], 14.2)
+        expected = evaluer_note_collective_evenementielle(rows["1"], 2, 1)
+        self.assertEqual(result["1"]["club"]["note_20"], expected["note_20"])
         self.assertEqual(result["1"]["adversaire"]["note_20"], 9.5)
         self.assertEqual(result["1"]["club"]["tendance_principale"], "Domination maîtrisée")
         self.assertEqual(existing["1"]["club"]["tendances"], ["Ancienne tendance"])
+
+    def test_well_played_loss_can_outscore_a_poor_win(self):
+        strong_loss = evaluer_note_collective_evenementielle(
+            [
+                event_row(
+                    shots=8,
+                    shots_off_target=4,
+                    forward_passes=20,
+                    through_passes=5,
+                    dribbles=15,
+                    passes_completed=90,
+                    passes_failed=10,
+                    interceptions=10,
+                    tackles_won=20,
+                )
+            ],
+            1,
+            2,
+        )
+        poor_win = evaluer_note_collective_evenementielle(
+            [
+                event_row(
+                    shots=1,
+                    passes_completed=1,
+                    passes_failed=4,
+                )
+            ],
+            2,
+            1,
+        )
+
+        self.assertGreater(strong_loss["note_20"], poor_win["note_20"])
+        self.assertTrue(
+            all(0 <= score <= 5 for score in strong_loss["detail_notes"].values())
+        )
+
+    def test_legacy_match_without_event_data_keeps_its_existing_score(self):
+        existing = {
+            "1": {
+                "matchId": 1,
+                "club": {"note_20": 14.2},
+                "adversaire": {"note_20": 9.5},
+            }
+        }
+
+        result = construire_evaluations_matchs(
+            ["1"],
+            {"1": [{"position": "ST", "goals": 2, "shots": 4}]},
+            {"1": [{"position": "ST", "goals": 1, "shots": 2}]},
+            {"1": {"goals": 2, "goalsAgainst": 1}},
+            existing,
+        )
+
+        self.assertEqual(result["1"]["club"]["note_20"], 14.2)
 
     def test_trends_are_not_reclassified_without_a_match_result(self):
         existing = {
