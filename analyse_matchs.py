@@ -1,9 +1,12 @@
 import json
+from copy import deepcopy
 from collections import defaultdict
 from pathlib import Path
 
 JOUEURS_CLUB_JSON = Path("joueurs_matchs_fc27.json")
 JOUEURS_ADV_JSON = Path("adversaires_joueurs_fc27.json")
+MATCHS_JSON = Path("matchs_fc27.json")
+EVALUATIONS_JSON = Path("evaluation_matchs_fc27.json")
 
 
 def load_json_list(path: Path) -> list[dict]:
@@ -12,6 +15,15 @@ def load_json_list(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     return data if isinstance(data, list) else []
+
+
+def load_json_dict(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    return data if isinstance(data, dict) else {}
+
 
 def resume_controle_match(players_rows: list[dict]) -> dict:
     goals = sum(p.get("goals", 0) or 0 for p in players_rows)
@@ -142,30 +154,214 @@ def evaluer_match_20_et_8_tendances(rows: list[dict]) -> dict:
     return {"note_20": note_20, "tendances": tendances}
 
 
+def stats_evenement_match(rows: list[dict]) -> dict | None:
+    players = [
+        row for row in rows
+        if isinstance(row, dict)
+        and str(row.get("position") or "").strip().lower() != "any"
+        and "shotsOnTarget" in row
+    ]
+    minutes = sum(_entier_fc27(row.get("secondsPlayed")) for row in players) / 60
+    if not players or minutes <= 0:
+        return None
+
+    def total(field: str) -> int:
+        return sum(_entier_fc27(row.get(field)) for row in players)
+
+    shots = total("shotsOnTarget") + total("shotsOffTarget")
+    forward_passes = total("passesCompletedForward") + total("throughPasses")
+    high_recoveries = total("possessionWonAttackingThird")
+    defensive_losses = total("possessionLostDefensiveThird")
+    crosses = total("passesCompletedCross") + total("passesFailedCross")
+    dribbles = total("dribblesCompleted")
+    aggressive_actions = total("dangerousTackles") + total("foulsConceded")
+    completed_passes = total("passesCompleted")
+    failed_passes = total("passesFailed")
+
+    def per_90(value: int) -> float:
+        return value * 90 / minutes
+
+    return {
+        "shots": per_90(shots),
+        "shots_total": shots,
+        "forward_passes": per_90(forward_passes),
+        "high_recoveries": per_90(high_recoveries),
+        "defensive_losses": per_90(defensive_losses),
+        "crosses": per_90(crosses),
+        "dribbles": per_90(dribbles),
+        "aggressive_actions": per_90(aggressive_actions),
+        "pass_accuracy": (
+            completed_passes / (completed_passes + failed_passes)
+            if completed_passes + failed_passes
+            else 0.0
+        ),
+    }
+
+
+def _part_relative(value: float, opponent_value: float) -> float:
+    total = value + opponent_value
+    return value / total if total else 0.5
+
+
+def indice_domination(team: dict, opponent: dict) -> float:
+    return (
+        0.4 * _part_relative(team["shots"], opponent["shots"])
+        + 0.4 * _part_relative(team["forward_passes"], opponent["forward_passes"])
+        + 0.2 * _part_relative(team["high_recoveries"], opponent["high_recoveries"])
+    )
+
+
+def classer_tendances_match(
+    team_rows: list[dict],
+    opponent_rows: list[dict],
+    goals_for: int,
+    goals_against: int,
+) -> list[str] | None:
+    team = stats_evenement_match(team_rows)
+    opponent = stats_evenement_match(opponent_rows)
+    if team is None or opponent is None:
+        return None
+
+    dominance = indice_domination(team, opponent)
+    goal_difference = goals_for - goals_against
+
+    if dominance >= 0.58:
+        primary = "Domination maîtrisée" if goal_difference > 0 else "Domination sans finition"
+    elif dominance <= 0.45:
+        if goal_difference > 0:
+            team_conversion = goals_for / team["shots_total"] if team["shots_total"] else 0.0
+            opponent_conversion = (
+                goals_against / opponent["shots_total"] if opponent["shots_total"] else 0.0
+            )
+            if (
+                team["shots"] < opponent["shots"]
+                and team_conversion >= opponent_conversion + 0.2
+            ):
+                primary = "Réalisme en contre"
+            else:
+                primary = "Hold-up"
+        elif (
+            goal_difference == 0
+            and team["shots"] >= 3.5
+            and opponent["shots"] >= 3.5
+            and goals_for + goals_against >= 6
+        ):
+            primary = "Match ouvert"
+        else:
+            primary = "Match subi"
+    elif (
+        team["shots"] >= 3.5
+        and opponent["shots"] >= 3.5
+        and goals_for + goals_against >= 6
+    ):
+        primary = "Match ouvert"
+    elif (
+        goal_difference > 0
+        and team["high_recoveries"] >= max(0.5, opponent["high_recoveries"] + 0.25)
+    ):
+        primary = "Pressing gagnant"
+    elif abs(goal_difference) <= 1:
+        primary = "Match équilibré"
+    else:
+        primary = "Match disputé"
+
+    candidates = []
+
+    def add_secondary(label: str, value: float, opponent_value: float, minimum: float):
+        if value >= minimum and value >= max(minimum, opponent_value * 1.25):
+            strength = (value - opponent_value) / max(value, minimum)
+            candidates.append((strength, label))
+
+    add_secondary("Construction verticale", team["forward_passes"], opponent["forward_passes"], 8.0)
+    add_secondary("Jeu sur les ailes", team["crosses"], opponent["crosses"], 1.0)
+    add_secondary("Percussion en dribble", team["dribbles"], opponent["dribbles"], 10.0)
+    add_secondary("Récupération haute", team["high_recoveries"], opponent["high_recoveries"], 0.5)
+    if (
+        team["defensive_losses"] >= 0.25
+        and team["defensive_losses"] >= opponent["defensive_losses"] + 0.25
+    ):
+        strength = (
+            team["defensive_losses"] - opponent["defensive_losses"]
+        ) / max(team["defensive_losses"], 0.25)
+        candidates.append((strength, "Relance risquée"))
+    add_secondary(
+        "Défense agressive",
+        team["aggressive_actions"],
+        opponent["aggressive_actions"],
+        1.5,
+    )
+    if team["shots"] >= 3.5 and opponent["shots"] >= 3.5 and goals_for + goals_against >= 6:
+        candidates.append((1.0, "Match ouvert"))
+
+    secondary = [
+        label for _, label in sorted(candidates, reverse=True)
+        if label != primary
+    ][:2]
+    return [primary, *secondary]
+
+
 def construire_evaluations_matchs(
     tous_les_matchs: list[str],
     club_par_match: dict[str, list[dict]],
     adv_par_match: dict[str, list[dict]],
+    matchs_par_id: dict[str, dict],
+    evaluations_existantes: dict,
 ) -> dict[str, dict]:
-    evaluations = {}
+    evaluations = deepcopy(evaluations_existantes)
     for mid in tous_les_matchs:
         c_rows = club_par_match.get(mid, [])
         a_rows = adv_par_match.get(mid, [])
-        entry = {
-            "matchId": int(mid) if mid.isdigit() else mid,
-            "club": evaluer_match_20_et_8_tendances(c_rows),
-        }
+        entry = evaluations.get(mid)
+        if not isinstance(entry, dict):
+            entry = {"matchId": int(mid) if mid.isdigit() else mid}
+
+        if not isinstance(entry.get("club"), dict):
+            entry["club"] = evaluer_match_20_et_8_tendances(c_rows)
+        elif "note_20" not in entry["club"]:
+            entry["club"].update(evaluer_match_20_et_8_tendances(c_rows))
+
         if a_rows:
-            entry["adversaire"] = evaluer_match_20_et_8_tendances(a_rows)
+            if not isinstance(entry.get("adversaire"), dict):
+                entry["adversaire"] = evaluer_match_20_et_8_tendances(a_rows)
+            elif "note_20" not in entry["adversaire"]:
+                entry["adversaire"].update(evaluer_match_20_et_8_tendances(a_rows))
+
+        match = matchs_par_id.get(mid)
+        if match and match.get("goals") is not None and match.get("goalsAgainst") is not None:
+            goals_for = _entier_fc27(match.get("goals"))
+            goals_against = _entier_fc27(match.get("goalsAgainst"))
+            club_trends = classer_tendances_match(c_rows, a_rows, goals_for, goals_against)
+            opponent_trends = classer_tendances_match(
+                a_rows, c_rows, goals_against, goals_for
+            )
+        else:
+            club_trends = None
+            opponent_trends = None
+
+        if club_trends is not None:
+            entry["club"]["tendances"] = club_trends
+            entry["club"]["tendance_principale"] = club_trends[0]
+            entry["club"]["tendances_secondaires"] = club_trends[1:]
+            entry["adversaire"]["tendances"] = opponent_trends
+            entry["adversaire"]["tendance_principale"] = opponent_trends[0]
+            entry["adversaire"]["tendances_secondaires"] = opponent_trends[1:]
+
         evaluations[mid] = entry
     return evaluations
+
 
 def main():
     club_rows = load_json_list(JOUEURS_CLUB_JSON)
     adv_rows = load_json_list(JOUEURS_ADV_JSON)
+    match_rows = load_json_list(MATCHS_JSON)
 
     club_par_match = grouper_par_match(club_rows)
     adv_par_match = grouper_par_match(adv_rows)
+    matchs_par_id = {
+        str(match["matchId"]): match
+        for match in match_rows
+        if match.get("matchId") is not None
+    }
 
     tous_les_matchs = sorted(set(club_par_match.keys()) | set(adv_par_match.keys()))
 
@@ -202,10 +398,15 @@ def main():
                 f"| Note : {a_eval['note_10']}/10 ({a_eval['tendance']})"
             )
 
-
-    evaluations = construire_evaluations_matchs(tous_les_matchs, club_par_match, adv_par_match)
-    Path("evaluation_matchs_fc27.json").write_text(
-        json.dumps(evaluations, ensure_ascii=False, indent=2),
+    evaluations = construire_evaluations_matchs(
+        tous_les_matchs,
+        club_par_match,
+        adv_par_match,
+        matchs_par_id,
+        load_json_dict(EVALUATIONS_JSON),
+    )
+    EVALUATIONS_JSON.write_text(
+        json.dumps(evaluations, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 

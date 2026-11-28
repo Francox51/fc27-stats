@@ -289,14 +289,25 @@
     "club": {
       "note_20": 17.5,
       "tendances": [
-        "Construction propre et efficace",
-        "Jeu direct tranchant"
+        "Domination maîtrisée",
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Jeu sur les ailes"
       ]
     },
     "adversaire": {
       "note_20": 10.7,
       "tendances": [
-        "Jeu direct tranchant"
+        "Match subi",
+        "Relance risquée"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Relance risquée"
       ]
     }
   },
@@ -305,13 +316,27 @@
     "club": {
       "note_20": 12.9,
       "tendances": [
-        "Domination sans finition"
+        "Domination sans finition",
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Domination sans finition",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Jeu sur les ailes"
       ]
     },
     "adversaire": {
       "note_20": 7.1,
       "tendances": [
-        "Profil équilibré / standard"
+        "Réalisme en contre",
+        "Relance risquée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Réalisme en contre",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Construction verticale"
       ]
     }
   },
@@ -320,13 +345,22 @@
     "club": {
       "note_20": 14.3,
       "tendances": [
-        "Jeu direct tranchant"
-      ]
+        "Match ouvert"
+      ],
+      "tendance_principale": "Match ouvert",
+      "tendances_secondaires": []
     },
     "adversaire": {
       "note_20": 15.0,
       "tendances": [
-        "Profil équilibré / standard"
+        "Domination sans finition",
+        "Récupération haute",
+        "Match ouvert"
+      ],
+      "tendance_principale": "Domination sans finition",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Match ouvert"
       ]
     }
   },
@@ -335,14 +369,23 @@
     "club": {
       "note_20": 10.7,
       "tendances": [
-        "Jeu direct tranchant"
+        "Domination maîtrisée",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Jeu sur les ailes"
       ]
     },
     "adversaire": {
       "note_20": 5.9,
       "tendances": [
         "Match subi",
-        "Stérilité offensive"
+        "Relance risquée"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Relance risquée"
       ]
     }
   },
@@ -351,13 +394,25 @@
     "club": {
       "note_20": 10.3,
       "tendances": [
-        "Stérilité offensive"
+        "Hold-up",
+        "Relance risquée"
+      ],
+      "tendance_principale": "Hold-up",
+      "tendances_secondaires": [
+        "Relance risquée"
       ]
     },
     "adversaire": {
       "note_20": 12.1,
       "tendances": [
-        "Stérilité offensive"
+        "Match équilibré",
+        "Construction verticale",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Match équilibré",
+      "tendances_secondaires": [
+        "Construction verticale",
+        "Percussion en dribble"
       ]
     }
   },
@@ -366,14 +421,22 @@
     "club": {
       "note_20": 12.0,
       "tendances": [
-        "Stérilité offensive"
-      ]
+        "Match disputé"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": []
     },
     "adversaire": {
       "note_20": 2.6,
       "tendances": [
         "Match subi",
-        "Stérilité offensive"
+        "Jeu sur les ailes",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Jeu sur les ailes",
+        "Percussion en dribble"
       ]
     }
   },
@@ -382,13 +445,27 @@
     "club": {
       "note_20": 11.4,
       "tendances": [
-        "Stérilité offensive"
+        "Domination sans finition",
+        "Récupération haute",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Domination sans finition",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Défense agressive"
       ]
     },
     "adversaire": {
       "note_20": 10.8,
       "tendances": [
-        "Stérilité offensive"
+        "Réalisme en contre",
+        "Relance risquée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Réalisme en contre",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Construction verticale"
       ]
     }
   },
@@ -397,15 +474,23 @@
     "club": {
       "note_20": 15.9,
       "tendances": [
-        "Construction propre et efficace"
+        "Domination maîtrisée",
+        "Jeu sur les ailes",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Jeu sur les ailes",
+        "Construction verticale"
       ]
     },
     "adversaire": {
       "note_20": 7.3,
       "tendances": [
-        "Match subi",
-        "Stérilité offensive"
-      ]
+        "Match subi"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": []
     }
   },
   "214588078680137": {
@@ -413,13 +498,25 @@
     "club": {
       "note_20": 11.7,
       "tendances": [
-        "Jeu direct tranchant"
+        "Match subi",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Défense agressive"
       ]
     },
     "adversaire": {
       "note_20": 11.6,
       "tendances": [
-        "Profil équilibré / standard"
+        "Domination sans finition",
+        "Construction verticale",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Domination sans finition",
+      "tendances_secondaires": [
+        "Construction verticale",
+        "Percussion en dribble"
       ]
     }
   },
@@ -428,13 +525,22 @@
     "club": {
       "note_20": 14.2,
       "tendances": [
-        "Stérilité offensive"
-      ]
+        "Domination maîtrisée"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": []
     },
     "adversaire": {
       "note_20": 11.6,
       "tendances": [
-        "Stérilité offensive"
+        "Match subi",
+        "Relance risquée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Construction verticale"
       ]
     }
   },
@@ -443,7 +549,22 @@
     "club": {
       "note_20": 8.8,
       "tendances": [
-        "Profil équilibré / standard"
+        "Match subi"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": []
+    },
+    "adversaire": {
+      "note_20": 11.8,
+      "tendances": [
+        "Domination maîtrisée",
+        "Récupération haute",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Défense agressive"
       ]
     }
   },
@@ -452,8 +573,25 @@
     "club": {
       "note_20": 16.2,
       "tendances": [
-        "Jeu direct tranchant",
-        "Profil équilibré / standard"
+        "Match disputé",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Défense agressive"
+      ]
+    },
+    "adversaire": {
+      "note_20": 9.0,
+      "tendances": [
+        "Match subi",
+        "Relance risquée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Construction verticale"
       ]
     }
   },
@@ -462,7 +600,25 @@
     "club": {
       "note_20": 9.9,
       "tendances": [
-        "Profil équilibré / standard"
+        "Match équilibré",
+        "Percussion en dribble",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match équilibré",
+      "tendances_secondaires": [
+        "Percussion en dribble",
+        "Construction verticale"
+      ]
+    },
+    "adversaire": {
+      "note_20": 8.2,
+      "tendances": [
+        "Match équilibré",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match équilibré",
+      "tendances_secondaires": [
+        "Défense agressive"
       ]
     }
   },
@@ -471,7 +627,20 @@
     "club": {
       "note_20": 8.8,
       "tendances": [
-        "Profil équilibré / standard"
+        "Match disputé"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": []
+    },
+    "adversaire": {
+      "note_20": 15.0,
+      "tendances": [
+        "Match disputé",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Percussion en dribble"
       ]
     }
   },
@@ -482,6 +651,12 @@
       "tendances": [
         "Profil équilibré / standard"
       ]
+    },
+    "adversaire": {
+      "note_20": 11.2,
+      "tendances": [
+        "Jeu direct tranchant"
+      ]
     }
   },
   "215874894590395": {
@@ -491,6 +666,12 @@
       "tendances": [
         "Profil équilibré / standard"
       ]
+    },
+    "adversaire": {
+      "note_20": 9.4,
+      "tendances": [
+        "Jeu direct tranchant"
+      ]
     }
   },
   "217960939370365": {
@@ -498,14 +679,25 @@
     "club": {
       "note_20": 9.9,
       "tendances": [
-        "Profil équilibré / standard"
+        "Match disputé",
+        "Récupération haute",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Défense agressive"
       ]
     },
     "adversaire": {
       "note_20": 10.7,
       "tendances": [
-        "Construction propre et efficace",
-        "Jeu direct tranchant"
+        "Match disputé",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Construction verticale"
       ]
     }
   },
@@ -514,14 +706,25 @@
     "club": {
       "note_20": 13.7,
       "tendances": [
-        "Jeu direct tranchant"
+        "Réalisme en contre",
+        "Relance risquée"
+      ],
+      "tendance_principale": "Réalisme en contre",
+      "tendances_secondaires": [
+        "Relance risquée"
       ]
     },
     "adversaire": {
       "note_20": 10.1,
       "tendances": [
-        "Match subi",
-        "Stérilité offensive"
+        "Match disputé",
+        "Défense agressive",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Défense agressive",
+        "Construction verticale"
       ]
     }
   },
@@ -530,13 +733,23 @@
     "club": {
       "note_20": 17.7,
       "tendances": [
-        "Stérilité offensive"
+        "Domination maîtrisée",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Percussion en dribble"
       ]
     },
     "adversaire": {
       "note_20": 13.2,
       "tendances": [
-        "Stérilité offensive"
+        "Match subi",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Construction verticale"
       ]
     }
   },
@@ -545,16 +758,23 @@
     "club": {
       "note_20": 15.3,
       "tendances": [
-        "Construction propre et efficace",
-        "Jeu direct tranchant"
+        "Domination maîtrisée",
+        "Jeu sur les ailes",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Jeu sur les ailes",
+        "Défense agressive"
       ]
     },
     "adversaire": {
       "note_20": 9.8,
       "tendances": [
-        "Stérilité offensive",
-        "Match disputé"
-      ]
+        "Match subi"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": []
     }
   },
   "218354513630394": {
@@ -562,13 +782,25 @@
     "club": {
       "note_20": 16.7,
       "tendances": [
-        "Construction propre et efficace"
+        "Domination maîtrisée",
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Jeu sur les ailes"
       ]
     },
     "adversaire": {
       "note_20": 11.4,
       "tendances": [
-        "Stérilité offensive"
+        "Match subi",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Défense agressive"
       ]
     }
   },
@@ -577,13 +809,25 @@
     "club": {
       "note_20": 13.5,
       "tendances": [
-        "Profil équilibré / standard"
+        "Domination maîtrisée",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Jeu sur les ailes"
       ]
     },
     "adversaire": {
       "note_20": 10.2,
       "tendances": [
-        "Stérilité offensive"
+        "Match subi",
+        "Relance risquée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Construction verticale"
       ]
     }
   }

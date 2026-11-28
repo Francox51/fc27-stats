@@ -28,11 +28,14 @@ jobs:
       - name: Executer la mise a jour sans doublons
         run: python maj_fc27.py
 
+      - name: Calculer les tendances et evaluations
+        run: python analyse_matchs.py
+
       - name: Commit et push des donnees mises a jour
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add matchs_fc27.json joueurs_matchs_fc27.json adversaires_joueurs_fc27.json matchs_fc27.csv joueurs_matchs_fc27.csv adversaires_joueurs_fc27.csv
+          git add matchs_fc27.json joueurs_matchs_fc27.json adversaires_joueurs_fc27.json matchs_fc27.csv joueurs_matchs_fc27.csv adversaires_joueurs_fc27.csv evaluation_matchs_fc27.json
           if git diff --staged --quiet; then
             echo "Aucun nouveau match a enregistrer."
           else
