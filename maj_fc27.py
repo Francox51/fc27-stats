@@ -55,8 +55,33 @@ def match_key(match: dict) -> str:
 
 
 def player_row_key(row: dict) -> str:
+    identity_fields = ("matchId", "clubId", "playerId")
+    if all(row.get(field) not in (None, "") for field in identity_fields):
+        return json.dumps([str(row[field]) for field in identity_fields])
     raw = json.dumps(row, sort_keys=True, ensure_ascii=False, default=serialize_value)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def upsert_player_row(rows: list, row_indexes: dict, row: dict) -> str:
+    key = player_row_key(row)
+    existing_index = row_indexes.get(key)
+    if existing_index is None:
+        row_indexes[key] = len(rows)
+        rows.append(row)
+        return "added"
+
+    existing_row = rows[existing_index]
+    changed = any(existing_row.get(field) != value for field, value in row.items())
+    existing_row.update(row)
+    return "updated" if changed else "unchanged"
+
+
+def merge_player_rows(rows: list) -> tuple[list, dict]:
+    merged_rows = []
+    row_indexes = {}
+    for row in rows:
+        upsert_player_row(merged_rows, row_indexes, row)
+    return merged_rows, row_indexes
 
 
 def parse_match_date(match: dict) -> date | None:
@@ -118,13 +143,15 @@ def main():
     seen_matches = {match_key(m) for m in existing_matches}
     added_matches = 0
 
-    existing_players = load_json_list(JOUEURS_JSON)
-    seen_players = {player_row_key(p) for p in existing_players}
+    existing_players, player_indexes = merge_player_rows(load_json_list(JOUEURS_JSON))
     added_players = 0
+    updated_players = 0
 
-    existing_opp_players = load_json_list(ADVERSAIRES_JOUEURS_JSON)
-    seen_opp_players = {player_row_key(p) for p in existing_opp_players}
+    existing_opp_players, opp_player_indexes = merge_player_rows(
+        load_json_list(ADVERSAIRES_JOUEURS_JSON)
+    )
     added_opp_players = 0
+    updated_opp_players = 0
 
     club_id_str = str(club_id)
     match_season_map = {}
@@ -146,7 +173,13 @@ def main():
                 seen_matches.add(mk)
                 added_matches += 1
 
-        raw_players = api.get_match_players(club_id, match_type=match_type, count=10, both_teams=True) or []
+        raw_players = api.get_match_players(
+            club_id,
+            match_type=match_type,
+            count=10,
+            both_teams=True,
+            include_events=True,
+        ) or []
         print(f"[{match_type}] Lignes joueurs reçues (both_teams=True) : {len(raw_players)}")
         clubs_vus = {str(p.get("clubId")) for p in raw_players}
         print(f"[{match_type}] ClubIds présents : {clubs_vus}")
@@ -157,17 +190,18 @@ def main():
             p["matchType"] = p.get("matchType") or m_type
             p["season"] = m_season
 
-            pk = player_row_key(p)
             if str(p.get("clubId")) == club_id_str:
-                if pk not in seen_players:
-                    existing_players.append(p)
-                    seen_players.add(pk)
+                result = upsert_player_row(existing_players, player_indexes, p)
+                if result == "added":
                     added_players += 1
+                elif result == "updated":
+                    updated_players += 1
             else:
-                if pk not in seen_opp_players:
-                    existing_opp_players.append(p)
-                    seen_opp_players.add(pk)
+                result = upsert_player_row(existing_opp_players, opp_player_indexes, p)
+                if result == "added":
                     added_opp_players += 1
+                elif result == "updated":
+                    updated_opp_players += 1
 
     with open(MATCHS_JSON, "w", encoding="utf-8") as f:
         json.dump(existing_matches, f, indent=2, ensure_ascii=False, default=serialize_value)
@@ -183,8 +217,14 @@ def main():
     save_csv(existing_opp_players, ADVERSAIRES_JOUEURS_CSV)
 
     print(f"Nouveaux matchs ajoutés : {added_matches} (total : {len(existing_matches)})")
-    print(f"Nouvelles lignes joueurs club ajoutées : {added_players} (total : {len(existing_players)})")
-    print(f"Nouvelles lignes joueurs adverses ajoutées : {added_opp_players} (total : {len(existing_opp_players)})")
+    print(
+        f"Lignes joueurs club ajoutées/mises à jour : {added_players}/{updated_players} "
+        f"(total : {len(existing_players)})"
+    )
+    print(
+        f"Lignes joueurs adverses ajoutées/mises à jour : "
+        f"{added_opp_players}/{updated_opp_players} (total : {len(existing_opp_players)})"
+    )
 
 
 if __name__ == "__main__":
