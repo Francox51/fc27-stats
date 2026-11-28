@@ -158,6 +158,20 @@
     </details>
     <div id="toastBox" class="mt-3 hidden rounded-xl border px-4 py-2.5 text-xs font-medium"></div>
 
+    <section class="glass-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between" aria-live="polite">
+      <div class="flex min-w-0 items-start gap-3">
+        <i data-lucide="database" aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0 text-cyanfc"></i>
+        <div class="min-w-0">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Fraîcheur des données</h2>
+          <p id="dataFreshnessText" class="mt-1 text-xs text-slate-400">Chargement des données…</p>
+        </div>
+      </div>
+      <a id="manualUpdateLink" class="hidden shrink-0 rounded-lg border border-cyanfc/30 bg-cyanfc/10 px-3 py-2 text-center text-xs font-semibold text-cyanfc transition hover:bg-cyanfc/20"
+        href="https://github.com/Francox51/fc27-stats/actions/workflows/maj_fc27.yml" target="_blank" rel="noopener noreferrer">
+        Actualiser via GitHub Actions
+      </a>
+    </section>
+
     <!-- Contenu principal du Dashboard -->
     <div id="dashboardContent" class="space-y-6">
 
@@ -222,7 +236,8 @@
             <span class="text-xs font-medium text-slate-400 whitespace-nowrap">/20</span>
             <span id="kpiClubDiff20" title="Écart par rapport au repère neutre de 10/20" class="rounded bg-white/5 px-1.5 py-0.5 text-[11px] font-semibold text-slate-400 whitespace-nowrap">—</span>
           </div>
-          <p id="kpiClubLast10" class="mt-2.5 text-[11px] leading-snug text-slate-400">10 derniers : <strong class="text-slate-200">—/20</strong> (—)</p>
+          <p id="kpiClubCoverage" class="mt-2.5 text-[11px] leading-snug text-slate-400">—/— matchs notés</p>
+          <p id="kpiClubLast10" class="mt-1 text-[11px] leading-snug text-slate-400">10 dernières notes : <strong class="text-slate-200">—/20</strong> (—)</p>
         </div>
 
         <!-- 5. Précision des passes -->
@@ -274,7 +289,7 @@
       </section>
 
       <!-- Tableau Classement & Stats des Joueurs -->
-      <section id="devAxesCard" class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><div class="flex items-center justify-between border-b border-slate-800 pb-3"><h2 class="text-lg font-bold text-white">Axes de développement individuels</h2><select id="devAxisPlayerSelect" class="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-sm text-white"></select></div><div id="devAxesBody" class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2"></div></section>
+      <section id="devAxesCard" class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3"><h2 class="text-lg font-bold text-white">Axes de développement individuels</h2><select id="devAxisPlayerSelect" class="max-w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-sm text-white"></select></div><div id="devAxesBody" class="mt-4"></div></section>
 <section class="glass-card rounded-2xl p-5">
         <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
@@ -1051,6 +1066,35 @@
       }
     }
 
+    function renderDataFreshness() {
+      const freshnessText = document.getElementById('dataFreshnessText');
+      const updateLink = document.getElementById('manualUpdateLink');
+      if (state.isDemo) {
+        freshnessText.textContent = 'Données de démonstration actives — aucune donnée réelle chargée.';
+        updateLink.classList.add('hidden');
+        return;
+      }
+
+      updateLink.classList.remove('hidden');
+      const latestMatch = state.matches.reduce(
+        (latest, match) => (match.ts > (latest?.ts || 0) ? match : latest),
+        null
+      );
+      if (!latestMatch || !latestMatch.ts) {
+        freshnessText.textContent = `${state.matches.length} matchs chargés · date du dernier match inconnue.`;
+        return;
+      }
+
+      const latestDate = new Date(latestMatch.ts).toLocaleString('fr-FR', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      freshnessText.textContent = `${state.matches.length} matchs chargés · dernier match enregistré : ${latestDate}. La date affichée est celle du match, pas celle de la synchronisation.`;
+    }
+
     function refreshAll() {
       parseMatchesAndPlayers();
 
@@ -1073,6 +1117,7 @@
           ? `${activeClub.name} (ID ${activeClub.id}) • ${state.matches.length} matchs • ${state.playersSummary.length} joueurs`
           : `${state.matches.length} matchs et ${state.playersSummary.length} joueurs analysés`;
       }
+      renderDataFreshness();
 
       const activeClub = state.isDemo
         ? null
@@ -1151,32 +1196,27 @@
 
       const ratedPlayers = state.playersSummary.filter((p) => p.avgRating > 0);
       const REF_20 = 10.0;
-      const evalObj = (typeof window !== 'undefined' && window.EVALUATIONS_FC27) ? window.EVALUATIONS_FC27 : null;
-      let all20 = [];
-      if (evalObj && typeof evalObj === 'object') {
-        for (const v of Object.values(evalObj)) {
-          const n = v && v.club && typeof v.club.note_20 === 'number' ? v.club.note_20 : null;
-          if (n !== null) all20.push(n);
-        }
-      }
+      const ratedMatches = mList
+        .map((match) => {
+          const evaluation = getMatchEvaluationEntry(match.id);
+          const note = evaluation && evaluation.club ? evaluation.club.note_20 : null;
+          return typeof note === 'number' && Number.isFinite(note) ? { match, note } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => (b.match.ts || 0) - (a.match.ts || 0));
+      const all20 = ratedMatches.map(({ note }) => note);
       const avgAll20 = all20.length > 0 ? (all20.reduce((a, b) => a + b, 0) / all20.length) : null;
       const diffAll20 = avgAll20 === null ? null : avgAll20 - REF_20;
 
-      const ordered20 = [];
-      for (const m of mList) {
-        const mid = String(m.matchId || m.id || '');
-        const n = evalObj && evalObj[mid] && evalObj[mid].club && typeof evalObj[mid].club.note_20 === 'number'
-          ? evalObj[mid].club.note_20
-          : null;
-        if (n !== null) ordered20.push(n);
-      }
-      const last10List = ordered20.length >= 10 ? ordered20.slice(-10) : ordered20;
+      const last10List = ratedMatches.slice(0, 10).map(({ note }) => note);
       const avg10_20 = last10List.length > 0 ? (last10List.reduce((a, b) => a + b, 0) / last10List.length) : null;
       const diff10_20 = avg10_20 === null ? null : avg10_20 - REF_20;
 
       const elAvg20 = document.getElementById('kpiClubAvg20');
       const elDiff20 = document.getElementById('kpiClubDiff20');
       const elLast10 = document.getElementById('kpiClubLast10');
+      const elCoverage = document.getElementById('kpiClubCoverage');
+      if (elCoverage) elCoverage.textContent = `${ratedMatches.length}/${total} matchs notés`;
       if (elAvg20) elAvg20.textContent = avgAll20 === null ? '—' : avgAll20.toFixed(2);
       if (elDiff20) {
         if (diffAll20 === null) {
@@ -1192,10 +1232,10 @@
       }
       if (elLast10) {
         if (avg10_20 === null) {
-          elLast10.innerHTML = '10 derniers : <strong class="text-slate-200">—/20</strong> (—)';
+          elLast10.innerHTML = 'Dernières notes : <strong class="text-slate-200">—/20</strong> (—)';
         } else {
           const s10 = diff10_20 >= 0 ? '+' : '';
-          elLast10.innerHTML = `10 derniers : <strong class="text-slate-200">${avg10_20.toFixed(2)}/20</strong> (${s10}${diff10_20.toFixed(2)})`;
+          elLast10.innerHTML = `Moy. ${last10List.length} dernière${last10List.length > 1 ? 's' : ''} note${last10List.length > 1 ? 's' : ''} : <strong class="text-slate-200">${avg10_20.toFixed(2)}/20</strong> (${s10}${diff10_20.toFixed(2)})`;
         }
       }
 
@@ -1664,6 +1704,43 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       const secondary = evaluation && Array.isArray(evaluation.tendances_secondaires)
         ? evaluation.tendances_secondaires
         : trends.filter((trend) => trend !== primary);
+      const axisLabels = [
+        { key: 'attaque_5', label: 'Attaque' },
+        { key: 'construction_5', label: 'Construction' },
+        { key: 'progression_5', label: 'Progression' },
+        { key: 'defense_5', label: 'Défense' },
+      ];
+      const detailNotes = evaluation && evaluation.detail_notes && typeof evaluation.detail_notes === 'object'
+        ? evaluation.detail_notes
+        : null;
+      const availableAxes = detailNotes
+        ? axisLabels.filter(({ key }) => Number.isFinite(detailNotes[key]))
+        : [];
+      const noteBreakdownHtml = availableAxes.length
+        ? `
+          <div class="mt-3 border-t border-white/5 pt-2.5">
+            <p class="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Détail de la note (/20)</p>
+            <dl class="grid grid-cols-2 gap-x-3 gap-y-2">
+              ${availableAxes.map(({ key, label }) => {
+                const score = Math.max(0, Math.min(5, detailNotes[key]));
+                return `
+                  <div>
+                    <div class="mb-1 flex items-center justify-between gap-2 text-[10px]">
+                      <dt class="text-slate-400">${label}</dt>
+                      <dd class="font-semibold text-slate-200">${score.toFixed(1)}/5</dd>
+                    </div>
+                    <div class="h-1.5 overflow-hidden rounded-full bg-white/10">
+                      <div class="h-full rounded-full bg-cyanfc" style="width:${(score / 5) * 100}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </dl>
+          </div>
+        `
+        : evaluation && typeof evaluation.note_20 === 'number'
+          ? '<p class="mt-2 text-[10px] text-slate-500">Détail des axes indisponible pour ce match.</p>'
+          : '<p class="mt-2 text-[10px] text-slate-500">Pas de note disponible avec le barème actuel pour ce match.</p>';
       const primaryHtml = primary
         ? `<span class="inline-flex rounded-lg border border-volt/40 bg-volt/10 px-2.5 py-1 text-xs font-bold text-volt">${primary}</span>`
         : '<span class="text-xs text-slate-500">Pas de tendance disponible</span>';
@@ -1685,6 +1762,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             <p class="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Secondaires</p>
             <div class="flex flex-wrap gap-1.5">${secondaryHtml}</div>
           </div>
+          ${noteBreakdownHtml}
         </article>
       `;
     }
@@ -1716,7 +1794,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
         <section id="matchEvalBlock" class="rounded-xl border border-white/10 bg-pitch-950/70 p-3.5">
           <div class="mb-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Lecture du match</h4>
-            <p class="mt-0.5 text-[11px] text-slate-500">Tendance principale, nuances et note des deux équipes</p>
+            <p class="mt-0.5 text-[11px] text-slate-500">Tendances et détail de la note collective sur 20</p>
           </div>
           <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             ${renderEvaluationTeam(match.myClubName || 'Club', clubEval)}
@@ -2042,7 +2120,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
     const deltaColor = deltaText === "N/A" ? "text-slate-400" : (lastV - allV >= 0 ? "text-emerald-300" : "text-rose-400");
 
     return `
-      <div class="w-[345px] min-h-[325px] shrink-0 rounded-2xl border border-slate-700 bg-slate-900/90 p-5 flex flex-col justify-between gap-4">
+      <div class="w-full min-w-0 min-h-[325px] rounded-2xl border border-slate-700 bg-slate-900/90 p-4 sm:p-5 flex flex-col justify-between gap-4">
         <div class="flex items-start justify-between gap-3">
           <div class="text-lg font-bold text-white">${cfg.label}</div>
           <div class="text-right">
@@ -2124,7 +2202,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
 
     const pData = hist.get(sel.value || players[0]);
     body.innerHTML = `
-      <div class="flex flex-nowrap items-start gap-5 w-fit">
+      <div class="grid w-full min-w-0 grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
         ${gaugeHtml("shots", pData.shots, pData.shots.slice(-10))}
         ${gaugeHtml("passes", pData.passes, pData.passes.slice(-10))}
         ${gaugeHtml("tackles", pData.tackles, pData.tackles.slice(-10))}
