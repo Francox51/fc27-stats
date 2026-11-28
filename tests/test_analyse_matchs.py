@@ -108,7 +108,7 @@ class MatchTrendsTests(unittest.TestCase):
 
         expected = evaluer_note_collective_evenementielle(rows["1"], 2, 1)
         self.assertEqual(result["1"]["club"]["note_20"], expected["note_20"])
-        self.assertEqual(result["1"]["adversaire"]["note_20"], 9.5)
+        self.assertNotIn("note_20", result["1"]["adversaire"])
         self.assertEqual(result["1"]["club"]["tendance_principale"], "Domination maîtrisée")
         self.assertEqual(existing["1"]["club"]["tendances"], ["Ancienne tendance"])
 
@@ -147,7 +147,7 @@ class MatchTrendsTests(unittest.TestCase):
             all(0 <= score <= 5 for score in strong_loss["detail_notes"].values())
         )
 
-    def test_legacy_match_without_event_data_keeps_its_existing_score(self):
+    def test_legacy_match_without_event_data_drops_its_old_score(self):
         existing = {
             "1": {
                 "matchId": 1,
@@ -164,7 +164,8 @@ class MatchTrendsTests(unittest.TestCase):
             existing,
         )
 
-        self.assertEqual(result["1"]["club"]["note_20"], 14.2)
+        self.assertNotIn("note_20", result["1"]["club"])
+        self.assertNotIn("note_20", result["1"]["adversaire"])
 
     def test_trends_are_not_reclassified_without_a_match_result(self):
         existing = {
@@ -184,7 +185,7 @@ class MatchTrendsTests(unittest.TestCase):
         )
 
         self.assertEqual(result["1"]["club"]["tendances"], ["Ancienne tendance"])
-        self.assertEqual(result["1"]["club"]["note_20"], 14.2)
+        self.assertNotIn("note_20", result["1"]["club"])
 
 
 if __name__ == "__main__":
