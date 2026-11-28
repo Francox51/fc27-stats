@@ -325,7 +325,7 @@
       <!-- Historique des Matchs & Feuille de match -->
       <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- Liste des matchs -->
-        <div class="glass-card rounded-2xl p-5 lg:col-span-8">
+        <div class="glass-card rounded-2xl p-5 lg:col-span-7">
           <div class="mb-4 flex items-center justify-between">
             <div>
               <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
@@ -340,7 +340,7 @@
         </div>
 
         <!-- Détail du match sélectionné -->
-        <div class="glass-card rounded-2xl p-5 lg:col-span-4">
+        <div class="glass-card rounded-2xl p-5 lg:col-span-5">
           <div class="mb-4 flex items-center justify-between">
             <div>
               <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
@@ -1560,18 +1560,37 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       return `<span class="rounded border px-2 py-0.5 text-[11px] font-bold ${cls}">${label} : ${num.toFixed(1)}/20</span>`;
     }
 
-    function renderTrendBadges(trends, primaryTrend = null) {
-      if (!Array.isArray(trends) || trends.length === 0) {
-        return `<span class="text-[11px] text-slate-500">Aucune tendance</span>`;
-      }
-      return trends.map((t) => {
-        const isPrimary = t === primaryTrend;
-        const cls = isPrimary
-          ? 'border-volt/50 bg-volt/15 font-bold text-volt'
-          : 'border-white/10 bg-white/5 text-slate-300';
-        const prefix = isPrimary ? 'Principale · ' : '';
-        return `<span class="rounded border px-2 py-0.5 text-[11px] ${cls}">${prefix}${t}</span>`;
-      }).join('');
+    function renderEvaluationTeam(name, evaluation) {
+      const trends = evaluation && Array.isArray(evaluation.tendances) ? evaluation.tendances : [];
+      const primary = evaluation && evaluation.tendance_principale
+        ? evaluation.tendance_principale
+        : trends[0] || null;
+      const secondary = evaluation && Array.isArray(evaluation.tendances_secondaires)
+        ? evaluation.tendances_secondaires
+        : trends.filter((trend) => trend !== primary);
+      const primaryHtml = primary
+        ? `<span class="inline-flex rounded-lg border border-volt/40 bg-volt/10 px-2.5 py-1 text-xs font-bold text-volt">${primary}</span>`
+        : '<span class="text-xs text-slate-500">Pas de tendance disponible</span>';
+      const secondaryHtml = secondary.length
+        ? secondary.map((trend) => `<span class="inline-flex rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">${trend}</span>`).join('')
+        : '<span class="text-[11px] text-slate-500">Aucune tendance secondaire</span>';
+
+      return `
+        <article class="min-w-0 rounded-xl border border-white/10 bg-pitch-900/80 p-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2">
+            <h5 class="truncate text-xs font-bold text-white">${name}</h5>
+            ${formatNote20Badge(evaluation ? evaluation.note_20 : null)}
+          </div>
+          <div class="mt-2.5">
+            <p class="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Tendance principale</p>
+            ${primaryHtml}
+          </div>
+          <div class="mt-2.5">
+            <p class="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Secondaires</p>
+            <div class="flex flex-wrap gap-1.5">${secondaryHtml}</div>
+          </div>
+        </article>
+      `;
     }
 
     function renderMatchDetail(matchId) {
@@ -1598,34 +1617,16 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       const oppEval = evalEntry && evalEntry.adversaire ? evalEntry.adversaire : null;
 
       const evalBannerHtml = `
-        <div id="matchEvalBlock" class="mb-3 rounded-xl border border-white/10 bg-pitch-950/70 p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Évaluation match</span>
-              ${formatNote20Badge(clubEval ? clubEval.note_20 : null, match.myClubName || 'Club')}
-              ${oppEval ? formatNote20Badge(oppEval.note_20, match.opponentName || 'Adversaire') : ''}
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${renderTrendBadges(
-                clubEval ? clubEval.tendances : [],
-                clubEval ? clubEval.tendance_principale : null
-              )}
-            </div>
+        <section id="matchEvalBlock" class="rounded-xl border border-white/10 bg-pitch-950/70 p-3.5">
+          <div class="mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Lecture du match</h4>
+            <p class="mt-0.5 text-[11px] text-slate-500">Tendance principale, nuances et note des deux équipes</p>
           </div>
-          ${oppEval && Array.isArray(oppEval.tendances) && oppEval.tendances.length > 0 ? `
-            <div class="mt-2 flex flex-wrap items-center gap-1.5 border-t border-white/5 pt-2 text-[11px] text-slate-400">
-              <span>Tendances adversaire :</span>
-              ${oppEval.tendances.map((t) => {
-                const isPrimary = t === oppEval.tendance_principale;
-                const prefix = isPrimary ? 'Principale · ' : '';
-                const cls = isPrimary
-                  ? 'border-volt/50 bg-volt/10 text-volt'
-                  : 'border-white/10 bg-white/5 text-slate-200';
-                return `<span class="rounded border px-2 py-0.5 ${cls}">${prefix}${t}</span>`;
-              }).join('')}
-            </div>
-          ` : ''}
-        </div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            ${renderEvaluationTeam(match.myClubName || 'Club', clubEval)}
+            ${oppEval ? renderEvaluationTeam(match.opponentName || 'Adversaire', oppEval) : ''}
+          </div>
+        </section>
       `;
 
       let teamCompareHtml = '';
@@ -1636,13 +1637,16 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
         const oppPassStr = opp && opp.passAttempts > 0 ? `${opp.passesMade}/${opp.passAttempts} (${Math.round((opp.passesMade / opp.passAttempts) * 100)}%)` : (opp ? `${opp.passesMade}` : '—');
 
         teamCompareHtml = `
-          <div class="rounded-xl border border-white/10 bg-pitch-900/90 p-3.5">
-            <div class="mb-2.5 flex items-center justify-between text-xs font-bold">
+          <section class="rounded-xl border border-white/10 bg-pitch-900/90 p-3.5">
+            <div class="mb-3 flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Comparatif collectif</h4>
+              <span class="rounded-lg bg-white/5 px-2.5 py-1 font-display text-sm font-bold text-white">${match.gf} - ${match.ga}</span>
+            </div>
+            <div class="mb-2 flex items-center justify-between text-[11px] font-semibold">
               <span class="text-volt">${match.myClubName}</span>
-              <span class="rounded-lg bg-white/5 px-2.5 py-0.5 font-display text-sm text-white">${match.gf} - ${match.ga}</span>
               <span class="text-rose-400">${match.opponentName}</span>
             </div>
-            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3 text-center text-[11px]">
               <div class="rounded-lg bg-pitch-950/70 p-2">
                 <div class="text-slate-400">Tirs</div>
                 <div class="mt-0.5 font-semibold text-white">${my.shots} <span class="text-slate-500">vs</span> ${opp ? opp.shots : '—'}</div>
@@ -1656,47 +1660,72 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
                 <div class="mt-0.5 font-semibold text-white">${my.tacklesMade}/${my.tackleAttempts} <span class="text-slate-500">vs</span> ${opp ? `${opp.tacklesMade}/${opp.tackleAttempts}` : '—'}</div>
               </div>
             </div>
-          </div>
+          </section>
         `;
       }
 
       if (matchPlayers.length === 0) {
         box.innerHTML =
+          evalBannerHtml +
           teamCompareHtml +
           `<div class="rounded-xl border border-white/10 bg-pitch-900/60 p-5 text-xs text-slate-400">
             Aucune statistique individuelle trouvée pour ce match.
           </div>`;
-        }
+        return;
+      }
 
       const playersHtml = `
-        <div class="space-y-2">
+        <section class="space-y-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Performances individuelles</h4>
+            <span class="text-[11px] text-slate-500">${matchPlayers.length} joueur${matchPlayers.length > 1 ? 's' : ''}</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 xl:grid-cols-2">
           ${matchPlayers
             .map((p) => {
               const pGaPer90 = p.secondsPlayed > 0 ? (((p.goals + p.assists) / p.secondsPlayed) * 5400).toFixed(2) : null;
               const pShotPct = p.shots > 0 ? Math.round((p.goals / p.shots) * 100) + '%' : null;
               return `
-              <div class="flex items-center justify-between rounded-xl border border-white/10 bg-pitch-900/80 px-3.5 py-2.5">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-white">${p.name}</span>
-                    <span class="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">${p.position}</span>
+              <article class="min-w-0 rounded-xl border border-white/10 bg-pitch-900/80 p-3">
+                <div class="flex min-w-0 items-center justify-between gap-2">
+                  <div class="flex min-w-0 items-center gap-2">
+                    <span class="truncate text-xs font-bold text-white">${p.name}</span>
+                    <span class="shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">${p.position}</span>
                     ${p.mom ? '<span class="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">HDM</span>' : ''}
                   </div>
-                  <div class="mt-1 flex flex-wrap gap-2.5 text-[11px] text-slate-400">
-                    <span>Buts : <strong class="text-white">${p.goals}</strong></span>
-                    <span>Passes D. : <strong class="text-white">${p.assists}</strong></span>
-                    <span>Tirs : <strong class="text-slate-200">${p.shots}</strong>${pShotPct ? ` <span class="text-volt">(${pShotPct})</span>` : ''}</span>
-                    ${pGaPer90 ? `<span>G+A/90 : <strong class="text-cyanfc">${pGaPer90}</strong></span>` : ''}
-                    <span>Passes : <strong class="text-slate-200">${p.passesMade}/${p.passAttempts}</strong></span>
-                    <span>Tacles : <strong class="text-slate-200">${p.tacklesMade}/${p.tackleAttempts}</strong></span>
-                  </div>
                 </div>
-
-              </div>
+                <dl class="mt-3 grid grid-cols-3 gap-2 border-t border-white/5 pt-2.5 text-[10px]">
+                  <div class="rounded-lg bg-pitch-950/60 p-2">
+                    <dt class="text-slate-500">Buts</dt>
+                    <dd class="mt-0.5 text-xs font-bold text-white">${p.goals}</dd>
+                  </div>
+                  <div class="rounded-lg bg-pitch-950/60 p-2">
+                    <dt class="text-slate-500">Passes D.</dt>
+                    <dd class="mt-0.5 text-xs font-bold text-white">${p.assists}</dd>
+                  </div>
+                  <div class="rounded-lg bg-pitch-950/60 p-2">
+                    <dt class="text-slate-500">Tirs</dt>
+                    <dd class="mt-0.5 text-xs font-bold text-white">${p.shots}${pShotPct ? ` <span class="text-volt">(${pShotPct})</span>` : ''}</dd>
+                  </div>
+                  <div class="rounded-lg bg-pitch-950/60 p-2">
+                    <dt class="text-slate-500">G+A / 90</dt>
+                    <dd class="mt-0.5 text-xs font-bold text-cyanfc">${pGaPer90 || '—'}</dd>
+                  </div>
+                  <div class="rounded-lg bg-pitch-950/60 p-2">
+                    <dt class="text-slate-500">Passes</dt>
+                    <dd class="mt-0.5 text-xs font-bold text-white">${p.passesMade}/${p.passAttempts}</dd>
+                  </div>
+                  <div class="rounded-lg bg-pitch-950/60 p-2">
+                    <dt class="text-slate-500">Tacles</dt>
+                    <dd class="mt-0.5 text-xs font-bold text-white">${p.tacklesMade}/${p.tackleAttempts}</dd>
+                  </div>
+                </dl>
+              </article>
             `;
             })
             .join('')}
-        </div>
+          </div>
+        </section>
       `;
 
       box.innerHTML = evalBannerHtml + teamCompareHtml + playersHtml;
