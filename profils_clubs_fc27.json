@@ -3,160 +3,220 @@
     "clubId": "1517367",
     "skillRating": 1538,
     "skillRatingUpdatedAt": "2026-11-29T10:58:04+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:05+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:25:58+00:00",
     "clubName": "Maghreb 2123",
-    "currentDivisionRaw": 6
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 10,
+    "seasonRelegations": 7,
+    "estimatedDivision": 2
   },
   "81557": {
     "clubId": "81557",
     "skillRating": 1795,
     "skillRatingUpdatedAt": "2026-11-29T10:58:07+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:08+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:00+00:00",
     "clubName": "REAL KITEMUERTE",
-    "currentDivisionRaw": 6
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2
   },
   "2116085": {
     "clubId": "2116085",
     "skillRating": 1511,
     "skillRatingUpdatedAt": "2026-11-29T10:58:10+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:11+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:02+00:00",
     "clubName": "AC IMPACTANT",
-    "currentDivisionRaw": 6
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2
   },
   "2011971": {
     "clubId": "2011971",
     "skillRating": 1683,
     "skillRatingUpdatedAt": "2026-11-29T10:58:13+00:00",
     "currentDivision": 4,
-    "divisionUpdatedAt": "2026-11-29T10:58:14+00:00",
-    "clubName": "Fc Molembek"
+    "divisionUpdatedAt": "2026-11-29T12:26:04+00:00",
+    "clubName": "Fc Molembek",
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3
   },
   "1039174": {
     "clubId": "1039174",
     "skillRating": 1744,
     "skillRatingUpdatedAt": "2026-11-29T10:58:16+00:00",
     "currentDivision": 4,
-    "divisionUpdatedAt": "2026-11-29T10:58:18+00:00",
-    "clubName": "fc bon chance"
+    "divisionUpdatedAt": "2026-11-29T12:26:06+00:00",
+    "clubName": "fc bon chance",
+    "seasonPromotions": 4,
+    "seasonRelegations": 0,
+    "estimatedDivision": 1
   },
   "46276": {
     "clubId": "46276",
     "skillRating": 1690,
     "skillRatingUpdatedAt": "2026-11-29T10:58:19+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:21+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:08+00:00",
     "clubName": "FCFC12",
-    "currentDivisionRaw": 10
+    "currentDivisionRaw": 10,
+    "seasonPromotions": 6,
+    "seasonRelegations": 5,
+    "estimatedDivision": 4
   },
   "956454": {
     "clubId": "956454",
     "skillRating": 1873,
     "skillRatingUpdatedAt": "2026-11-29T10:58:23+00:00",
     "currentDivision": 3,
-    "divisionUpdatedAt": "2026-11-29T10:58:24+00:00",
-    "clubName": "Bac Pro Soudure"
+    "divisionUpdatedAt": "2026-11-29T12:26:10+00:00",
+    "clubName": "Bac Pro Soudure",
+    "seasonPromotions": 4,
+    "seasonRelegations": 1,
+    "estimatedDivision": 2
   },
   "444946": {
     "clubId": "444946",
     "skillRating": 1678,
     "skillRatingUpdatedAt": "2026-11-29T10:58:26+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:27+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:13+00:00",
     "clubName": "Bola F",
-    "currentDivisionRaw": 6
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 5,
+    "seasonRelegations": 2,
+    "estimatedDivision": 2
   },
   "1775783": {
     "clubId": "1775783",
     "skillRating": 1561,
     "skillRatingUpdatedAt": "2026-11-29T10:58:29+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:30+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:15+00:00",
     "clubName": "LOS FENOMENOS 9",
-    "currentDivisionRaw": 8
+    "currentDivisionRaw": 8,
+    "seasonPromotions": 10,
+    "seasonRelegations": 8,
+    "estimatedDivision": 3
   },
   "196277": {
     "clubId": "196277",
     "skillRating": 1929,
     "skillRatingUpdatedAt": "2026-11-29T10:58:32+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:33+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:17+00:00",
     "clubName": "Oies sauvages",
-    "currentDivisionRaw": 6
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 4,
+    "seasonRelegations": 1,
+    "estimatedDivision": 2
   },
   "716217": {
     "clubId": "716217",
     "skillRating": 1222,
     "skillRatingUpdatedAt": "2026-11-29T10:58:35+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:36+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:19+00:00",
     "clubName": "AS Bellicourt",
-    "currentDivisionRaw": 8
+    "currentDivisionRaw": 8,
+    "seasonPromotions": 5,
+    "seasonRelegations": 3,
+    "estimatedDivision": 3
   },
   "1221387": {
     "clubId": "1221387",
     "skillRating": 1412,
     "skillRatingUpdatedAt": "2026-11-29T10:58:38+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:39+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:21+00:00",
     "clubName": "Hasbateur fc",
-    "currentDivisionRaw": 12
+    "currentDivisionRaw": 12,
+    "seasonPromotions": 0,
+    "seasonRelegations": 0,
+    "estimatedDivision": 5
   },
   "152629": {
     "clubId": "152629",
     "skillRating": 1498,
     "skillRatingUpdatedAt": "2026-11-29T10:58:41+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:42+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:24+00:00",
     "clubName": "FC Guenilles",
-    "currentDivisionRaw": 8
+    "currentDivisionRaw": 8,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3
   },
   "2206995": {
     "clubId": "2206995",
     "skillRating": 1436,
     "skillRatingUpdatedAt": "2026-11-29T10:58:44+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:45+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:26+00:00",
     "clubName": "les daltons bnd",
-    "currentDivisionRaw": 10
+    "currentDivisionRaw": 10,
+    "seasonPromotions": 2,
+    "seasonRelegations": 1,
+    "estimatedDivision": 4
   },
   "1175491": {
     "clubId": "1175491",
     "skillRating": 1310,
     "skillRatingUpdatedAt": "2026-11-29T10:58:47+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:48+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:28+00:00",
     "clubName": "SAMCRO90",
-    "currentDivisionRaw": 8
+    "currentDivisionRaw": 8,
+    "seasonPromotions": 8,
+    "seasonRelegations": 6,
+    "estimatedDivision": 3
   },
   "28577": {
     "clubId": "28577",
     "skillRating": 1720,
     "skillRatingUpdatedAt": "2026-11-29T10:58:50+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:51+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:30+00:00",
     "clubName": "FUT Laurel",
-    "currentDivisionRaw": 8
+    "currentDivisionRaw": 8,
+    "seasonPromotions": 5,
+    "seasonRelegations": 3,
+    "estimatedDivision": 3
   },
   "1734350": {
     "clubId": "1734350",
     "skillRating": 1469,
     "skillRatingUpdatedAt": "2026-11-29T10:58:53+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:58:54+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:32+00:00",
     "clubName": "FC Digrace two",
-    "currentDivisionRaw": 6
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 6,
+    "seasonRelegations": 3,
+    "estimatedDivision": 2
   },
   "1268": {
     "clubId": "1268",
     "skillRating": 2353,
     "skillRatingUpdatedAt": "2026-11-29T10:58:56+00:00",
     "currentDivision": 4,
-    "divisionUpdatedAt": "2026-11-29T10:58:57+00:00",
-    "clubName": "Symphony"
+    "divisionUpdatedAt": "2026-11-29T12:26:34+00:00",
+    "clubName": "Symphony",
+    "seasonPromotions": 4,
+    "seasonRelegations": 0,
+    "estimatedDivision": 1
   },
   "1948306": {
     "clubId": "1948306",
     "skillRating": 1514,
     "skillRatingUpdatedAt": "2026-11-29T10:58:59+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:59:00+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:36+00:00",
     "clubName": "fc apmr",
-    "currentDivisionRaw": 6
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 5,
+    "seasonRelegations": 2,
+    "estimatedDivision": 2
   },
   "73986": {
     "clubId": "73986",
     "skillRating": 1763,
     "skillRatingUpdatedAt": "2026-11-29T10:59:02+00:00",
-    "divisionUpdatedAt": "2026-11-29T10:59:03+00:00",
+    "divisionUpdatedAt": "2026-11-29T12:26:37+00:00",
     "currentDivisionRaw": 6,
-    "clubName": "AZERTYTEAM"
+    "clubName": "AZERTYTEAM",
+    "seasonPromotions": 4,
+    "seasonRelegations": 1,
+    "estimatedDivision": 2
   }
 }

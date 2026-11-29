@@ -107,8 +107,18 @@ class MatchTrendsTests(unittest.TestCase):
         )
 
         expected = evaluer_note_collective_evenementielle(rows["1"], 2, 1)
+        expected_opponent = evaluer_note_collective_evenementielle(
+            opponent_rows["1"], 1, 2
+        )
         self.assertEqual(result["1"]["club"]["note_20"], expected["note_20"])
-        self.assertNotIn("note_20", result["1"]["adversaire"])
+        self.assertEqual(
+            result["1"]["adversaire"]["note_20"],
+            expected_opponent["note_20"],
+        )
+        self.assertEqual(
+            result["1"]["adversaire"]["detail_notes"],
+            expected_opponent["detail_notes"],
+        )
         self.assertEqual(result["1"]["club"]["tendance_principale"], "Domination maîtrisée")
         self.assertEqual(existing["1"]["club"]["tendances"], ["Ancienne tendance"])
 

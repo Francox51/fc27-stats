@@ -354,8 +354,15 @@ def construire_evaluations_matchs(
             collective_note = evaluer_note_collective_evenementielle(
                 c_rows, goals_for, goals_against
             )
+            opponent_collective_note = evaluer_note_collective_evenementielle(
+                a_rows, goals_against, goals_for
+            )
             if collective_note is not None:
                 entry["club"].update(collective_note)
+            if opponent_collective_note is not None:
+                if not isinstance(entry.get("adversaire"), dict):
+                    entry["adversaire"] = {}
+                entry["adversaire"].update(opponent_collective_note)
             club_trends = classer_tendances_match(c_rows, a_rows, goals_for, goals_against)
             opponent_trends = classer_tendances_match(
                 a_rows, c_rows, goals_against, goals_for

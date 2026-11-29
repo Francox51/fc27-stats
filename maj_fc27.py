@@ -132,6 +132,26 @@ def resolve_season(match: dict) -> int:
     return CURRENT_SEASON
 
 
+def _parse_season_counter(value: object) -> int | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value if value >= 0 else None
+    if isinstance(value, float):
+        return int(value) if value.is_integer() and value >= 0 else None
+    if isinstance(value, str) and value.strip().isdecimal():
+        return int(value.strip())
+    return None
+
+
+def estimate_current_division(promotions: object, relegations: object) -> int | None:
+    promotions = _parse_season_counter(promotions)
+    relegations = _parse_season_counter(relegations)
+    if promotions is None or relegations is None:
+        return None
+    return max(0, min(5, 5 - promotions + relegations))
+
+
 def save_csv(rows: list, filename: Path):
     if not rows or not isinstance(rows[0], dict):
         return
@@ -211,6 +231,24 @@ def refresh_club_profiles(
                 else:
                     profile.pop("currentDivision", None)
                     profile["currentDivisionRaw"] = raw_division
+            if matching_clubs:
+                club_data = matching_clubs[0]
+                promotions = club_data.get("promotions")
+                relegations = club_data.get("relegations")
+                estimated_division = estimate_current_division(promotions, relegations)
+                if estimated_division is not None:
+                    profile["seasonPromotions"] = _parse_season_counter(promotions)
+                    profile["seasonRelegations"] = _parse_season_counter(relegations)
+                    profile["estimatedDivision"] = estimated_division
+                    profile["divisionUpdatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                else:
+                    profile.pop("seasonPromotions", None)
+                    profile.pop("seasonRelegations", None)
+                    profile.pop("estimatedDivision", None)
+                    print(
+                        f"AVERTISSEMENT : promotions ou relégations indisponibles "
+                        f"pour {opponent_name} ({opponent_id}) ; division non estimée."
+                    )
             else:
                 print(f"AVERTISSEMENT : aucun classement exact pour {opponent_name} ({opponent_id}).")
 

@@ -1515,17 +1515,20 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             const secondaryTrends = clubEv && Array.isArray(clubEv.tendances_secondaires)
               ? clubEv.tendances_secondaires
               : trends.filter((trend) => trend !== primaryTrend);
-            const rawNote = clubEv ? clubEv.note_20 : null;
-            const numNote = rawNote !== null && rawNote !== undefined && rawNote !== '' ? Number(rawNote) : NaN;
-            const hasNote = !Number.isNaN(numNote);
-            const noteBadgeCls = !hasNote
-              ? 'border-white/10 bg-white/5 text-slate-400'
-              : numNote >= 13
-                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                : numNote >= 10
-                  ? 'border-cyanfc/40 bg-cyanfc/15 text-cyanfc'
-                  : 'border-rose-500/40 bg-rose-500/15 text-rose-300';
-            const noteVal = `<span class="inline-block rounded border px-1 py-1 text-[9px] font-bold leading-tight ${noteBadgeCls}">${hasNote ? `${numNote.toFixed(1)}/20` : '—/20'}</span>`;
+            const opponentEv = ev && ev.adversaire ? ev.adversaire : null;
+            const formatTableNote = (note, label) => {
+              const num = Number(note);
+              const hasNote = note !== null && note !== undefined && note !== '' && Number.isFinite(num);
+              const cls = !hasNote
+                ? 'border-white/10 bg-white/5 text-slate-400'
+                : num >= 13
+                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                  : num >= 10
+                    ? 'border-cyanfc/40 bg-cyanfc/15 text-cyanfc'
+                    : 'border-rose-500/40 bg-rose-500/15 text-rose-300';
+              return `<span title="${label}" class="inline-block rounded border px-1 py-0.5 text-[8px] font-bold leading-tight ${cls}">${label} ${hasNote ? num.toFixed(1) : '—'}</span>`;
+            };
+            const noteVal = `<div class="flex flex-col items-center gap-0.5">${formatTableNote(clubEv ? clubEv.note_20 : null, 'Nous')}${formatTableNote(opponentEv ? opponentEv.note_20 : null, 'Adv.')}</div>`;
             const primaryTrendHtml = primaryTrend
               ? `<span class="inline-block max-w-full rounded border border-volt/50 bg-volt/15 px-1.5 py-1 text-[9px] font-bold leading-tight text-volt whitespace-normal break-words">${primaryTrend}</span>`
               : '<span class="text-slate-500">—</span>';
@@ -1594,7 +1597,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
                 <th class="px-1.5 py-2 text-center">Résultat</th>
                 <th class="px-1.5 py-2 text-left">Tendance principale</th>
                 <th class="px-1.5 py-2 text-left">Tendances secondaires</th>
-                <th class="px-1.5 py-2 text-center">Note</th>
+                <th class="px-1.5 py-2 text-center">Notes</th>
                 <th class="px-1.5 py-2 text-right">Stats match</th>
               </tr>
             </thead>
@@ -1727,14 +1730,24 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       }
 
       const hasSkillRating = Number.isFinite(profile.skillRating);
-      const hasDivision = Number.isInteger(profile.currentDivision)
-        && profile.currentDivision >= 1
-        && profile.currentDivision <= 5;
-      const divisionText = hasDivision
-        ? `Division ${profile.currentDivision}`
-        : profile.currentDivisionRaw !== undefined
-          ? `À confirmer (EA : ${profile.currentDivisionRaw})`
-          : '—';
+      const hasEstimatedDivision = Number.isInteger(profile.estimatedDivision)
+        && profile.estimatedDivision >= 0
+        && profile.estimatedDivision <= 5;
+      const rawDivision = profile.currentDivisionRaw !== undefined
+        ? profile.currentDivisionRaw
+        : profile.currentDivision;
+      const divisionText = hasEstimatedDivision
+        ? profile.estimatedDivision === 0
+          ? 'Élite · estimée'
+          : `Division ${profile.estimatedDivision} · estimée`
+        : rawDivision !== undefined
+          ? `À confirmer (EA : ${rawDivision})`
+          : 'Non déterminée';
+      const divisionBasis = hasEstimatedDivision
+        ? `Départ D5 · ${profile.seasonPromotions} promotion(s), ${profile.seasonRelegations} relégation(s)`
+        : rawDivision !== undefined
+          ? 'Code EA, correspondance non confirmée'
+          : 'Estimation indisponible (données de saison)';
       return `
         <div class="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
           <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
@@ -1750,6 +1763,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             <div class="rounded-md bg-pitch-950/60 px-2 py-1.5">
               <dt class="text-[10px] text-slate-500">Division actuelle</dt>
               <dd class="mt-0.5 text-sm font-bold text-volt">${divisionText}</dd>
+              <dd class="text-[9px] text-slate-600">${divisionBasis}</dd>
               <dd class="text-[9px] text-slate-600">MAJ ${formatProfileUpdatedAt(profile.divisionUpdatedAt)}</dd>
             </div>
           </dl>
