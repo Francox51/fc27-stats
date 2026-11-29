@@ -122,6 +122,39 @@ class MatchTrendsTests(unittest.TestCase):
         self.assertEqual(result["1"]["club"]["tendance_principale"], "Domination maîtrisée")
         self.assertEqual(existing["1"]["club"]["tendances"], ["Ancienne tendance"])
 
+    def test_opponent_who_quits_is_given_zero_even_without_player_stats(self):
+        result = construire_evaluations_matchs(
+            ["1"],
+            {"1": [event_row(shots=8)]},
+            {},
+            {"1": {"goals": 3, "goalsAgainst": 0, "dnf": True, "result": "win"}},
+            {},
+        )
+
+        self.assertEqual(result["1"]["adversaire"]["note_20"], 0.0)
+        self.assertEqual(
+            result["1"]["adversaire"]["detail_notes"],
+            {
+                "attaque_5": 0.0,
+                "construction_7": 0.0,
+                "progression_3": 0.0,
+                "defense_5": 0.0,
+            },
+        )
+
+    def test_opponent_rating_is_not_forced_to_zero_when_our_club_quits(self):
+        opponent_rows = {"1": [event_row(shots=6, passes_completed=30)]}
+        result = construire_evaluations_matchs(
+            ["1"],
+            {"1": [event_row(shots=8)]},
+            opponent_rows,
+            {"1": {"goals": 0, "goalsAgainst": 2, "dnf": True, "result": "loss"}},
+            {},
+        )
+        expected = evaluer_note_collective_evenementielle(opponent_rows["1"], 2, 0)
+
+        self.assertEqual(result["1"]["adversaire"]["note_20"], expected["note_20"])
+
     def test_well_played_loss_can_outscore_a_poor_win(self):
         strong_loss = evaluer_note_collective_evenementielle(
             [

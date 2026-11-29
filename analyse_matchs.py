@@ -371,6 +371,19 @@ def construire_evaluations_matchs(
             club_trends = None
             opponent_trends = None
 
+        if match and match.get("dnf") is True and match.get("result") == "win":
+            if not isinstance(entry.get("adversaire"), dict):
+                entry["adversaire"] = {}
+            entry["adversaire"].update({
+                "note_20": 0.0,
+                "detail_notes": {
+                    "attaque_5": 0.0,
+                    "construction_7": 0.0,
+                    "progression_3": 0.0,
+                    "defense_5": 0.0,
+                },
+            })
+
         if club_trends is not None:
             entry["club"]["tendances"] = club_trends
             entry["club"]["tendance_principale"] = club_trends[0]
