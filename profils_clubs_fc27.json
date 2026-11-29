@@ -1,0 +1,162 @@
+{
+  "1517367": {
+    "clubId": "1517367",
+    "skillRating": 1538,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:04+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:05+00:00",
+    "clubName": "Maghreb 2123",
+    "currentDivisionRaw": 6
+  },
+  "81557": {
+    "clubId": "81557",
+    "skillRating": 1795,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:07+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:08+00:00",
+    "clubName": "REAL KITEMUERTE",
+    "currentDivisionRaw": 6
+  },
+  "2116085": {
+    "clubId": "2116085",
+    "skillRating": 1511,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:10+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:11+00:00",
+    "clubName": "AC IMPACTANT",
+    "currentDivisionRaw": 6
+  },
+  "2011971": {
+    "clubId": "2011971",
+    "skillRating": 1683,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:13+00:00",
+    "currentDivision": 4,
+    "divisionUpdatedAt": "2026-11-29T10:58:14+00:00",
+    "clubName": "Fc Molembek"
+  },
+  "1039174": {
+    "clubId": "1039174",
+    "skillRating": 1744,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:16+00:00",
+    "currentDivision": 4,
+    "divisionUpdatedAt": "2026-11-29T10:58:18+00:00",
+    "clubName": "fc bon chance"
+  },
+  "46276": {
+    "clubId": "46276",
+    "skillRating": 1690,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:19+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:21+00:00",
+    "clubName": "FCFC12",
+    "currentDivisionRaw": 10
+  },
+  "956454": {
+    "clubId": "956454",
+    "skillRating": 1873,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:23+00:00",
+    "currentDivision": 3,
+    "divisionUpdatedAt": "2026-11-29T10:58:24+00:00",
+    "clubName": "Bac Pro Soudure"
+  },
+  "444946": {
+    "clubId": "444946",
+    "skillRating": 1678,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:26+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:27+00:00",
+    "clubName": "Bola F",
+    "currentDivisionRaw": 6
+  },
+  "1775783": {
+    "clubId": "1775783",
+    "skillRating": 1561,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:29+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:30+00:00",
+    "clubName": "LOS FENOMENOS 9",
+    "currentDivisionRaw": 8
+  },
+  "196277": {
+    "clubId": "196277",
+    "skillRating": 1929,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:32+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:33+00:00",
+    "clubName": "Oies sauvages",
+    "currentDivisionRaw": 6
+  },
+  "716217": {
+    "clubId": "716217",
+    "skillRating": 1222,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:35+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:36+00:00",
+    "clubName": "AS Bellicourt",
+    "currentDivisionRaw": 8
+  },
+  "1221387": {
+    "clubId": "1221387",
+    "skillRating": 1412,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:38+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:39+00:00",
+    "clubName": "Hasbateur fc",
+    "currentDivisionRaw": 12
+  },
+  "152629": {
+    "clubId": "152629",
+    "skillRating": 1498,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:41+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:42+00:00",
+    "clubName": "FC Guenilles",
+    "currentDivisionRaw": 8
+  },
+  "2206995": {
+    "clubId": "2206995",
+    "skillRating": 1436,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:44+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:45+00:00",
+    "clubName": "les daltons bnd",
+    "currentDivisionRaw": 10
+  },
+  "1175491": {
+    "clubId": "1175491",
+    "skillRating": 1310,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:47+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:48+00:00",
+    "clubName": "SAMCRO90",
+    "currentDivisionRaw": 8
+  },
+  "28577": {
+    "clubId": "28577",
+    "skillRating": 1720,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:50+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:51+00:00",
+    "clubName": "FUT Laurel",
+    "currentDivisionRaw": 8
+  },
+  "1734350": {
+    "clubId": "1734350",
+    "skillRating": 1469,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:53+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:58:54+00:00",
+    "clubName": "FC Digrace two",
+    "currentDivisionRaw": 6
+  },
+  "1268": {
+    "clubId": "1268",
+    "skillRating": 2353,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:56+00:00",
+    "currentDivision": 4,
+    "divisionUpdatedAt": "2026-11-29T10:58:57+00:00",
+    "clubName": "Symphony"
+  },
+  "1948306": {
+    "clubId": "1948306",
+    "skillRating": 1514,
+    "skillRatingUpdatedAt": "2026-11-29T10:58:59+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:59:00+00:00",
+    "clubName": "fc apmr",
+    "currentDivisionRaw": 6
+  },
+  "73986": {
+    "clubId": "73986",
+    "skillRating": 1763,
+    "skillRatingUpdatedAt": "2026-11-29T10:59:02+00:00",
+    "divisionUpdatedAt": "2026-11-29T10:59:03+00:00",
+    "currentDivisionRaw": 6,
+    "clubName": "AZERTYTEAM"
+  }
+}

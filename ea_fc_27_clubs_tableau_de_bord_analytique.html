@@ -390,6 +390,11 @@
       'https://raw.githubusercontent.com/Francox51/fc27-stats/main/adversaires_joueurs_fc27.json',
     ];
 
+    const AUTO_CLUB_PROFILES_URLS = [
+      './profils_clubs_fc27.json',
+      'https://raw.githubusercontent.com/Francox51/fc27-stats/main/profils_clubs_fc27.json',
+    ];
+
     const AUTO_EVALUATIONS_URLS = [
       './evaluation_matchs_fc27.json',
       'https://raw.githubusercontent.com/Francox51/fc27-stats/main/evaluation_matchs_fc27.json',
@@ -406,6 +411,7 @@
       matches: [],
       normalizedPlayers: [],
       playersSummary: [],
+      clubProfiles: {},
       selectedMatchId: null,
       matchHistoryTab: null,
       sortKey: 'ga',
@@ -549,14 +555,18 @@
     }
 
     async function autoLoadMatchData() {
-      const [matchRows, playerRows, oppPlayerRows, evaluationMap] = await Promise.all([
+      const [matchRows, playerRows, oppPlayerRows, evaluationMap, clubProfiles] = await Promise.all([
         fetchJsonRowsFromUrls(AUTO_MATCHES_URLS),
         fetchJsonRowsFromUrls(AUTO_PLAYERS_URLS),
         fetchJsonRowsFromUrls(AUTO_OPPONENT_PLAYERS_URLS),
         fetchJsonObjectFromUrls(AUTO_EVALUATIONS_URLS),
+        fetchJsonObjectFromUrls(AUTO_CLUB_PROFILES_URLS),
       ]);
 
       state.matchEvaluations = (evaluationMap && typeof evaluationMap === 'object') ? evaluationMap : {};
+      state.clubProfiles = (clubProfiles && typeof clubProfiles === 'object')
+        ? clubProfiles
+        : {};
 
 
       if (matchRows && matchRows.length > 0) {
@@ -791,6 +801,7 @@
             crestUrl: m.crestUrl || '',
             opponentCrestUrl: m.opponentCrestUrl || '',
             myClubId,
+            opponentId: oppClubId,
             myClubName: myStats ? myStats.name : 'Mon Club',
             opponentName: oppStats ? oppStats.name : (oppClubId ? `Club #${oppClubId}` : 'Adversaire'),
             gf,
@@ -837,6 +848,7 @@
             crestUrl: m.crestUrl || '',
             opponentCrestUrl: m.opponentCrestUrl || '',
             myClubId: rowClubId,
+            opponentId: m.opponentId !== undefined && m.opponentId !== null ? String(m.opponentId) : null,
             myClubName: m.clubName || m.club_name || 'AZERTYTEAM',
             opponentName: m.opponentName || m.opponent_name || m.opponent || 'Adversaire',
             gf,
@@ -1696,6 +1708,55 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       return `<span class="rounded border px-2 py-0.5 text-[11px] font-bold ${cls}">${label} : ${num.toFixed(1)}/20</span>`;
     }
 
+    function formatProfileUpdatedAt(value) {
+      if (!value) return 'date inconnue';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? 'date inconnue'
+        : date.toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderClubProfile(profile, clubLabel) {
+      if (!profile) {
+        return `
+          <div class="mt-3 rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Niveau actuel · ${clubLabel}</p>
+            <p class="mt-1 text-[11px] text-slate-500">Aucune donnée de niveau enregistrée.</p>
+          </div>
+        `;
+      }
+
+      const hasSkillRating = Number.isFinite(profile.skillRating);
+      const hasDivision = Number.isInteger(profile.currentDivision)
+        && profile.currentDivision >= 1
+        && profile.currentDivision <= 5;
+      const divisionText = hasDivision
+        ? `Division ${profile.currentDivision}`
+        : profile.currentDivisionRaw !== undefined
+          ? `À confirmer (EA : ${profile.currentDivisionRaw})`
+          : '—';
+      return `
+        <div class="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+          <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Niveau actuel · ${clubLabel}</p>
+            <span class="text-[9px] text-slate-500">Ce niveau peut évoluer après le match</span>
+          </div>
+          <dl class="grid grid-cols-2 gap-2">
+            <div class="rounded-md bg-pitch-950/60 px-2 py-1.5">
+              <dt class="text-[10px] text-slate-500">Skill Rating</dt>
+              <dd class="mt-0.5 text-sm font-bold text-cyanfc">${hasSkillRating ? profile.skillRating : '—'}</dd>
+              <dd class="text-[9px] text-slate-600">MAJ ${formatProfileUpdatedAt(profile.skillRatingUpdatedAt)}</dd>
+            </div>
+            <div class="rounded-md bg-pitch-950/60 px-2 py-1.5">
+              <dt class="text-[10px] text-slate-500">Division actuelle</dt>
+              <dd class="mt-0.5 text-sm font-bold text-volt">${divisionText}</dd>
+              <dd class="text-[9px] text-slate-600">MAJ ${formatProfileUpdatedAt(profile.divisionUpdatedAt)}</dd>
+            </div>
+          </dl>
+        </div>
+      `;
+    }
+
     function renderEvaluationTeam(name, evaluation) {
       const trends = evaluation && Array.isArray(evaluation.tendances) ? evaluation.tendances : [];
       const primary = evaluation && evaluation.tendance_principale
@@ -1799,6 +1860,12 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
           <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             ${renderEvaluationTeam(match.myClubName || 'Club', clubEval)}
             ${oppEval ? renderEvaluationTeam(match.opponentName || 'Adversaire', oppEval) : ''}
+          </div>
+          <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            ${renderClubProfile(state.clubProfiles[String(match.myClubId)], 'notre club')}
+            ${match.opponentId
+              ? renderClubProfile(state.clubProfiles[String(match.opponentId)], 'adversaire')
+              : ''}
           </div>
         </section>
       `;

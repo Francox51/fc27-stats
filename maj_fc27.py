@@ -1,10 +1,11 @@
 import csv
 import hashlib
 import json
+import time
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from fc_clubs_api import FC27API
+from fc_clubs_api import FC27API, FC27APIError
 
 CLUB_NAME = "Azertyteam"
 CLUB_ID = 73986
@@ -25,6 +26,7 @@ SEASONS_DATES = {
 MATCHS_JSON = Path("matchs_fc27.json")
 JOUEURS_JSON = Path("joueurs_matchs_fc27.json")
 ADVERSAIRES_JOUEURS_JSON = Path("adversaires_joueurs_fc27.json")
+CLUB_PROFILES_JSON = Path("profils_clubs_fc27.json")
 
 MATCHS_CSV = Path("matchs_fc27.csv")
 JOUEURS_CSV = Path("joueurs_matchs_fc27.csv")
@@ -45,6 +47,14 @@ def load_json_list(path: Path) -> list:
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     return data if isinstance(data, list) else []
+
+
+def load_json_dict(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    return data if isinstance(data, dict) else {}
 
 
 def match_key(match: dict) -> str:
@@ -136,6 +146,81 @@ def save_csv(rows: list, filename: Path):
         writer.writerows(cleaned_rows)
 
 
+def refresh_club_profiles(
+    api: FC27API,
+    recent_matches: list[dict],
+    profiles: dict,
+    tracked_club_id: int,
+    tracked_club_name: str,
+) -> dict:
+    opponents = {}
+    for match in recent_matches:
+        opponent_id = match.get("opponentId")
+        opponent_name = str(match.get("opponentName") or "").strip()
+        if opponent_id not in (None, "") and opponent_name:
+            opponents[str(opponent_id)] = opponent_name
+    opponents[str(tracked_club_id)] = tracked_club_name
+
+    opponent_items = list(opponents.items())
+    for index, (opponent_id, opponent_name) in enumerate(opponent_items):
+        profile = profiles.get(opponent_id)
+        if not isinstance(profile, dict):
+            profile = {"clubId": opponent_id}
+            profiles[opponent_id] = profile
+
+        try:
+            stats = api.get_club_overall_stats(opponent_id)
+        except FC27APIError as exc:
+            print(
+                f"AVERTISSEMENT : skill rating indisponible pour "
+                f"{opponent_name} ({opponent_id}) : {exc}"
+            )
+        else:
+            if stats and stats[0].get("skillRating") is not None:
+                profile["skillRating"] = stats[0]["skillRating"]
+                profile["skillRatingUpdatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            else:
+                print(f"AVERTISSEMENT : aucun skill rating renvoyé pour {opponent_name} ({opponent_id}).")
+
+        try:
+            leaderboard = api.search_club_by_name(
+                opponent_name,
+                scope="current_season",
+                max_result_count=50,
+            )
+        except FC27APIError as exc:
+            print(
+                f"AVERTISSEMENT : division actuelle indisponible pour "
+                f"{opponent_name} ({opponent_id}) : {exc}"
+            )
+        else:
+            matching_clubs = [
+                club for club in leaderboard
+                if str(club.get("clubId")) == opponent_id
+            ]
+            raw_division = matching_clubs[0].get("currentDivision") if matching_clubs else None
+            if raw_division is not None:
+                try:
+                    current_division = int(raw_division)
+                except (TypeError, ValueError):
+                    current_division = None
+                profile["divisionUpdatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                if current_division is not None and 1 <= current_division <= 5:
+                    profile["currentDivision"] = current_division
+                    profile.pop("currentDivisionRaw", None)
+                else:
+                    profile.pop("currentDivision", None)
+                    profile["currentDivisionRaw"] = raw_division
+            else:
+                print(f"AVERTISSEMENT : aucun classement exact pour {opponent_name} ({opponent_id}).")
+
+        profile["clubName"] = opponent_name
+        if index < len(opponent_items) - 1:
+            time.sleep(1)
+
+    return profiles
+
+
 def main():
     api = FC27API(platform=PLATFORM, timezone=TIMEZONE)
     club_id = CLUB_ID
@@ -152,14 +237,17 @@ def main():
     existing_opp_players, opp_player_indexes = merge_player_rows(
         load_json_list(ADVERSAIRES_JOUEURS_JSON)
     )
+    club_profiles = load_json_dict(CLUB_PROFILES_JSON)
     added_opp_players = 0
     updated_opp_players = 0
 
     club_id_str = str(club_id)
     match_season_map = {}
+    recent_matches = []
 
     for match_type in MATCH_TYPES:
         raw_matches = api.get_club_matches(club_id, match_type=match_type, count=10) or []
+        recent_matches.extend(raw_matches)
         print(f"[{match_type}] Matchs reçus de l'API : {len(raw_matches)}")
 
         for m in raw_matches:
@@ -205,6 +293,14 @@ def main():
                 elif result == "updated":
                     updated_opp_players += 1
 
+    club_profiles = refresh_club_profiles(
+        api,
+        recent_matches,
+        club_profiles,
+        club_id,
+        CLUB_NAME,
+    )
+
     with open(MATCHS_JSON, "w", encoding="utf-8") as f:
         json.dump(existing_matches, f, indent=2, ensure_ascii=False, default=serialize_value)
 
@@ -213,6 +309,8 @@ def main():
 
     with open(ADVERSAIRES_JOUEURS_JSON, "w", encoding="utf-8") as f:
         json.dump(existing_opp_players, f, indent=2, ensure_ascii=False, default=serialize_value)
+    with open(CLUB_PROFILES_JSON, "w", encoding="utf-8") as f:
+        json.dump(club_profiles, f, indent=2, ensure_ascii=False, default=serialize_value)
 
     save_csv(existing_matches, MATCHS_CSV)
     save_csv(existing_players, JOUEURS_CSV)
@@ -227,6 +325,7 @@ def main():
         f"Lignes joueurs adverses ajoutées/mises à jour : "
         f"{added_opp_players}/{updated_opp_players} (total : {len(existing_opp_players)})"
     )
+    print(f"Clubs avec profil : {len(club_profiles)}")
 
 
 if __name__ == "__main__":
