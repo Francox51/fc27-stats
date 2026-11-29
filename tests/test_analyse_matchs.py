@@ -143,8 +143,58 @@ class MatchTrendsTests(unittest.TestCase):
         )
 
         self.assertGreater(strong_loss["note_20"], poor_win["note_20"])
+        self.assertEqual(
+            set(strong_loss["detail_notes"]),
+            {"attaque_5", "construction_7", "progression_3", "defense_5"},
+        )
         self.assertTrue(
-            all(0 <= score <= 5 for score in strong_loss["detail_notes"].values())
+            all(
+                0 <= score <= int(key.rsplit("_", 1)[1])
+                for key, score in strong_loss["detail_notes"].items()
+            )
+        )
+        self.assertEqual(
+            round(sum(strong_loss["detail_notes"].values()), 1),
+            strong_loss["note_20"],
+        )
+
+    def test_constructed_play_improves_construction_points(self):
+        built_play = evaluer_note_collective_evenementielle(
+            [
+                event_row(
+                    forward_passes=20,
+                    passes_completed=90,
+                    passes_failed=10,
+                )
+            ],
+            2,
+            1,
+        )
+        rushed_play = evaluer_note_collective_evenementielle(
+            [
+                event_row(
+                    forward_passes=2,
+                    passes_completed=20,
+                    passes_failed=80,
+                )
+            ],
+            2,
+            1,
+        )
+
+        self.assertGreater(
+            built_play["detail_notes"]["construction_7"],
+            rushed_play["detail_notes"]["construction_7"],
+        )
+
+    def test_fewer_goals_conceded_improve_defense_points(self):
+        rows = [event_row(interceptions=4, tackles_won=4)]
+        clean_defense = evaluer_note_collective_evenementielle(rows, 2, 0)
+        leaky_defense = evaluer_note_collective_evenementielle(rows, 2, 4)
+
+        self.assertGreater(
+            clean_defense["detail_notes"]["defense_5"],
+            leaky_defense["detail_notes"]["defense_5"],
         )
 
     def test_legacy_match_without_event_data_drops_its_old_score(self):

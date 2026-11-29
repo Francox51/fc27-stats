@@ -182,31 +182,45 @@ def evaluer_note_collective_evenementielle(
 
     stats["goals"] = goals_for
     stats["goals_against"] = goals_against
-    axes = {
-        "attaque_5": _note_axe(
+    raw_axes = {
+        "attaque": _note_axe(
             stats,
-            [("shots", 2, False), ("shots_on_target", 2, False), ("goals", 1, False)],
+            [("shots", 1.5, False), ("shots_on_target", 1.5, False), ("goals", 2, False)],
         ),
-        "construction_5": _note_axe(
-            stats,
-            [("pass_accuracy", 2.5, False), ("passes_completed", 2.5, False)],
-        ),
-        "progression_5": _note_axe(
-            stats,
-            [("forward_passes", 3, False), ("dribbles", 2, False)],
-        ),
-        "defense_5": _note_axe(
+        "construction": _note_axe(
             stats,
             [
-                ("defensive_actions", 3.5, False),
-                ("goals_against", 1.5, True),
+                ("pass_accuracy", 2, False),
+                ("passes_completed", 1.5, False),
+                ("forward_passes", 1.5, False),
+            ],
+        ),
+        "progression": _note_axe(
+            stats,
+            [("dribbles", 1, False)],
+        ),
+        "defense": _note_axe(
+            stats,
+            [
+                ("defensive_actions", 1.5, False),
+                ("goals_against", 3.5, True),
             ],
         ),
     }
+    axis_weights = {
+        "attaque_5": ("attaque", 5),
+        "construction_7": ("construction", 7),
+        "progression_3": ("progression", 3),
+        "defense_5": ("defense", 5),
+    }
+    detail_notes = {
+        key: round(raw_axes[name] * maximum / 5, 1)
+        for key, (name, maximum) in axis_weights.items()
+    }
 
     return {
-        "note_20": round(sum(axes.values()), 1),
-        "detail_notes": {name: round(score, 1) for name, score in axes.items()},
+        "note_20": round(sum(detail_notes.values()), 1),
+        "detail_notes": detail_notes,
     }
 
 

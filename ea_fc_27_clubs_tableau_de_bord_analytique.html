@@ -1705,10 +1705,10 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
         ? evaluation.tendances_secondaires
         : trends.filter((trend) => trend !== primary);
       const axisLabels = [
-        { key: 'attaque_5', label: 'Attaque' },
-        { key: 'construction_5', label: 'Construction' },
-        { key: 'progression_5', label: 'Progression' },
-        { key: 'defense_5', label: 'Défense' },
+        { key: 'attaque_5', label: 'Attaque', maximum: 5 },
+        { key: 'construction_7', label: 'Construction', maximum: 7 },
+        { key: 'progression_3', label: 'Progression', maximum: 3 },
+        { key: 'defense_5', label: 'Défense', maximum: 5 },
       ];
       const detailNotes = evaluation && evaluation.detail_notes && typeof evaluation.detail_notes === 'object'
         ? evaluation.detail_notes
@@ -1721,16 +1721,16 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
           <div class="mt-3 border-t border-white/5 pt-2.5">
             <p class="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Détail de la note (/20)</p>
             <dl class="grid grid-cols-2 gap-x-3 gap-y-2">
-              ${availableAxes.map(({ key, label }) => {
-                const score = Math.max(0, Math.min(5, detailNotes[key]));
+              ${availableAxes.map(({ key, label, maximum }) => {
+                const score = Math.max(0, Math.min(maximum, detailNotes[key]));
                 return `
                   <div>
                     <div class="mb-1 flex items-center justify-between gap-2 text-[10px]">
                       <dt class="text-slate-400">${label}</dt>
-                      <dd class="font-semibold text-slate-200">${score.toFixed(1)}/5</dd>
+                      <dd class="font-semibold text-slate-200">${score.toFixed(1)}/${maximum}</dd>
                     </div>
                     <div class="h-1.5 overflow-hidden rounded-full bg-white/10">
-                      <div class="h-full rounded-full bg-cyanfc" style="width:${(score / 5) * 100}%"></div>
+                      <div class="h-full rounded-full bg-cyanfc" style="width:${(score / maximum) * 100}%"></div>
                     </div>
                   </div>
                 `;
@@ -1794,7 +1794,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
         <section id="matchEvalBlock" class="rounded-xl border border-white/10 bg-pitch-950/70 p-3.5">
           <div class="mb-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Lecture du match</h4>
-            <p class="mt-0.5 text-[11px] text-slate-500">Tendances et détail de la note collective sur 20</p>
+            <p class="mt-0.5 text-[11px] text-slate-500">La construction pèse 7/20 et la défense 5/20. Les passes vers l’avant servent d’indice de construction.</p>
           </div>
           <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             ${renderEvaluationTeam(match.myClubName || 'Club', clubEval)}
