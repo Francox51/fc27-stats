@@ -856,12 +856,38 @@
     "matchId": 216126445220174,
     "club": {
       "tendances": [
-        "Profil équilibré / standard"
+        "Match subi",
+        "Jeu sur les ailes"
+      ],
+      "note_20": 11.3,
+      "detail_notes": {
+        "attaque_5": 2.1,
+        "construction_7": 5.5,
+        "progression_3": 2.0,
+        "defense_5": 1.7
+      },
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Jeu sur les ailes"
       ]
     },
     "adversaire": {
       "tendances": [
-        "Jeu direct tranchant"
+        "Domination maîtrisée",
+        "Défense agressive",
+        "Construction verticale"
+      ],
+      "note_20": 12.8,
+      "detail_notes": {
+        "attaque_5": 1.9,
+        "construction_7": 6.4,
+        "progression_3": 2.9,
+        "defense_5": 1.6
+      },
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Défense agressive",
+        "Construction verticale"
       ]
     }
   },
@@ -1668,6 +1694,158 @@
       ],
       "tendance_principale": "Match subi",
       "tendances_secondaires": []
+    }
+  },
+  "230412874580403": {
+    "matchId": 230412874580403,
+    "club": {
+      "note_20": 9.5,
+      "detail_notes": {
+        "attaque_5": 2.2,
+        "construction_7": 3.1,
+        "progression_3": 2.2,
+        "defense_5": 2.0
+      },
+      "tendances": [
+        "Domination sans finition",
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Domination sans finition",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ]
+    },
+    "adversaire": {
+      "note_20": 10.8,
+      "detail_notes": {
+        "attaque_5": 1.8,
+        "construction_7": 4.8,
+        "progression_3": 1.9,
+        "defense_5": 2.3
+      },
+      "tendances": [
+        "Hold-up",
+        "Relance risquée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Hold-up",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Construction verticale"
+      ]
+    }
+  },
+  "230448947630229": {
+    "matchId": 230448947630229,
+    "club": {
+      "note_20": 10.3,
+      "detail_notes": {
+        "attaque_5": 2.2,
+        "construction_7": 2.6,
+        "progression_3": 1.7,
+        "defense_5": 3.8
+      },
+      "tendances": [
+        "Domination maîtrisée",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Percussion en dribble"
+      ]
+    },
+    "adversaire": {
+      "note_20": 5.2,
+      "detail_notes": {
+        "attaque_5": 0.7,
+        "construction_7": 1.9,
+        "progression_3": 0.8,
+        "defense_5": 1.8
+      },
+      "tendances": [
+        "Match subi"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": []
+    }
+  },
+  "230616225190467": {
+    "matchId": 230616225190467,
+    "club": {
+      "note_20": 9.0,
+      "detail_notes": {
+        "attaque_5": 1.9,
+        "construction_7": 2.2,
+        "progression_3": 1.4,
+        "defense_5": 3.5
+      },
+      "tendances": [
+        "Hold-up"
+      ],
+      "tendance_principale": "Hold-up",
+      "tendances_secondaires": []
+    },
+    "adversaire": {
+      "note_20": 7.4,
+      "detail_notes": {
+        "attaque_5": 0.8,
+        "construction_7": 2.7,
+        "progression_3": 1.1,
+        "defense_5": 2.8
+      },
+      "tendances": [
+        "Match disputé",
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ]
+    }
+  },
+  "230668468500470": {
+    "matchId": 230668468500470,
+    "club": {
+      "note_20": 5.4,
+      "detail_notes": {
+        "attaque_5": 2.6,
+        "construction_7": 2.2,
+        "progression_3": 0.5,
+        "defense_5": 0.1
+      },
+      "tendances": [
+        "Match équilibré",
+        "Relance risquée",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Match équilibré",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Jeu sur les ailes"
+      ]
+    },
+    "adversaire": {
+      "note_20": 11.4,
+      "detail_notes": {
+        "attaque_5": 2.1,
+        "construction_7": 5.7,
+        "progression_3": 1.7,
+        "defense_5": 1.9
+      },
+      "tendances": [
+        "Pressing gagnant",
+        "Récupération haute",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Pressing gagnant",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Percussion en dribble"
+      ]
     }
   }
 }
