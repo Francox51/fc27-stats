@@ -1180,5 +1180,37 @@
     "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
     "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99080908.png",
     "season": 2
+  },
+  {
+    "matchId": 235056428990085,
+    "timestamp": "2026-12-05T23:26:40+01:00",
+    "matchType": "leagueMatch",
+    "clubId": 73986,
+    "clubName": "AZERTYTEAM",
+    "opponentId": 1163625,
+    "opponentName": "LesBonsGars",
+    "goals": 2,
+    "goalsAgainst": 2,
+    "result": "draw",
+    "dnf": false,
+    "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
+    "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l21.png",
+    "season": 2
+  },
+  {
+    "matchId": 235048328500054,
+    "timestamp": "2026-12-05T23:07:43+01:00",
+    "matchType": "leagueMatch",
+    "clubId": 73986,
+    "clubName": "AZERTYTEAM",
+    "opponentId": 1065537,
+    "opponentName": "Lacria V",
+    "goals": 4,
+    "goalsAgainst": 2,
+    "result": "win",
+    "dnf": false,
+    "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
+    "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99100205.png",
+    "season": 2
   }
 ]

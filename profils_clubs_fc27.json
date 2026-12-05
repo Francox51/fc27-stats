@@ -45,10 +45,10 @@
   },
   "1039174": {
     "clubId": "1039174",
-    "skillRating": 1561,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:48+00:00",
+    "skillRating": 1615,
+    "skillRatingUpdatedAt": "2026-12-05T22:29:03+00:00",
     "currentDivision": 5,
-    "divisionUpdatedAt": "2026-12-05T21:51:49+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:29:04+00:00",
     "clubName": "fc bon chance",
     "seasonPromotions": 2,
     "seasonRelegations": 1,
@@ -101,8 +101,8 @@
   "196277": {
     "clubId": "196277",
     "skillRating": 1845,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:57+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:51:58+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T22:29:06+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:29:07+00:00",
     "clubName": "Oies sauvages",
     "currentDivisionRaw": 6,
     "seasonPromotions": 0,
@@ -210,14 +210,14 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1770,
-    "skillRatingUpdatedAt": "2026-12-05T21:52:06+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:52:07+00:00",
+    "skillRating": 1790,
+    "skillRatingUpdatedAt": "2026-12-05T22:29:09+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:29:10+00:00",
     "clubName": "Azertyteam",
-    "seasonPromotions": 1,
+    "seasonPromotions": 2,
     "seasonRelegations": 1,
-    "estimatedDivision": 5,
-    "currentDivisionRaw": 6
+    "estimatedDivision": 4,
+    "currentDivision": 5
   },
   "2250356": {
     "clubId": "2250356",
@@ -426,8 +426,8 @@
   "1143734": {
     "clubId": "1143734",
     "skillRating": 1599,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:39+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:51:40+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T22:28:54+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:28:55+00:00",
     "currentDivision": 5,
     "seasonPromotions": 1,
     "seasonRelegations": 0,
@@ -437,8 +437,8 @@
   "2168254": {
     "clubId": "2168254",
     "skillRating": 1671,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:42+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:51:43+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T22:28:57+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:28:58+00:00",
     "currentDivision": 4,
     "seasonPromotions": 2,
     "seasonRelegations": 0,
@@ -448,8 +448,8 @@
   "1106": {
     "clubId": "1106",
     "skillRating": 1899,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:45+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:51:46+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T22:29:00+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:29:01+00:00",
     "currentDivision": 3,
     "seasonPromotions": 3,
     "seasonRelegations": 0,
@@ -492,8 +492,8 @@
   "617401": {
     "clubId": "617401",
     "skillRating": 1537,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:30+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:51:31+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T22:28:45+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:28:46+00:00",
     "currentDivisionRaw": 6,
     "seasonPromotions": 0,
     "seasonRelegations": 0,
@@ -502,9 +502,9 @@
   },
   "2292667": {
     "clubId": "2292667",
-    "skillRating": 1661,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:33+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:51:34+00:00",
+    "skillRating": 1684,
+    "skillRatingUpdatedAt": "2026-12-05T22:28:48+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:28:49+00:00",
     "currentDivision": 4,
     "seasonPromotions": 2,
     "seasonRelegations": 0,
@@ -513,13 +513,35 @@
   },
   "694064": {
     "clubId": "694064",
-    "skillRating": 1686,
-    "skillRatingUpdatedAt": "2026-12-05T21:51:36+00:00",
-    "divisionUpdatedAt": "2026-12-05T21:51:37+00:00",
+    "skillRating": 1656,
+    "skillRatingUpdatedAt": "2026-12-05T22:28:51+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:28:52+00:00",
     "currentDivision": 5,
     "seasonPromotions": 1,
     "seasonRelegations": 0,
     "estimatedDivision": 4,
     "clubName": "BlêMINzué"
+  },
+  "1163625": {
+    "clubId": "1163625",
+    "skillRating": 1745,
+    "skillRatingUpdatedAt": "2026-12-05T22:28:39+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:28:40+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 0,
+    "seasonRelegations": 0,
+    "estimatedDivision": 5,
+    "clubName": "LesBonsGars"
+  },
+  "1065537": {
+    "clubId": "1065537",
+    "skillRating": 1734,
+    "skillRatingUpdatedAt": "2026-12-05T22:28:42+00:00",
+    "divisionUpdatedAt": "2026-12-05T22:28:43+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 1,
+    "seasonRelegations": 1,
+    "estimatedDivision": 5,
+    "clubName": "Lacria V"
   }
 }
