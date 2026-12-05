@@ -1950,6 +1950,63 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       `;
     }
 
+    function renderPreviousMeetings(match) {
+      const normalizeName = (name) => String(name || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+        .toLowerCase();
+      const opponentId = String(match.opponentId || '');
+      const opponentName = normalizeName(match.opponentName);
+      const previousMatches = state.matches
+        .filter((previous) => {
+          if (String(previous.id) === String(match.id)) return false;
+          const previousOpponentId = String(previous.opponentId || '');
+          if (opponentId && previousOpponentId) {
+            return previousOpponentId === opponentId;
+          }
+          return opponentName !== '' && normalizeName(previous.opponentName) === opponentName;
+        })
+        .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      if (previousMatches.length === 0) return '';
+
+      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[char]);
+      const visibleMatches = previousMatches.slice(0, 5);
+      const resultStyles = {
+        W: ['Victoire', 'text-volt'],
+        D: ['Nul', 'text-slate-300'],
+        L: ['Défaite', 'text-rose-400'],
+      };
+
+      return `
+        <section class="rounded-xl border border-white/10 bg-pitch-950/70 p-3.5">
+          <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Rencontres précédentes</h4>
+            <span class="text-[10px] text-slate-500">${previousMatches.length} match${previousMatches.length > 1 ? 's' : ''}${previousMatches.length > visibleMatches.length ? ' · 5 derniers' : ''}</span>
+          </div>
+          <div class="space-y-1.5">
+            ${visibleMatches.map((previous) => {
+              const [resultLabel, resultClass] = resultStyles[previous.outcome] || ['Résultat', 'text-slate-400'];
+              return `
+                <div class="flex items-center justify-between gap-3 rounded-lg bg-pitch-900/80 px-3 py-2 text-[11px]">
+                  <span class="min-w-0 truncate text-slate-400">${escapeHtml(previous.dateLabel || 'Date inconnue')} · ${escapeHtml(previous.opponentName || match.opponentName)}</span>
+                  <span class="shrink-0 font-display font-bold text-white">${previous.gf} - ${previous.ga}</span>
+                  <span class="w-14 shrink-0 text-right font-semibold ${resultClass}">${resultLabel}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
     function renderMatchDetail(matchId) {
       const box = document.getElementById('matchDetailBox');
       const match = state.matches.find((m) => String(m.id) === String(matchId));
@@ -1972,6 +2029,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       const evalEntry = getMatchEvaluationEntry(matchId);
       const clubEval = evalEntry && evalEntry.club ? evalEntry.club : null;
       const oppEval = evalEntry && evalEntry.adversaire ? evalEntry.adversaire : null;
+      const previousMeetingsHtml = renderPreviousMeetings(match);
 
       const evalBannerHtml = `
         <section id="matchEvalBlock" class="rounded-xl border border-white/10 bg-pitch-950/70 p-3.5">
@@ -2030,6 +2088,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       if (matchPlayers.length === 0) {
         box.innerHTML =
           evalBannerHtml +
+          previousMeetingsHtml +
           teamCompareHtml +
           `<div class="rounded-xl border border-white/10 bg-pitch-900/60 p-5 text-xs text-slate-400">
             Aucune statistique individuelle trouvée pour ce match.
@@ -2091,7 +2150,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
         </section>
       `;
 
-      box.innerHTML = evalBannerHtml + teamCompareHtml + playersHtml;
+      box.innerHTML = evalBannerHtml + previousMeetingsHtml + teamCompareHtml + playersHtml;
     }
 
     // --- DONNÉES DE DÉMONSTRATION (Structure identique à EA FC 27) ---
