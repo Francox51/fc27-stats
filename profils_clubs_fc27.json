@@ -45,10 +45,10 @@
   },
   "1039174": {
     "clubId": "1039174",
-    "skillRating": 1587,
-    "skillRatingUpdatedAt": "2026-12-05T00:20:49+00:00",
+    "skillRating": 1561,
+    "skillRatingUpdatedAt": "2026-12-05T21:51:48+00:00",
     "currentDivision": 5,
-    "divisionUpdatedAt": "2026-12-05T00:20:50+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:49+00:00",
     "clubName": "fc bon chance",
     "seasonPromotions": 2,
     "seasonRelegations": 1,
@@ -101,8 +101,8 @@
   "196277": {
     "clubId": "196277",
     "skillRating": 1845,
-    "skillRatingUpdatedAt": "2026-12-05T00:21:10+00:00",
-    "divisionUpdatedAt": "2026-12-05T00:21:12+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T21:51:57+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:58+00:00",
     "clubName": "Oies sauvages",
     "currentDivisionRaw": 6,
     "seasonPromotions": 0,
@@ -122,11 +122,11 @@
   },
   "1221387": {
     "clubId": "1221387",
-    "skillRating": 1396,
-    "skillRatingUpdatedAt": "2026-12-05T00:21:17+00:00",
-    "divisionUpdatedAt": "2026-12-02T23:24:17+00:00",
+    "skillRating": 1379,
+    "skillRatingUpdatedAt": "2026-12-05T21:52:00+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:52:01+00:00",
     "clubName": "Hasbateur fc",
-    "currentDivisionRaw": 12,
+    "currentDivisionRaw": 6,
     "seasonPromotions": 0,
     "seasonRelegations": 0,
     "estimatedDivision": 5
@@ -134,7 +134,7 @@
   "152629": {
     "clubId": "152629",
     "skillRating": 1498,
-    "skillRatingUpdatedAt": "2026-12-05T00:21:20+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T21:52:03+00:00",
     "divisionUpdatedAt": "2026-12-02T23:24:20+00:00",
     "clubName": "FC Guenilles",
     "currentDivisionRaw": 8,
@@ -210,14 +210,14 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1731,
-    "skillRatingUpdatedAt": "2026-12-05T00:21:32+00:00",
-    "divisionUpdatedAt": "2026-12-05T00:21:33+00:00",
+    "skillRating": 1770,
+    "skillRatingUpdatedAt": "2026-12-05T21:52:06+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:52:07+00:00",
     "clubName": "Azertyteam",
     "seasonPromotions": 1,
-    "seasonRelegations": 0,
-    "estimatedDivision": 4,
-    "currentDivision": 5
+    "seasonRelegations": 1,
+    "estimatedDivision": 5,
+    "currentDivisionRaw": 6
   },
   "2250356": {
     "clubId": "2250356",
@@ -426,8 +426,8 @@
   "1143734": {
     "clubId": "1143734",
     "skillRating": 1599,
-    "skillRatingUpdatedAt": "2026-12-05T00:20:39+00:00",
-    "divisionUpdatedAt": "2026-12-05T00:20:40+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T21:51:39+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:40+00:00",
     "currentDivision": 5,
     "seasonPromotions": 1,
     "seasonRelegations": 0,
@@ -436,20 +436,20 @@
   },
   "2168254": {
     "clubId": "2168254",
-    "skillRating": 1675,
-    "skillRatingUpdatedAt": "2026-12-05T00:20:42+00:00",
-    "divisionUpdatedAt": "2026-12-05T00:20:43+00:00",
-    "currentDivision": 5,
-    "seasonPromotions": 1,
+    "skillRating": 1671,
+    "skillRatingUpdatedAt": "2026-12-05T21:51:42+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:43+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
     "seasonRelegations": 0,
-    "estimatedDivision": 4,
+    "estimatedDivision": 3,
     "clubName": "FC  Lunes"
   },
   "1106": {
     "clubId": "1106",
-    "skillRating": 1873,
-    "skillRatingUpdatedAt": "2026-12-05T00:20:45+00:00",
-    "divisionUpdatedAt": "2026-12-05T00:20:47+00:00",
+    "skillRating": 1899,
+    "skillRatingUpdatedAt": "2026-12-05T21:51:45+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:46+00:00",
     "currentDivision": 3,
     "seasonPromotions": 3,
     "seasonRelegations": 0,
@@ -459,8 +459,8 @@
   "76585": {
     "clubId": "76585",
     "skillRating": 1988,
-    "skillRatingUpdatedAt": "2026-12-05T00:20:52+00:00",
-    "divisionUpdatedAt": "2026-12-05T00:20:53+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T21:51:51+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:52+00:00",
     "currentDivision": 5,
     "seasonPromotions": 1,
     "seasonRelegations": 0,
@@ -470,8 +470,8 @@
   "1834726": {
     "clubId": "1834726",
     "skillRating": 1602,
-    "skillRatingUpdatedAt": "2026-12-05T00:20:55+00:00",
-    "divisionUpdatedAt": "2026-12-05T00:20:56+00:00",
+    "skillRatingUpdatedAt": "2026-12-05T21:51:54+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:55+00:00",
     "currentDivision": 4,
     "seasonPromotions": 2,
     "seasonRelegations": 0,
@@ -488,5 +488,38 @@
     "seasonRelegations": 0,
     "estimatedDivision": 4,
     "clubName": "FC Barbouze"
+  },
+  "617401": {
+    "clubId": "617401",
+    "skillRating": 1537,
+    "skillRatingUpdatedAt": "2026-12-05T21:51:30+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:31+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 0,
+    "seasonRelegations": 0,
+    "estimatedDivision": 5,
+    "clubName": "L4 Familia"
+  },
+  "2292667": {
+    "clubId": "2292667",
+    "skillRating": 1661,
+    "skillRatingUpdatedAt": "2026-12-05T21:51:33+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:34+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "Corvus CF"
+  },
+  "694064": {
+    "clubId": "694064",
+    "skillRating": 1686,
+    "skillRatingUpdatedAt": "2026-12-05T21:51:36+00:00",
+    "divisionUpdatedAt": "2026-12-05T21:51:37+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "BlêMINzué"
   }
 }
