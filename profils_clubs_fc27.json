@@ -210,14 +210,14 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1790,
-    "skillRatingUpdatedAt": "2026-12-05T22:29:09+00:00",
-    "divisionUpdatedAt": "2026-12-05T22:29:10+00:00",
+    "skillRating": 1761,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:46+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:47+00:00",
     "clubName": "Azertyteam",
     "seasonPromotions": 2,
-    "seasonRelegations": 1,
-    "estimatedDivision": 4,
-    "currentDivision": 5
+    "seasonRelegations": 2,
+    "estimatedDivision": 5,
+    "currentDivisionRaw": 6
   },
   "2250356": {
     "clubId": "2250356",
@@ -524,14 +524,14 @@
   },
   "1163625": {
     "clubId": "1163625",
-    "skillRating": 1745,
-    "skillRatingUpdatedAt": "2026-12-05T22:28:39+00:00",
-    "divisionUpdatedAt": "2026-12-05T22:28:40+00:00",
-    "currentDivisionRaw": 6,
-    "seasonPromotions": 0,
+    "skillRating": 1734,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:43+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:44+00:00",
+    "seasonPromotions": 1,
     "seasonRelegations": 0,
-    "estimatedDivision": 5,
-    "clubName": "LesBonsGars"
+    "estimatedDivision": 4,
+    "clubName": "LesBonsGars",
+    "currentDivision": 5
   },
   "1065537": {
     "clubId": "1065537",
@@ -543,5 +543,104 @@
     "seasonRelegations": 1,
     "estimatedDivision": 5,
     "clubName": "Lacria V"
+  },
+  "10370": {
+    "clubId": "10370",
+    "skillRating": 1754,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:15+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:16+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "Capri United"
+  },
+  "1138520": {
+    "clubId": "1138520",
+    "skillRating": 1751,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:18+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:19+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "FcKalew"
+  },
+  "3984": {
+    "clubId": "3984",
+    "skillRating": 1814,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:21+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:22+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "KCDQ FC"
+  },
+  "698984": {
+    "clubId": "698984",
+    "skillRating": 1535,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:24+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:25+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "tu boudeuhhhh"
+  },
+  "1963219": {
+    "clubId": "1963219",
+    "skillRating": 1653,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:27+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:29+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 1,
+    "seasonRelegations": 1,
+    "estimatedDivision": 5,
+    "clubName": "Sebance FC"
+  },
+  "1237393": {
+    "clubId": "1237393",
+    "skillRating": 1675,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:31+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:32+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "FC PRESLES 93"
+  },
+  "44918": {
+    "clubId": "44918",
+    "skillRating": 1741,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:34+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:35+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "Prison bet"
+  },
+  "722076": {
+    "clubId": "722076",
+    "skillRating": 1812,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:37+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:38+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "GullySide"
+  },
+  "28507": {
+    "clubId": "28507",
+    "skillRating": 2012,
+    "skillRatingUpdatedAt": "2026-12-06T23:38:40+00:00",
+    "divisionUpdatedAt": "2026-12-06T23:38:41+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 0,
+    "seasonRelegations": 0,
+    "estimatedDivision": 5,
+    "clubName": "Gbegamey FC"
   }
 }
