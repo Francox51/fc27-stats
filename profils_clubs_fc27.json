@@ -210,14 +210,14 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1761,
-    "skillRatingUpdatedAt": "2026-12-06T23:38:46+00:00",
-    "divisionUpdatedAt": "2026-12-06T23:38:47+00:00",
+    "skillRating": 1833,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:45+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:47+00:00",
     "clubName": "Azertyteam",
-    "seasonPromotions": 2,
+    "seasonPromotions": 3,
     "seasonRelegations": 2,
-    "estimatedDivision": 5,
-    "currentDivisionRaw": 6
+    "estimatedDivision": 4,
+    "currentDivision": 5
   },
   "2250356": {
     "clubId": "2250356",
@@ -546,13 +546,13 @@
   },
   "10370": {
     "clubId": "10370",
-    "skillRating": 1754,
-    "skillRatingUpdatedAt": "2026-12-06T23:38:15+00:00",
-    "divisionUpdatedAt": "2026-12-06T23:38:16+00:00",
-    "currentDivision": 5,
-    "seasonPromotions": 1,
+    "skillRating": 1815,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:43+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:44+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
     "seasonRelegations": 0,
-    "estimatedDivision": 4,
+    "estimatedDivision": 3,
     "clubName": "Capri United"
   },
   "1138520": {
@@ -642,5 +642,104 @@
     "seasonRelegations": 0,
     "estimatedDivision": 5,
     "clubName": "Gbegamey FC"
+  },
+  "21939": {
+    "clubId": "21939",
+    "skillRating": 1711,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:17+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:18+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 1,
+    "seasonRelegations": 1,
+    "estimatedDivision": 5,
+    "clubName": "Magic OM"
+  },
+  "1096796": {
+    "clubId": "1096796",
+    "skillRating": 2032,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:20+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:21+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "94   All star"
+  },
+  "1885460": {
+    "clubId": "1885460",
+    "skillRating": 1592,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:23+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:24+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 0,
+    "seasonRelegations": 0,
+    "estimatedDivision": 5,
+    "clubName": "FC Stellar City"
+  },
+  "17343": {
+    "clubId": "17343",
+    "skillRating": 1849,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:26+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:26+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "Helvetic WRS"
+  },
+  "2289850": {
+    "clubId": "2289850",
+    "skillRating": 1744,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:28+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:29+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 2,
+    "seasonRelegations": 1,
+    "estimatedDivision": 4,
+    "clubName": "Saint Familyyy"
+  },
+  "479052": {
+    "clubId": "479052",
+    "skillRating": 1771,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:31+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:32+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "DJ Joga Bonito"
+  },
+  "41151": {
+    "clubId": "41151",
+    "skillRating": 1647,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:34+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:35+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 3,
+    "seasonRelegations": 2,
+    "estimatedDivision": 4,
+    "clubName": "ON TOP"
+  },
+  "158468": {
+    "clubId": "158468",
+    "skillRating": 1663,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:37+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:39+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "kim jung 6"
+  },
+  "598200": {
+    "clubId": "598200",
+    "skillRating": 1928,
+    "skillRatingUpdatedAt": "2026-12-08T11:30:40+00:00",
+    "divisionUpdatedAt": "2026-12-08T11:30:42+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "FC TURN"
   }
 }
