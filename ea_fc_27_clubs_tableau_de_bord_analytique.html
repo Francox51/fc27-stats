@@ -291,28 +291,6 @@
         <div id="playersChart"></div>
       </section>
 
-      <!-- Succès individuels -->
-      <section class="glass-card rounded-2xl p-5 sm:p-6">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="flex items-center gap-2 font-display text-base font-bold text-white">
-              <i data-lucide="trophy" aria-hidden="true" class="h-4 w-4 text-volt"></i>
-              Succès individuels
-            </h3>
-            <p class="mt-1 text-xs text-slate-400">Badges débloqués automatiquement à partir des statistiques enregistrées</p>
-          </div>
-          <label class="flex items-center gap-2 text-xs text-slate-400" for="achievementPlayerSelect">
-            Joueur
-            <select id="achievementPlayerSelect" class="max-w-[220px] rounded-xl border border-white/10 bg-pitch-900 px-3 py-2 text-xs font-medium text-white focus:border-volt focus:outline-none">
-            </select>
-          </label>
-        </div>
-        <div id="playerAchievements" class="max-h-80 overflow-y-auto pr-1"></div>
-        <p class="mt-3 border-t border-white/5 pt-3 text-[11px] text-slate-500">
-          Les données actuelles ne précisent pas la distance des tirs : les buts de plus de 30 m ne peuvent pas encore être détectés automatiquement.
-        </p>
-      </section>
-
       <!-- Tableau Classement & Stats des Joueurs -->
       <section id="devAxesCard" class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3"><h2 class="text-lg font-bold text-white">Axes de développement individuels</h2><select id="devAxisPlayerSelect" class="max-w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-sm text-white"></select></div><div id="devAxesBody" class="mt-4"></div></section>
 <section class="glass-card rounded-2xl p-5">
@@ -439,7 +417,6 @@
       clubProfiles: {},
       selectedMatchId: null,
       matchHistoryTab: null,
-      selectedAchievementPlayer: '',
       sortKey: 'ga',
       sortDir: 'desc',
       searchQuery: '',
@@ -1184,7 +1161,6 @@
 
       renderKPIs();
       renderPlayersChart();
-      renderPlayerAchievements();
       populatePositionFilter();
       renderPlayersTable();
       renderMatchesList();
@@ -1298,90 +1274,6 @@
     }
 
     // --- COMPARATIF JOUEURS ---
-    function renderPlayerAchievements() {
-      const select = document.getElementById('achievementPlayerSelect');
-      const container = document.getElementById('playerAchievements');
-      if (!select || !container) return;
-      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      })[char]);
-
-      const players = new Map();
-      state.normalizedPlayers.forEach((row) => {
-        const identity = row.playerId ? `id:${row.playerId}` : `name:${row.name.toLowerCase()}`;
-        if (!players.has(identity)) {
-          players.set(identity, { key: identity, name: row.name, rows: new Map() });
-        }
-        const player = players.get(identity);
-        const matchKey = String(row.matchId);
-        if (!player.rows.has(matchKey)) player.rows.set(matchKey, row);
-      });
-
-      const playerList = Array.from(players.values()).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-      if (!playerList.length) {
-        select.innerHTML = '<option value="">Aucun joueur</option>';
-        select.disabled = true;
-        container.innerHTML = '<p class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-8 text-center text-sm text-slate-400">Aucune statistique individuelle disponible pour calculer des succès.</p>';
-        return;
-      }
-
-      select.disabled = false;
-      const selectedKey = playerList.some((player) => player.key === state.selectedAchievementPlayer)
-        ? state.selectedAchievementPlayer
-        : playerList[0].key;
-      state.selectedAchievementPlayer = selectedKey;
-      select.innerHTML = playerList.map((player) => (
-        `<option value="${escapeHtml(player.key)}"${player.key === selectedKey ? ' selected' : ''}>${escapeHtml(player.name)}</option>`
-      )).join('');
-
-      const selectedPlayer = playerList.find((player) => player.key === selectedKey);
-      const rows = Array.from(selectedPlayer.rows.values());
-      const goals = rows.reduce((total, row) => total + row.goals, 0);
-      const assists = rows.reduce((total, row) => total + row.assists, 0);
-      const bestMatchGoals = Math.max(0, ...rows.map((row) => row.goals));
-      const bestMatchAssists = Math.max(0, ...rows.map((row) => row.assists));
-      const achievements = [
-        { title: 'Triplé', description: 'Marquer 3 buts dans un même match', icon: 'zap', current: bestMatchGoals, target: 3, unit: 'buts en un match' },
-        { title: 'Quintuplé', description: 'Marquer 5 buts dans un même match', icon: 'flame', current: bestMatchGoals, target: 5, unit: 'buts en un match' },
-        { title: 'Décuple', description: 'Marquer 10 buts dans un même match', icon: 'target', current: bestMatchGoals, target: 10, unit: 'buts en un match' },
-        { title: 'Buteur confirmé', description: 'Marquer 25 buts au total', icon: 'crosshair', current: goals, target: 25, unit: 'buts' },
-        { title: 'Maestro', description: 'Réaliser 3 passes décisives dans un même match', icon: 'sparkles', current: bestMatchAssists, target: 3, unit: 'passes en un match' },
-        { title: 'Pourvoyeur', description: 'Offrir 25 passes décisives au total', icon: 'hand-coins', current: assists, target: 25, unit: 'passes décisives' },
-      ];
-      const unlockedCount = achievements.filter((achievement) => achievement.current >= achievement.target).length;
-
-      container.innerHTML = `
-        <div class="mb-3 flex items-center justify-between text-xs">
-          <span class="font-semibold text-slate-200">${escapeHtml(selectedPlayer.name)} · ${rows.length} match(s)</span>
-          <span class="rounded-full border border-volt/30 bg-volt/10 px-2.5 py-1 font-bold text-volt">${unlockedCount}/${achievements.length} débloqués</span>
-        </div>
-        <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-          ${achievements.map((achievement) => {
-            const unlocked = achievement.current >= achievement.target;
-            const progress = Math.min(achievement.current, achievement.target);
-            return `
-              <li class="flex min-w-0 items-center gap-3 rounded-xl border ${unlocked ? 'border-volt/30 bg-volt/[0.06]' : 'border-white/[0.08] bg-pitch-950/50'} p-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${unlocked ? 'border-volt/40 bg-volt/15 text-volt' : 'border-white/10 bg-white/[0.04] text-slate-500'}">
-                  <i data-lucide="${achievement.icon}" aria-hidden="true" class="h-5 w-5"></i>
-                </span>
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate text-xs font-bold ${unlocked ? 'text-white' : 'text-slate-300'}">${achievement.title}</span>
-                  <span class="mt-0.5 block text-[10px] leading-snug text-slate-500">${achievement.description}</span>
-                  <span class="mt-1 block text-[10px] font-semibold ${unlocked ? 'text-volt' : 'text-slate-400'}">${unlocked ? 'Débloqué' : `${progress}/${achievement.target} ${achievement.unit}`}</span>
-                </span>
-                ${unlocked ? '<i data-lucide="check" aria-label="Débloqué" class="h-4 w-4 shrink-0 text-volt"></i>' : ''}
-              </li>
-            `;
-          }).join('')}
-        </ul>
-      `;
-      if (window.lucide) window.lucide.createIcons();
-    }
-
     function renderPlayersChart() {
       const metric = document.getElementById('playerChartMetric').value;
       const metricConfig = {
@@ -2068,19 +1960,37 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Performances individuelles</h4>
             <span class="text-[11px] text-slate-500">${matchPlayers.length} joueur${matchPlayers.length > 1 ? 's' : ''}</span>
           </div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-400" aria-label="Légende de l'indice statistique d'impact">
+            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Fort : 5+ pts/90</span>
+            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Modéré : 2 à 4,9 pts/90</span>
+            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-rose-400"></span>Faible : moins de 2 pts/90</span>
+          </div>
           <div class="grid grid-cols-1 gap-2.5 xl:grid-cols-2">
           ${matchPlayers
             .map((p) => {
               const pGaPer90 = p.secondsPlayed > 0 ? (((p.goals + p.assists) / p.secondsPlayed) * 5400).toFixed(2) : null;
               const pShotPct = p.shots > 0 ? Math.round((p.goals / p.shots) * 100) + '%' : null;
+              const impactPer90 = p.secondsPlayed > 0
+                ? (p.goals * 3 + p.assists * 2.5 + p.shots * 0.25 + p.passesMade * 0.02
+                  + p.tacklesMade * 0.5 + p.saves * 0.75 + p.cleanSheet * 1.5 - p.redCards * 2)
+                  * 5400 / p.secondsPlayed
+                : null;
+              const impact = impactPer90 === null
+                ? { label: 'Impact non évalué', color: 'border-l-slate-600 text-slate-400' }
+                : impactPer90 >= 5
+                  ? { label: 'Impact fort', color: 'border-l-emerald-400 text-emerald-300' }
+                  : impactPer90 >= 2
+                    ? { label: 'Impact modéré', color: 'border-l-amber-400 text-amber-300' }
+                    : { label: 'Impact faible', color: 'border-l-rose-400 text-rose-300' };
               return `
-              <article class="min-w-0 rounded-xl border border-white/10 bg-pitch-900/80 p-3">
+              <article class="min-w-0 rounded-xl border border-l-4 border-white/10 ${impact.color.split(' ')[0]} bg-pitch-900/80 p-3">
                 <div class="flex min-w-0 items-center justify-between gap-2">
                   <div class="flex min-w-0 items-center gap-2">
                     <span class="truncate text-xs font-bold text-white">${p.name}</span>
                     <span class="shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">${p.position}</span>
                     ${p.mom ? '<span class="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">HDM</span>' : ''}
                   </div>
+                  <span class="shrink-0 text-[10px] font-semibold ${impact.color.split(' ')[1]}" title="Indice statistique par 90 min, sans utiliser la note EA">${impact.label}${impactPer90 !== null ? ` · ${impactPer90.toFixed(1)} pts/90` : ''}</span>
                 </div>
                 <dl class="mt-3 grid grid-cols-3 gap-2 border-t border-white/5 pt-2.5 text-[10px]">
                   <div class="rounded-lg bg-pitch-950/60 p-2">
@@ -2224,10 +2134,6 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
       autoLoadMatchData();
 
       document.getElementById('playerChartMetric').addEventListener('change', renderPlayersChart);
-      document.getElementById('achievementPlayerSelect').addEventListener('change', (event) => {
-        state.selectedAchievementPlayer = event.target.value;
-        renderPlayerAchievements();
-      });
       document.getElementById('playerSearch').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderPlayersTable();

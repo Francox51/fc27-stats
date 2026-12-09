@@ -210,14 +210,14 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1833,
-    "skillRatingUpdatedAt": "2026-12-08T11:30:45+00:00",
-    "divisionUpdatedAt": "2026-12-08T11:30:47+00:00",
+    "skillRating": 1890,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:41+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:42+00:00",
     "clubName": "Azertyteam",
-    "seasonPromotions": 3,
+    "seasonPromotions": 4,
     "seasonRelegations": 2,
-    "estimatedDivision": 4,
-    "currentDivision": 5
+    "estimatedDivision": 3,
+    "currentDivision": 4
   },
   "2250356": {
     "clubId": "2250356",
@@ -646,8 +646,8 @@
   "21939": {
     "clubId": "21939",
     "skillRating": 1711,
-    "skillRatingUpdatedAt": "2026-12-08T11:30:17+00:00",
-    "divisionUpdatedAt": "2026-12-08T11:30:18+00:00",
+    "skillRatingUpdatedAt": "2026-12-09T18:26:30+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:32+00:00",
     "currentDivisionRaw": 6,
     "seasonPromotions": 1,
     "seasonRelegations": 1,
@@ -656,9 +656,9 @@
   },
   "1096796": {
     "clubId": "1096796",
-    "skillRating": 2032,
-    "skillRatingUpdatedAt": "2026-12-08T11:30:20+00:00",
-    "divisionUpdatedAt": "2026-12-08T11:30:21+00:00",
+    "skillRating": 2030,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:33+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:35+00:00",
     "currentDivision": 4,
     "seasonPromotions": 2,
     "seasonRelegations": 0,
@@ -668,8 +668,8 @@
   "1885460": {
     "clubId": "1885460",
     "skillRating": 1592,
-    "skillRatingUpdatedAt": "2026-12-08T11:30:23+00:00",
-    "divisionUpdatedAt": "2026-12-08T11:30:24+00:00",
+    "skillRatingUpdatedAt": "2026-12-09T18:26:37+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:38+00:00",
     "currentDivisionRaw": 6,
     "seasonPromotions": 0,
     "seasonRelegations": 0,
@@ -741,5 +741,71 @@
     "seasonRelegations": 1,
     "estimatedDivision": 3,
     "clubName": "FC TURN"
+  },
+  "475882": {
+    "clubId": "475882",
+    "skillRating": 1735,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:12+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:13+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 1,
+    "seasonRelegations": 1,
+    "estimatedDivision": 5,
+    "clubName": "Santa Marinella"
+  },
+  "2031664": {
+    "clubId": "2031664",
+    "skillRating": 1580,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:15+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:16+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 4,
+    "seasonRelegations": 1,
+    "estimatedDivision": 2,
+    "clubName": "fc arnavut"
+  },
+  "17669": {
+    "clubId": "17669",
+    "skillRating": 1911,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:18+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:19+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "fc lariane"
+  },
+  "266131": {
+    "clubId": "266131",
+    "skillRating": 1816,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:21+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:22+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "Akatsuki Pro"
+  },
+  "507260": {
+    "clubId": "507260",
+    "skillRating": 1626,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:24+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:25+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "BBF CDF"
+  },
+  "125382": {
+    "clubId": "125382",
+    "skillRating": 1706,
+    "skillRatingUpdatedAt": "2026-12-09T18:26:27+00:00",
+    "divisionUpdatedAt": "2026-12-09T18:26:28+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "BLACK STARS 2"
   }
 }
