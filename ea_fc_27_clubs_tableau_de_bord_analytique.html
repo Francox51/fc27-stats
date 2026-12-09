@@ -343,7 +343,7 @@
       <!-- Historique des Matchs & Feuille de match -->
       <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- Liste des matchs -->
-        <div class="glass-card rounded-2xl p-5 lg:col-span-7">
+        <div class="glass-card rounded-2xl p-5 lg:col-span-12">
           <div class="mb-4 flex items-center justify-between">
             <div>
               <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
@@ -358,7 +358,7 @@
         </div>
 
         <!-- Détail du match sélectionné -->
-        <div class="glass-card rounded-2xl p-5 lg:col-span-5">
+        <div class="glass-card rounded-2xl p-5 lg:col-span-12">
           <div class="mb-4 flex items-center justify-between">
             <div>
               <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
@@ -431,6 +431,37 @@
       const cleaned = String(val).replace('%', '').replace(',', '.').trim();
       const parsed = parseFloat(cleaned);
       return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    const IMPACT_ROLE_STORAGE_PREFIX = 'fc27-impact-role:';
+
+    function getPlayerImpactRole(playerId) {
+      const key = `${IMPACT_ROLE_STORAGE_PREFIX}${encodeURIComponent(String(playerId))}`;
+      const role = localStorage.getItem(key);
+      return role === 'mdc' || role === 'defender' ? role : 'standard';
+    }
+
+    function calculatePlayerImpactPer90(player, role) {
+      if (player.secondsPlayed < 1800) return null;
+
+      const keyPassPoints = player.assists * 2.5 + player.throughPasses * 0.75;
+      const shotPoints = player.shots > 2 ? player.shots * 0.25 : 0;
+      const successfulTacklePoints = player.tacklesWon === null
+        ? player.tacklesMade * 0.5
+        : player.tacklesWon;
+      const defensivePoints = (
+        successfulTacklePoints + player.interceptions * 0.5
+      ) * (role === 'mdc' || role === 'defender' ? 1.5 : 1);
+      const matchPoints = player.goals * 3
+        + keyPassPoints
+        + shotPoints
+        + player.passesMade * 0.02
+        + defensivePoints
+        + player.saves * 0.75
+        + player.cleanSheet * 1.5
+        - player.redCards * 2;
+
+      return matchPoints * 5400 / player.secondsPlayed;
     }
 
     function translatePos(rawPos) {
@@ -743,6 +774,11 @@
         passesMade: toNum(p.passesMade ?? p.passesmade ?? p.passes_made, 0),
         passAttempts: toNum(p.passAttempts ?? p.passattempts ?? p.pass_attempts, 0),
         tacklesMade: toNum(p.tacklesMade ?? p.tacklesmade ?? p.tackles_made, 0),
+        tacklesWon: p.tacklesWon === undefined || p.tacklesWon === null
+          ? null
+          : toNum(p.tacklesWon, 0),
+        interceptions: toNum(p.interceptions, 0),
+        throughPasses: toNum(p.throughPasses, 0),
         tackleAttempts: toNum(p.tackleAttempts ?? p.tackleattempts ?? p.tackle_attempts, 0),
         saves: toNum(p.saves, 0),
         cleanSheet: toNum(p.cleanSheet ?? p.cleansheet ?? p.clean_sheet, 0),
@@ -1559,6 +1595,15 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             const dnfBadge = m.dnf
               ? '<span title="Déconnexion sans fin de match" class="inline-block rounded border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-amber-300">DNF</span>'
               : '';
+            const skillRatings = [
+              { label: 'Nous', profile: state.clubProfiles[String(m.myClubId)] },
+              { label: 'Adv.', profile: state.clubProfiles[String(m.opponentId)] },
+            ].map(({ label, profile }) => {
+              const hasRating = profile && Number.isFinite(profile.skillRating);
+              const rating = hasRating ? profile.skillRating : '—';
+              const updatedAt = profile ? formatProfileUpdatedAt(profile.skillRatingUpdatedAt) : 'date inconnue';
+              return `<span class="flex items-center justify-between gap-1"><span class="text-slate-500">${label}</span><strong class="font-semibold text-cyanfc" title="Dernier relevé connu : ${updatedAt}">${rating}</strong></span>`;
+            }).join('');
             const previousMeeting = getPreviousMeeting(m);
             const previousMeetingHtml = previousMeeting
               ? `<span class="mt-1 block text-[9px] font-normal text-slate-400">Précédent : ${previousMeeting.gf}-${previousMeeting.ga} · ${getMatchDateLabel(previousMeeting)}</span>`
@@ -1579,10 +1624,11 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
               <td class="px-1.5 py-2 align-top text-left"><div class="min-w-0">${primaryTrendHtml}</div></td>
               <td class="px-1.5 py-2 align-top text-left"><div class="flex min-w-0 flex-wrap gap-1">${secondaryTrendsHtml}</div></td>
               <td class="px-1.5 py-2 align-top text-center">${noteVal}</td>
+              <td class="px-1.5 py-2 align-top text-[9px] leading-tight"><div class="flex flex-col gap-1">${skillRatings}</div></td>
               <td class="px-1.5 py-2 align-top text-right">${statsHtml}</td>
             </tr>`;
           }).join('')
-        : `<tr><td colspan="9" class="px-3 py-4 text-center text-xs text-slate-400">Aucun match.</td></tr>`;
+        : `<tr><td colspan="8" class="px-3 py-4 text-center text-xs text-slate-400">Aucun match.</td></tr>`;
 
       const countNote = matches.length > 10 ? `<span class="text-[11px] text-slate-400">(10 derniers sur ${matches.length})</span>` : '';
 
@@ -1604,15 +1650,16 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             <span class="rounded bg-white/5 px-1.5 py-0.5">Diff <strong class="${s.diff > 0 ? 'text-emerald-400' : s.diff < 0 ? 'text-rose-400' : 'text-white'}">${fmtDiff(s.diff)}</strong></span>
           </div>
         </div>
-        <div class="overflow-hidden">
-          <table class="w-full table-fixed border-collapse text-left">
+        <div class="overflow-x-auto">
+          <table class="w-full table-fixed border-collapse text-left" style="min-width: 1080px">
             <colgroup>
+              <col style="width: 7%">
+              <col style="width: 13%">
               <col style="width: 9%">
               <col style="width: 16%">
-              <col style="width: 12%">
-              <col style="width: 18%">
-              <col style="width: 18%">
+              <col style="width: 16%">
               <col style="width: 10%">
+              <col style="width: 12%">
               <col style="width: 17%">
             </colgroup>
             <thead class="border-b border-white/10 bg-pitch-950/30 text-[9px] uppercase leading-tight tracking-wide text-slate-400">
@@ -1623,6 +1670,7 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
                 <th class="px-1.5 py-2 text-left">Tendance principale</th>
                 <th class="px-1.5 py-2 text-left">Tendances secondaires</th>
                 <th class="px-1.5 py-2 text-center">Notes</th>
+                <th class="px-1.5 py-2 text-center" title="Dernier Skill Rating connu, pas nécessairement celui du jour du match">Skill Rating<br><span class="normal-case tracking-normal">dernier relevé connu</span></th>
                 <th class="px-1.5 py-2 text-right">Stats match</th>
               </tr>
             </thead>
@@ -1960,38 +2008,48 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Performances individuelles</h4>
             <span class="text-[11px] text-slate-500">${matchPlayers.length} joueur${matchPlayers.length > 1 ? 's' : ''}</span>
           </div>
-          <div class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-400" aria-label="Légende de l'indice statistique d'impact">
-            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Fort : 5+ pts/90</span>
-            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Modéré : 2 à 4,9 pts/90</span>
-            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-rose-400"></span>Faible : moins de 2 pts/90</span>
-          </div>
+          <p class="text-[10px] text-slate-400">Impact maison /90 : passes décisives et ballons en profondeur réussis (indicateurs EA disponibles pour les passes clés), tacles gagnés et interceptions. Les actions défensives sont majorées de 50 % pour les rôles MDC/Défenseur. Les tirs comptent seulement à partir de 3 tentatives; note masquée sous 30 minutes. Le rôle choisi est mémorisé sur cet appareil.</p>
           <div class="grid grid-cols-1 gap-2.5 xl:grid-cols-2">
           ${matchPlayers
             .map((p) => {
-              const pGaPer90 = p.secondsPlayed > 0 ? (((p.goals + p.assists) / p.secondsPlayed) * 5400).toFixed(2) : null;
-              const pShotPct = p.shots > 0 ? Math.round((p.goals / p.shots) * 100) + '%' : null;
-              const impactPer90 = p.secondsPlayed > 0
-                ? (p.goals * 3 + p.assists * 2.5 + p.shots * 0.25 + p.passesMade * 0.02
-                  + p.tacklesMade * 0.5 + p.saves * 0.75 + p.cleanSheet * 1.5 - p.redCards * 2)
-                  * 5400 / p.secondsPlayed
+              const hasReliablePer90 = p.secondsPlayed >= 1800;
+              const pGaPer90 = hasReliablePer90
+                ? (((p.goals + p.assists) / p.secondsPlayed) * 5400).toFixed(2)
                 : null;
+              const pShotPct = p.shots > 0 ? Math.round((p.goals / p.shots) * 100) + '%' : null;
+              const playerKey = String(p.playerId || p.name);
+              const role = getPlayerImpactRole(playerKey);
+              const impactPer90 = calculatePlayerImpactPer90(p, role);
               const impact = impactPer90 === null
-                ? { label: 'Impact non évalué', color: 'border-l-slate-600 text-slate-400' }
-                : impactPer90 >= 5
-                  ? { label: 'Impact fort', color: 'border-l-emerald-400 text-emerald-300' }
-                  : impactPer90 >= 2
-                    ? { label: 'Impact modéré', color: 'border-l-amber-400 text-amber-300' }
-                    : { label: 'Impact faible', color: 'border-l-rose-400 text-rose-300' };
+                ? { label: 'Impact non évalué (<30 min)', color: 'text-slate-400' }
+                : impactPer90 >= 20
+                  ? { label: 'Impact fort', color: 'text-emerald-300' }
+                  : impactPer90 >= 8
+                    ? { label: 'Impact modéré', color: 'text-amber-300' }
+                    : { label: 'Impact faible', color: 'text-rose-300' };
+              const impactRoleOptions = [
+                ['standard', 'Autre poste'],
+                ['mdc', 'MDC'],
+                ['defender', 'Défenseur'],
+              ].map(([value, label]) => (
+                `<option value="${value}"${role === value ? ' selected' : ''}>${label}</option>`
+              )).join('');
               return `
-              <article class="min-w-0 rounded-xl border border-l-4 border-white/10 ${impact.color.split(' ')[0]} bg-pitch-900/80 p-3">
+              <article class="min-w-0 rounded-xl border border-l-4 border-white/10 border-l-cyanfc bg-pitch-900/80 p-3">
                 <div class="flex min-w-0 items-center justify-between gap-2">
                   <div class="flex min-w-0 items-center gap-2">
                     <span class="truncate text-xs font-bold text-white">${p.name}</span>
                     <span class="shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">${p.position}</span>
                     ${p.mom ? '<span class="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">HDM</span>' : ''}
                   </div>
-                  <span class="shrink-0 text-[10px] font-semibold ${impact.color.split(' ')[1]}" title="Indice statistique par 90 min, sans utiliser la note EA">${impact.label}${impactPer90 !== null ? ` · ${impactPer90.toFixed(1)} pts/90` : ''}</span>
+                  <span class="shrink-0 text-right text-[10px] font-semibold ${impact.color}" title="Indice statistique maison par 90 minutes">${impact.label}${impactPer90 !== null ? ` · ${impactPer90.toFixed(1)} pts/90` : ''}</span>
                 </div>
+                <label class="mt-2 flex items-center gap-2 text-[10px] text-slate-500">
+                  Rôle pris en compte
+                  <select data-impact-role data-player-id="${encodeURIComponent(playerKey)}" aria-label="Rôle d'impact pour ${p.name}" class="rounded border border-white/10 bg-pitch-950 px-2 py-1 text-[10px] text-slate-200 focus:border-cyanfc focus:outline-none">
+                    ${impactRoleOptions}
+                  </select>
+                </label>
                 <dl class="mt-3 grid grid-cols-3 gap-2 border-t border-white/5 pt-2.5 text-[10px]">
                   <div class="rounded-lg bg-pitch-950/60 p-2">
                     <dt class="text-slate-500">Buts</dt>
@@ -2006,16 +2064,16 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
                     <dd class="mt-0.5 text-xs font-bold text-white">${p.shots}${pShotPct ? ` <span class="text-volt">(${pShotPct})</span>` : ''}</dd>
                   </div>
                   <div class="rounded-lg bg-pitch-950/60 p-2">
-                    <dt class="text-slate-500">G+A / 90</dt>
-                    <dd class="mt-0.5 text-xs font-bold text-cyanfc">${pGaPer90 || '—'}</dd>
+                    <dt class="text-slate-500">G+A / 90 <span title="Masqué si moins de 30 minutes jouées">*</span></dt>
+                    <dd class="mt-0.5 text-xs font-bold text-cyanfc">${pGaPer90 || (p.secondsPlayed > 0 ? '— (<30 min)' : '—')}</dd>
                   </div>
                   <div class="rounded-lg bg-pitch-950/60 p-2">
-                    <dt class="text-slate-500">Passes</dt>
-                    <dd class="mt-0.5 text-xs font-bold text-white">${p.passesMade}/${p.passAttempts}</dd>
+                    <dt class="text-slate-500">Ballons en profondeur</dt>
+                    <dd class="mt-0.5 text-xs font-bold text-white">${p.throughPasses}</dd>
                   </div>
                   <div class="rounded-lg bg-pitch-950/60 p-2">
                     <dt class="text-slate-500">Tacles</dt>
-                    <dd class="mt-0.5 text-xs font-bold text-white">${p.tacklesMade}/${p.tackleAttempts}</dd>
+                    <dd class="mt-0.5 text-xs font-bold text-white">${p.tacklesWon === null ? `${p.tacklesMade}/${p.tackleAttempts}` : `${p.tacklesWon} gagnés`}</dd>
                   </div>
                 </dl>
               </article>
@@ -2130,6 +2188,23 @@ gaPer90: { label: 'Efficacité G+A / 90 min', key: 'gaPer90', color: '#22d3ee' }
           renderMatchDetail(matchId);
         });
       }
+
+      document.getElementById('matchDetailBox').addEventListener('change', (event) => {
+        const roleSelect = event.target.closest('select[data-impact-role]');
+        if (!roleSelect) return;
+        if (!['standard', 'mdc', 'defender'].includes(roleSelect.value)) {
+          throw new Error(`Rôle d'impact non reconnu : ${roleSelect.value}`);
+        }
+
+        const storageKey = `${IMPACT_ROLE_STORAGE_PREFIX}${roleSelect.dataset.playerId}`;
+        try {
+          localStorage.setItem(storageKey, roleSelect.value);
+        } catch (error) {
+          showToast(`Impossible d'enregistrer le rôle de ce joueur : ${error.message}`, 'error');
+          return;
+        }
+        renderMatchDetail(state.selectedMatchId);
+      });
 
       autoLoadMatchData();
 
