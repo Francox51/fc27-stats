@@ -3235,5 +3235,265 @@
         "Relance risquée"
       ]
     }
+  },
+  "243030786270116": {
+    "matchId": 243030786270116,
+    "club": {
+      "note_20": 3.7,
+      "detail_notes": {
+        "attaque_5": 0.9,
+        "construction_7": 1.8,
+        "progression_3": 0.7,
+        "defense_5": 0.3
+      },
+      "tendances": [
+        "Match subi",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Défense agressive"
+      ]
+    },
+    "adversaire": {
+      "note_20": 10.3,
+      "detail_notes": {
+        "attaque_5": 2.3,
+        "construction_7": 4.2,
+        "progression_3": 0.5,
+        "defense_5": 3.3
+      },
+      "tendances": [
+        "Domination maîtrisée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Construction verticale"
+      ]
+    }
+  },
+  "243036456750308": {
+    "matchId": 243036456750308,
+    "club": {
+      "note_20": 9.0,
+      "detail_notes": {
+        "attaque_5": 1.2,
+        "construction_7": 2.4,
+        "progression_3": 2.7,
+        "defense_5": 2.7
+      },
+      "tendances": [
+        "Domination sans finition",
+        "Récupération haute",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Domination sans finition",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Percussion en dribble"
+      ]
+    },
+    "adversaire": {
+      "note_20": 7.9,
+      "detail_notes": {
+        "attaque_5": 1.3,
+        "construction_7": 2.4,
+        "progression_3": 0.5,
+        "defense_5": 3.7
+      },
+      "tendances": [
+        "Réalisme en contre"
+      ],
+      "tendance_principale": "Réalisme en contre",
+      "tendances_secondaires": []
+    }
+  },
+  "243060366380319": {
+    "matchId": 243060366380319,
+    "club": {
+      "note_20": 10.6,
+      "detail_notes": {
+        "attaque_5": 1.1,
+        "construction_7": 4.4,
+        "progression_3": 2.5,
+        "defense_5": 2.6
+      },
+      "tendances": [
+        "Domination sans finition",
+        "Jeu sur les ailes",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Domination sans finition",
+      "tendances_secondaires": [
+        "Jeu sur les ailes",
+        "Défense agressive"
+      ]
+    },
+    "adversaire": {
+      "note_20": 8.2,
+      "detail_notes": {
+        "attaque_5": 1.5,
+        "construction_7": 2.6,
+        "progression_3": 1.4,
+        "defense_5": 2.7
+      },
+      "tendances": [
+        "Réalisme en contre"
+      ],
+      "tendance_principale": "Réalisme en contre",
+      "tendances_secondaires": []
+    }
+  },
+  "243088682060312": {
+    "matchId": 243088682060312,
+    "club": {
+      "note_20": 12.9,
+      "detail_notes": {
+        "attaque_5": 1.8,
+        "construction_7": 5.8,
+        "progression_3": 2.4,
+        "defense_5": 2.9
+      },
+      "tendances": [
+        "Domination maîtrisée",
+        "Jeu sur les ailes",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Jeu sur les ailes",
+        "Percussion en dribble"
+      ]
+    },
+    "adversaire": {
+      "note_20": 5.1,
+      "detail_notes": {
+        "attaque_5": 1.0,
+        "construction_7": 1.7,
+        "progression_3": 0.5,
+        "defense_5": 1.9
+      },
+      "tendances": [
+        "Match subi",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Défense agressive"
+      ]
+    }
+  },
+  "243104580760047": {
+    "matchId": 243104580760047,
+    "club": {
+      "note_20": 9.5,
+      "detail_notes": {
+        "attaque_5": 1.6,
+        "construction_7": 3.4,
+        "progression_3": 1.2,
+        "defense_5": 3.3
+      },
+      "tendances": [
+        "Hold-up",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Hold-up",
+      "tendances_secondaires": [
+        "Défense agressive"
+      ]
+    },
+    "adversaire": {
+      "note_20": 10.3,
+      "detail_notes": {
+        "attaque_5": 1.3,
+        "construction_7": 5.2,
+        "progression_3": 2.0,
+        "defense_5": 1.8
+      },
+      "tendances": [
+        "Match disputé",
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Récupération haute",
+        "Jeu sur les ailes"
+      ]
+    }
+  },
+  "243104824660001": {
+    "matchId": 243104824660001,
+    "club": {
+      "note_20": 5.5,
+      "detail_notes": {
+        "attaque_5": 1.1,
+        "construction_7": 3.3,
+        "progression_3": 0.4,
+        "defense_5": 0.7
+      },
+      "tendances": [
+        "Match subi",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Défense agressive"
+      ]
+    },
+    "adversaire": {
+      "note_20": 12.9,
+      "detail_notes": {
+        "attaque_5": 2.3,
+        "construction_7": 6.0,
+        "progression_3": 1.5,
+        "defense_5": 3.1
+      },
+      "tendances": [
+        "Domination maîtrisée",
+        "Construction verticale",
+        "Percussion en dribble"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": [
+        "Construction verticale",
+        "Percussion en dribble"
+      ]
+    }
+  },
+  "243208318570360": {
+    "matchId": 243208318570360,
+    "club": {
+      "note_20": 8.7,
+      "detail_notes": {
+        "attaque_5": 1.1,
+        "construction_7": 3.6,
+        "progression_3": 2.4,
+        "defense_5": 1.6
+      },
+      "tendances": [
+        "Match subi",
+        "Défense agressive"
+      ],
+      "tendance_principale": "Match subi",
+      "tendances_secondaires": [
+        "Défense agressive"
+      ]
+    },
+    "adversaire": {
+      "note_20": 11.3,
+      "detail_notes": {
+        "attaque_5": 1.9,
+        "construction_7": 4.8,
+        "progression_3": 2.3,
+        "defense_5": 2.3
+      },
+      "tendances": [
+        "Domination maîtrisée"
+      ],
+      "tendance_principale": "Domination maîtrisée",
+      "tendances_secondaires": []
+    }
   }
 }

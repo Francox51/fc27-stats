@@ -210,9 +210,9 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1890,
-    "skillRatingUpdatedAt": "2026-12-09T18:26:41+00:00",
-    "divisionUpdatedAt": "2026-12-09T18:26:42+00:00",
+    "skillRating": 1796,
+    "skillRatingUpdatedAt": "2026-12-10T11:17:19+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:17:20+00:00",
     "clubName": "Azertyteam",
     "seasonPromotions": 4,
     "seasonRelegations": 2,
@@ -331,14 +331,14 @@
   },
   "2919": {
     "clubId": "2919",
-    "skillRating": 1737,
-    "skillRatingUpdatedAt": "2026-12-03T22:36:46+00:00",
-    "divisionUpdatedAt": "2026-12-02T23:23:57+00:00",
-    "currentDivisionRaw": 9,
+    "skillRating": 1870,
+    "skillRatingUpdatedAt": "2026-12-10T11:17:07+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:17:08+00:00",
     "seasonPromotions": 3,
     "seasonRelegations": 2,
     "estimatedDivision": 4,
-    "clubName": "Dö ßrazïl"
+    "clubName": "Dö ßrazïl",
+    "currentDivision": 5
   },
   "1425": {
     "clubId": "1425",
@@ -744,9 +744,9 @@
   },
   "475882": {
     "clubId": "475882",
-    "skillRating": 1735,
-    "skillRatingUpdatedAt": "2026-12-09T18:26:12+00:00",
-    "divisionUpdatedAt": "2026-12-09T18:26:13+00:00",
+    "skillRating": 1757,
+    "skillRatingUpdatedAt": "2026-12-10T11:17:10+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:17:11+00:00",
     "currentDivisionRaw": 6,
     "seasonPromotions": 1,
     "seasonRelegations": 1,
@@ -755,20 +755,20 @@
   },
   "2031664": {
     "clubId": "2031664",
-    "skillRating": 1580,
-    "skillRatingUpdatedAt": "2026-12-09T18:26:15+00:00",
-    "divisionUpdatedAt": "2026-12-09T18:26:16+00:00",
-    "currentDivision": 3,
+    "skillRating": 1563,
+    "skillRatingUpdatedAt": "2026-12-10T11:17:13+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:17:14+00:00",
+    "currentDivision": 4,
     "seasonPromotions": 4,
-    "seasonRelegations": 1,
-    "estimatedDivision": 2,
+    "seasonRelegations": 2,
+    "estimatedDivision": 3,
     "clubName": "fc arnavut"
   },
   "17669": {
     "clubId": "17669",
-    "skillRating": 1911,
-    "skillRatingUpdatedAt": "2026-12-09T18:26:18+00:00",
-    "divisionUpdatedAt": "2026-12-09T18:26:19+00:00",
+    "skillRating": 1961,
+    "skillRatingUpdatedAt": "2026-12-10T11:17:16+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:17:17+00:00",
     "currentDivision": 3,
     "seasonPromotions": 3,
     "seasonRelegations": 0,
@@ -807,5 +807,71 @@
     "seasonRelegations": 0,
     "estimatedDivision": 3,
     "clubName": "BLACK STARS 2"
+  },
+  "521832": {
+    "clubId": "521832",
+    "skillRating": 1954,
+    "skillRatingUpdatedAt": "2026-12-10T11:16:49+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:16:50+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "DduriXXVII"
+  },
+  "15945": {
+    "clubId": "15945",
+    "skillRating": 2064,
+    "skillRatingUpdatedAt": "2026-12-10T11:16:52+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:16:53+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 5,
+    "seasonRelegations": 2,
+    "estimatedDivision": 2,
+    "clubName": "PIRATE PROJECT"
+  },
+  "466490": {
+    "clubId": "466490",
+    "skillRating": 1617,
+    "skillRatingUpdatedAt": "2026-12-10T11:16:55+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:16:56+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 2,
+    "seasonRelegations": 1,
+    "estimatedDivision": 4,
+    "clubName": "FC CERES"
+  },
+  "50021": {
+    "clubId": "50021",
+    "skillRating": 1619,
+    "skillRatingUpdatedAt": "2026-12-10T11:16:58+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:16:59+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 2,
+    "seasonRelegations": 1,
+    "estimatedDivision": 4,
+    "clubName": "Marega FC"
+  },
+  "184464": {
+    "clubId": "184464",
+    "skillRating": 1744,
+    "skillRatingUpdatedAt": "2026-12-10T11:17:01+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:17:02+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "andzouani FC"
+  },
+  "23285": {
+    "clubId": "23285",
+    "skillRating": 1719,
+    "skillRatingUpdatedAt": "2026-12-10T11:17:04+00:00",
+    "divisionUpdatedAt": "2026-12-10T11:17:05+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "Team Forward"
   }
 }
