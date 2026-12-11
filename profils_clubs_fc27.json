@@ -210,9 +210,9 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1796,
-    "skillRatingUpdatedAt": "2026-12-10T11:17:19+00:00",
-    "divisionUpdatedAt": "2026-12-10T11:17:20+00:00",
+    "skillRating": 1752,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:35+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:36+00:00",
     "clubName": "Azertyteam",
     "seasonPromotions": 4,
     "seasonRelegations": 2,
@@ -811,8 +811,8 @@
   "521832": {
     "clubId": "521832",
     "skillRating": 1954,
-    "skillRatingUpdatedAt": "2026-12-10T11:16:49+00:00",
-    "divisionUpdatedAt": "2026-12-10T11:16:50+00:00",
+    "skillRatingUpdatedAt": "2026-12-11T21:14:32+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:33+00:00",
     "currentDivision": 4,
     "seasonPromotions": 2,
     "seasonRelegations": 0,
@@ -873,5 +873,104 @@
     "seasonRelegations": 0,
     "estimatedDivision": 2,
     "clubName": "Team Forward"
+  },
+  "2554570": {
+    "clubId": "2554570",
+    "skillRating": 1637,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:04+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:06+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "KLMYS"
+  },
+  "186883": {
+    "clubId": "186883",
+    "skillRating": 1817,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:07+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:08+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "Mugiwaranooo"
+  },
+  "694960": {
+    "clubId": "694960",
+    "skillRating": 1722,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:10+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:11+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 2,
+    "seasonRelegations": 1,
+    "estimatedDivision": 4,
+    "clubName": "LA PUUANTERIE"
+  },
+  "2213379": {
+    "clubId": "2213379",
+    "skillRating": 1675,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:13+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:14+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 4,
+    "seasonRelegations": 1,
+    "estimatedDivision": 2,
+    "clubName": "FC Turfu"
+  },
+  "2520394": {
+    "clubId": "2520394",
+    "skillRating": 1688,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:16+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:18+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "UnbreakableXI"
+  },
+  "831516": {
+    "clubId": "831516",
+    "skillRating": 1883,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:20+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:21+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 0,
+    "seasonRelegations": 0,
+    "estimatedDivision": 5,
+    "clubName": "FC Jujupsg"
+  },
+  "325488": {
+    "clubId": "325488",
+    "skillRating": 1703,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:23+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:24+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "Tebourba FC"
+  },
+  "713582": {
+    "clubId": "713582",
+    "skillRating": 1648,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:26+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:27+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "Chimay Sport"
+  },
+  "148931": {
+    "clubId": "148931",
+    "skillRating": 1752,
+    "skillRatingUpdatedAt": "2026-12-11T21:14:29+00:00",
+    "divisionUpdatedAt": "2026-12-11T21:14:30+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 2,
+    "seasonRelegations": 0,
+    "estimatedDivision": 3,
+    "clubName": "SELECAOO FC"
   }
 }
