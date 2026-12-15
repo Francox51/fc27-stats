@@ -4534,5 +4534,78 @@
         "Défense agressive"
       ]
     }
+  },
+  "255422311760202": {
+    "matchId": 255422311760202,
+    "club": {
+      "note_20": 6.8,
+      "detail_notes": {
+        "attaque_5": 1.6,
+        "construction_7": 2.3,
+        "progression_3": 1.5,
+        "defense_5": 1.4
+      },
+      "tendances": [
+        "Match disputé"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": []
+    },
+    "adversaire": {
+      "note_20": 13.4,
+      "detail_notes": {
+        "attaque_5": 2.3,
+        "construction_7": 6.8,
+        "progression_3": 1.7,
+        "defense_5": 2.6
+      },
+      "tendances": [
+        "Match disputé",
+        "Relance risquée",
+        "Construction verticale"
+      ],
+      "tendance_principale": "Match disputé",
+      "tendances_secondaires": [
+        "Relance risquée",
+        "Construction verticale"
+      ]
+    }
+  },
+  "255450357690311": {
+    "matchId": 255450357690311,
+    "club": {
+      "note_20": 7.7,
+      "detail_notes": {
+        "attaque_5": 2.1,
+        "construction_7": 1.4,
+        "progression_3": 1.6,
+        "defense_5": 2.6
+      },
+      "tendances": [
+        "Match équilibré",
+        "Relance risquée"
+      ],
+      "tendance_principale": "Match équilibré",
+      "tendances_secondaires": [
+        "Relance risquée"
+      ]
+    },
+    "adversaire": {
+      "note_20": 8.1,
+      "detail_notes": {
+        "attaque_5": 1.6,
+        "construction_7": 4.2,
+        "progression_3": 0.9,
+        "defense_5": 1.4
+      },
+      "tendances": [
+        "Match équilibré",
+        "Récupération haute"
+      ],
+      "tendance_principale": "Match équilibré",
+      "tendances_secondaires": [
+        "Récupération haute"
+      ]
+    }
   }
 }

@@ -2172,5 +2172,37 @@
     "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99160218.png",
     "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l99110205.png",
     "season": 2
+  },
+  {
+    "matchId": 255450357690311,
+    "timestamp": "2026-12-15T22:24:01+01:00",
+    "matchType": "leagueMatch",
+    "clubId": 73986,
+    "clubName": "AZERTYTEAM",
+    "opponentId": 1906949,
+    "opponentName": "fc Yuzbir",
+    "goals": 5,
+    "goalsAgainst": 4,
+    "result": "win",
+    "dnf": false,
+    "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l131823.png",
+    "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l110955.png",
+    "season": 2
+  },
+  {
+    "matchId": 255422311760202,
+    "timestamp": "2026-12-15T22:06:20+01:00",
+    "matchType": "leagueMatch",
+    "clubId": 73986,
+    "clubName": "AZERTYTEAM",
+    "opponentId": 1906949,
+    "opponentName": "fc Yuzbir",
+    "goals": 3,
+    "goalsAgainst": 6,
+    "result": "loss",
+    "dnf": false,
+    "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l131823.png",
+    "opponentCrestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l110955.png",
+    "season": 2
   }
 ]
