@@ -210,9 +210,9 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1754,
-    "skillRatingUpdatedAt": "2026-12-15T21:26:07+00:00",
-    "divisionUpdatedAt": "2026-12-15T21:26:09+00:00",
+    "skillRating": 1770,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:29+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:30+00:00",
     "clubName": "Azertyteam",
     "seasonPromotions": 5,
     "seasonRelegations": 3,
@@ -1181,5 +1181,115 @@
     "seasonRelegations": 0,
     "estimatedDivision": 4,
     "clubName": "fc Yuzbir"
+  },
+  "2680870": {
+    "clubId": "2680870",
+    "skillRating": 1831,
+    "skillRatingUpdatedAt": "2026-12-16T23:07:57+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:07:58+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "Cyrano Fc"
+  },
+  "203766": {
+    "clubId": "203766",
+    "skillRating": 1634,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:00+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:01+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 3,
+    "seasonRelegations": 2,
+    "estimatedDivision": 4,
+    "clubName": "ßRIGADE PHAÑTØM"
+  },
+  "9444": {
+    "clubId": "9444",
+    "skillRating": 1782,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:02+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:03+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 10,
+    "seasonRelegations": 7,
+    "estimatedDivision": 2,
+    "clubName": "I Grandiosi"
+  },
+  "88277": {
+    "clubId": "88277",
+    "skillRating": 1863,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:05+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:06+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "Legio Lunensis"
+  },
+  "646996": {
+    "clubId": "646996",
+    "skillRating": 1887,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:08+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:09+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "FC Loby"
+  },
+  "22943": {
+    "clubId": "22943",
+    "skillRating": 1791,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:11+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:12+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "Charbon FC"
+  },
+  "474142": {
+    "clubId": "474142",
+    "skillRating": 1704,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:14+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:18+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "I TORRESI"
+  },
+  "493519": {
+    "clubId": "493519",
+    "skillRating": 1693,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:20+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:21+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 6,
+    "seasonRelegations": 4,
+    "estimatedDivision": 3,
+    "clubName": "SD 96"
+  },
+  "4469": {
+    "clubId": "4469",
+    "skillRating": 1791,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:23+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:24+00:00",
+    "currentDivisionRaw": 6,
+    "seasonPromotions": 0,
+    "seasonRelegations": 0,
+    "estimatedDivision": 5,
+    "clubName": "Los Muertos"
+  },
+  "470981": {
+    "clubId": "470981",
+    "skillRating": 1723,
+    "skillRatingUpdatedAt": "2026-12-16T23:08:26+00:00",
+    "divisionUpdatedAt": "2026-12-16T23:08:27+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "GPC94"
   }
 }
