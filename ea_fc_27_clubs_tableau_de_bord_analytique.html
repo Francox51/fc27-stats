@@ -175,6 +175,69 @@
       </div>
     </section>
 
+    <!-- Niveau technique EA -->
+    <section id="skillLevelCard" class="glass-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Niveau technique EA</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="skillRatingValue" class="font-display text-5xl font-bold text-white">—</span>
+            <span class="text-sm font-semibold text-slate-400">skill rating</span>
+          </div>
+          <p id="skillRatingStatus" class="mt-2 text-sm font-semibold text-cyanfc">Chargement du benchmark…</p>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-right sm:min-w-[440px]">
+          <div class="border-r border-white/10 pr-3">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500">P25</p>
+            <p id="skillP25" class="mt-1 text-lg font-bold text-slate-200">—</p>
+          </div>
+          <div class="border-r border-white/10 pr-3">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500">P50</p>
+            <p id="skillMedian" class="mt-1 text-lg font-bold text-slate-200">—</p>
+          </div>
+          <div class="border-r border-white/10 pr-3">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500">P75</p>
+            <p id="skillP75" class="mt-1 text-lg font-bold text-slate-200">—</p>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-slate-500">P90</p>
+            <p id="skillP90" class="mt-1 text-lg font-bold text-slate-200">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div id="skillCurveWrap" class="relative h-36 overflow-hidden rounded-xl border border-white/[0.06] bg-slate-950/50 px-2 pb-2 pt-4 sm:h-44">
+          <svg id="skillCurve" class="h-full w-full overflow-visible" viewBox="0 0 800 180" role="img" aria-label="Courbe de distribution du skill rating">
+            <defs>
+              <linearGradient id="skillAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.48"></stop>
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.03"></stop>
+              </linearGradient>
+              <filter id="skillGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+                <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+              </filter>
+            </defs>
+            <path id="skillGridLine" d="" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="4 7"></path>
+            <g id="skillPercentileGuides" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 6" opacity="0.55"></g>
+            <g id="skillPercentileLabels" fill="#94a3b8" font-size="11" font-weight="700"></g>
+            <path id="skillArea" d="" fill="url(#skillAreaGradient)"></path>
+            <path id="skillLine" d="" fill="none" stroke="#67e8f9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#skillGlow)"></path>
+            <line id="skillMarkerLine" x1="400" y1="18" x2="400" y2="154" stroke="#a3e635" stroke-width="3"></line>
+            <circle id="skillMarkerDot" cx="400" cy="18" r="7" fill="#a3e635" stroke="#f8fafc" stroke-width="3"></circle>
+            <text id="skillMarkerLabel" x="400" y="12" fill="#d9f99d" font-size="14" font-weight="800" text-anchor="middle">AZERTYTEAM</text>
+          </svg>
+        </div>
+        <div class="mt-2 flex justify-between text-[10px] text-slate-500">
+          <span id="skillMin">—</span>
+          <span id="skillP50Label">Médiane —</span>
+          <span id="skillMax">—</span>
+        </div>
+        <p id="skillBenchmarkLabel" class="mt-3 text-xs text-slate-400">Benchmark en cours…</p>
+      </div>
+    </section>
+
     <!-- Contenu principal du Dashboard -->
     <div id="dashboardContent" class="space-y-6">
 
@@ -403,6 +466,11 @@
       'https://raw.githubusercontent.com/Francox51/fc27-stats/main/evaluation_matchs_fc27.json',
     ];
 
+    const AUTO_SKILL_RATINGS_URLS = [
+      './skill_ratings_1000.json',
+      'https://raw.githubusercontent.com/Francox51/fc27-stats/main/skill_ratings_1000.json',
+    ];
+
     // --- ÉTAT GLOBAL ---
     const state = {
       isDemo: true,
@@ -416,6 +484,7 @@
       playersSummary: [],
       regularClubPlayerNames: new Set(),
       clubProfiles: {},
+      skillRatingsBenchmark: {},
       selectedMatchId: null,
       matchHistoryTab: null,
       sortKey: 'ga',
@@ -583,17 +652,21 @@
     }
 
     async function autoLoadMatchData() {
-      const [matchRows, playerRows, oppPlayerRows, evaluationMap, clubProfiles] = await Promise.all([
+      const [matchRows, playerRows, oppPlayerRows, evaluationMap, clubProfiles, skillRatingsBenchmark] = await Promise.all([
         fetchJsonRowsFromUrls(AUTO_MATCHES_URLS),
         fetchJsonRowsFromUrls(AUTO_PLAYERS_URLS),
         fetchJsonRowsFromUrls(AUTO_OPPONENT_PLAYERS_URLS),
         fetchJsonObjectFromUrls(AUTO_EVALUATIONS_URLS),
         fetchJsonObjectFromUrls(AUTO_CLUB_PROFILES_URLS),
+        fetchJsonObjectFromUrls(AUTO_SKILL_RATINGS_URLS),
       ]);
 
       state.matchEvaluations = (evaluationMap && typeof evaluationMap === 'object') ? evaluationMap : {};
       state.clubProfiles = (clubProfiles && typeof clubProfiles === 'object')
         ? clubProfiles
+        : {};
+      state.skillRatingsBenchmark = (skillRatingsBenchmark && typeof skillRatingsBenchmark === 'object')
+        ? skillRatingsBenchmark
         : {};
 
 
@@ -1202,6 +1275,7 @@
       sm.innerHTML = `<span class="h-2 w-2 rounded-full ${state.isDemo ? 'bg-amber-400' : 'bg-volt'}"></span> Matchs : <strong class="text-white">${state.matches.length}</strong>${state.isDemo ? ' (démo)' : ''}`;
       sp.innerHTML = `<span class="h-2 w-2 rounded-full ${state.isDemo ? 'bg-amber-400' : 'bg-cyanfc'}"></span> Joueurs : <strong class="text-white">${state.playersSummary.length}</strong>${state.isDemo ? ' (démo)' : ''}`;
 
+      renderSkillLevel();
       renderKPIs();
       renderPlayersChart();
       populatePositionFilter();
@@ -1210,6 +1284,137 @@
       renderMatchDetail(state.selectedMatchId);
       setTimeout(() => { if (typeof window.updateDevAxes === 'function') window.updateDevAxes(); }, 150);
       if (typeof window.updateDevAxes === "function") window.updateDevAxes();
+    }
+
+    // --- RENDU DU NIVEAU TECHNIQUE EA ---
+    function renderSkillLevel() {
+      const selectedProfile = state.selectedClubId
+        ? state.clubProfiles[String(state.selectedClubId)]
+        : null;
+      const rating = Number(selectedProfile?.skillRating)
+        || Number(state.skillRatingsBenchmark?.[String(state.selectedClubId)]?.skillRating)
+        || 0;
+
+      const benchmark = Object.values(state.skillRatingsBenchmark || {})
+        .map((club) => Number(club?.skillRating))
+        .filter((value) => Number.isFinite(value) && value > 0)
+        .sort((a, b) => a - b);
+
+      if (!rating) {
+        document.getElementById('skillRatingStatus').textContent = 'Skill rating indisponible';
+        document.getElementById('skillBenchmarkLabel').textContent = 'Aucune donnée technique chargée.';
+        return;
+      }
+
+      const percentileValue = (values, percentile) => {
+        if (!values.length) return 0;
+        const position = ((values.length - 1) * percentile) / 100;
+        const lower = Math.floor(position);
+        const upper = Math.min(lower + 1, values.length - 1);
+        const fraction = position - lower;
+        return values[lower] * (1 - fraction) + values[upper] * fraction;
+      };
+
+      const p25 = benchmark.length ? percentileValue(benchmark, 25) : 0;
+      const p50 = benchmark.length ? percentileValue(benchmark, 50) : 0;
+      const p75 = benchmark.length ? percentileValue(benchmark, 75) : 0;
+      const p90 = benchmark.length ? percentileValue(benchmark, 90) : 0;
+      const minimum = benchmark.length ? benchmark[0] : rating;
+      const maximum = benchmark.length ? benchmark[benchmark.length - 1] : rating;
+
+      document.getElementById('skillRatingValue').textContent = rating.toLocaleString('fr-FR');
+
+      if (benchmark.length) {
+        document.getElementById('skillRatingStatus').textContent = 'Courbe du pool observé';
+        document.getElementById('skillP25').textContent = Math.round(p25).toLocaleString('fr-FR');
+        document.getElementById('skillMedian').textContent = Math.round(p50).toLocaleString('fr-FR');
+        document.getElementById('skillP75').textContent = Math.round(p75).toLocaleString('fr-FR');
+        document.getElementById('skillP90').textContent = Math.round(p90).toLocaleString('fr-FR');
+        document.getElementById('skillMin').textContent = minimum.toLocaleString('fr-FR');
+        document.getElementById('skillP50Label').textContent = `Médiane ${Math.round(p50).toLocaleString('fr-FR')}`;
+        document.getElementById('skillMax').textContent = maximum.toLocaleString('fr-FR');
+        document.getElementById('skillBenchmarkLabel').textContent = `Benchmark actuel : ${benchmark.length} clubs récupérés · échantillon du pool observé`;
+
+        const chartMinimum = Math.floor(minimum / 100) * 100;
+        const chartMaximum = Math.ceil(maximum / 100) * 100;
+        const binSize = 100;
+        const binCount = Math.max(1, Math.round((chartMaximum - chartMinimum) / binSize));
+        const bins = Array.from({ length: binCount }, (_, index) => {
+          const low = chartMinimum + index * binSize;
+          const high = low + binSize;
+          return benchmark.filter((value) => value >= low && value < high).length;
+        });
+        const maxBin = Math.max(...bins, 1);
+
+        const chartWidth = 800;
+        const chartHeight = 180;
+        const left = 24;
+        const right = 776;
+        const top = 28;
+        const bottom = 154;
+        const chartRange = chartMaximum - chartMinimum;
+        const points = bins.map((count, index) => {
+          const binCenter = chartMinimum + (index + 0.5) * binSize;
+          const x = left + ((binCenter - chartMinimum) / chartRange) * (right - left);
+          const y = bottom - (count / maxBin) * (bottom - top);
+          return [x, y];
+        });
+
+        const smoothLine = points.reduce((path, point, index) => {
+          if (index === 0) return `M ${point[0].toFixed(1)} ${point[1].toFixed(1)}`;
+          const previous = points[index - 1];
+          const midX = (previous[0] + point[0]) / 2;
+          return `${path} C ${midX.toFixed(1)} ${previous[1].toFixed(1)}, ${midX.toFixed(1)} ${point[1].toFixed(1)}, ${point[0].toFixed(1)} ${point[1].toFixed(1)}`;
+        }, '');
+
+        const areaPath = `${smoothLine} L ${right} ${bottom} L ${left} ${bottom} Z`;
+        document.getElementById('skillArea').setAttribute('d', areaPath);
+        document.getElementById('skillLine').setAttribute('d', smoothLine);
+        document.getElementById('skillGridLine').setAttribute('d', `M ${left} ${bottom} L ${right} ${bottom}`);
+
+        const guides = document.getElementById('skillPercentileGuides');
+        const guideLabels = document.getElementById('skillPercentileLabels');
+        guides.innerHTML = '';
+        guideLabels.innerHTML = '';
+        const guideValues = [
+          ['P25', p25],
+          ['P50', p50],
+          ['P75', p75],
+          ['P90', p90],
+        ];
+        guideValues.forEach(([label, value]) => {
+          const guideX = left + Math.max(0, Math.min(1, (value - chartMinimum) / chartRange)) * (right - left);
+          const guide = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          guide.setAttribute('x1', guideX);
+          guide.setAttribute('x2', guideX);
+          guide.setAttribute('y1', '28');
+          guide.setAttribute('y2', '154');
+          guides.appendChild(guide);
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', guideX);
+          text.setAttribute('y', '170');
+          text.setAttribute('text-anchor', 'middle');
+          text.textContent = `${label} ${Math.round(value)}`;
+          guideLabels.appendChild(text);
+        });
+
+        const markerX = left + Math.max(0, Math.min(1, (rating - chartMinimum) / chartRange)) * (right - left);
+        const markerBinIndex = Math.max(0, Math.min(points.length - 1, Math.floor((rating - chartMinimum) / binSize)));
+        const markerY = points[markerBinIndex]?.[1] ?? bottom;
+        document.getElementById('skillMarkerLine').setAttribute('x1', markerX);
+        document.getElementById('skillMarkerLine').setAttribute('x2', markerX);
+        document.getElementById('skillMarkerDot').setAttribute('cx', markerX);
+        document.getElementById('skillMarkerDot').setAttribute('cy', markerY);
+
+        const label = document.getElementById('skillMarkerLabel');
+        label.setAttribute('x', markerX);
+        label.setAttribute('y', Math.max(12, markerY - 14));
+        label.setAttribute('text-anchor', markerX < 90 ? 'start' : markerX > 710 ? 'end' : 'middle');
+      } else {
+        document.getElementById('skillRatingStatus').textContent = 'Niveau technique EA disponible';
+        document.getElementById('skillBenchmarkLabel').textContent = 'Benchmark du pool encore indisponible.';
+      }
     }
 
     // --- RENDU DES 6 KPIs ---

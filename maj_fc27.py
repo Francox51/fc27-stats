@@ -1,4 +1,6 @@
+import argparse
 import csv
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import time
@@ -27,6 +29,8 @@ MATCHS_JSON = Path("matchs_fc27.json")
 JOUEURS_JSON = Path("joueurs_matchs_fc27.json")
 ADVERSAIRES_JOUEURS_JSON = Path("adversaires_joueurs_fc27.json")
 CLUB_PROFILES_JSON = Path("profils_clubs_fc27.json")
+BENCHMARK_MATCHS_JSON = Path("matchs_clubs_1000.json")
+BENCHMARK_SKILL_RATINGS_JSON = Path("skill_ratings_1000.json")
 
 MATCHS_CSV = Path("matchs_fc27.csv")
 JOUEURS_CSV = Path("joueurs_matchs_fc27.csv")
@@ -259,6 +263,57 @@ def refresh_club_profiles(
     return profiles
 
 
+def refresh_benchmark_skill_ratings(api: FC27API) -> dict:
+    benchmark_matches = load_json_list(BENCHMARK_MATCHS_JSON)
+    club_ids = {}
+    for match in benchmark_matches:
+        clubs = match.get("clubs") if isinstance(match, dict) else None
+        if not isinstance(clubs, dict):
+            continue
+        for club_id, club in clubs.items():
+            details = club.get("details") if isinstance(club, dict) else None
+            club_name = details.get("name") if isinstance(details, dict) else None
+            club_ids[str(club_id)] = str(club_name or club_id)
+
+    ratings = {}
+
+    def fetch_rating(club_id: str, club_name: str):
+        try:
+            stats = api.get_club_overall_stats(club_id)
+        except FC27APIError as exc:
+            return club_id, club_name, None, str(exc)
+
+        if stats:
+            skill_rating = stats[0].get("skillRating")
+            if skill_rating is not None:
+                return club_id, club_name, int(skill_rating), None
+        return club_id, club_name, None, "aucun skill rating renvoyé"
+
+    club_items = list(club_ids.items())
+    completed = 0
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        futures = {
+            executor.submit(fetch_rating, club_id, club_name): (club_id, club_name)
+            for club_id, club_name in club_items
+        }
+        for future in as_completed(futures):
+            club_id, club_name, skill_rating, error = future.result()
+            completed += 1
+            if skill_rating is not None:
+                ratings[club_id] = {
+                    "clubId": club_id,
+                    "clubName": club_name,
+                    "skillRating": skill_rating,
+                    "skillRatingUpdatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                }
+            if error:
+                print(f"[{completed}/{len(club_items)}] AVERTISSEMENT : {club_name} ({club_id}) : {error}")
+
+    with BENCHMARK_SKILL_RATINGS_JSON.open("w", encoding="utf-8") as f:
+        json.dump(ratings, f, indent=2, ensure_ascii=False)
+    return ratings
+
+
 def main():
     api = FC27API(platform=PLATFORM, timezone=TIMEZONE)
     club_id = CLUB_ID
@@ -367,4 +422,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Mettre a jour les statistiques FC 27")
+    parser.add_argument("--benchmark", action="store_true", help="Récupérer les skill ratings des clubs du fichier 1000 matchs")
+    args = parser.parse_args()
+
+    if args.benchmark:
+        benchmark_api = FC27API(platform=PLATFORM, timezone=TIMEZONE)
+        benchmark_ratings = refresh_benchmark_skill_ratings(benchmark_api)
+        print(f"Skill ratings benchmark enregistrés : {len(benchmark_ratings)}")
+    else:
+        main()
