@@ -210,9 +210,9 @@
   },
   "73986": {
     "clubId": "73986",
-    "skillRating": 1770,
-    "skillRatingUpdatedAt": "2026-12-16T23:08:29+00:00",
-    "divisionUpdatedAt": "2026-12-16T23:08:30+00:00",
+    "skillRating": 1743,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:22+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:23+00:00",
     "clubName": "Azertyteam",
     "seasonPromotions": 5,
     "seasonRelegations": 3,
@@ -1019,12 +1019,12 @@
   },
   "1251120": {
     "clubId": "1251120",
-    "skillRating": 1723,
-    "skillRatingUpdatedAt": "2026-12-13T22:57:16+00:00",
-    "divisionUpdatedAt": "2026-12-13T22:57:17+00:00",
+    "skillRating": 1638,
+    "skillRatingUpdatedAt": "2026-12-18T22:18:54+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:18:55+00:00",
     "currentDivision": 4,
-    "seasonPromotions": 2,
-    "seasonRelegations": 0,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
     "estimatedDivision": 3,
     "clubName": "Chien des bois"
   },
@@ -1291,5 +1291,93 @@
     "seasonRelegations": 0,
     "estimatedDivision": 2,
     "clubName": "GPC94"
+  },
+  "168300": {
+    "clubId": "168300",
+    "skillRating": 1721,
+    "skillRatingUpdatedAt": "2026-12-18T22:18:57+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:18:58+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 3,
+    "seasonRelegations": 1,
+    "estimatedDivision": 3,
+    "clubName": "Sensible Soccer"
+  },
+  "442871": {
+    "clubId": "442871",
+    "skillRating": 1706,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:00+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:01+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 1,
+    "seasonRelegations": 0,
+    "estimatedDivision": 4,
+    "clubName": "FC Baby Shower"
+  },
+  "1010429": {
+    "clubId": "1010429",
+    "skillRating": 1625,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:03+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:04+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 4,
+    "seasonRelegations": 2,
+    "estimatedDivision": 3,
+    "clubName": "Paris Bzlebarca"
+  },
+  "1330232": {
+    "clubId": "1330232",
+    "skillRating": 1789,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:06+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:07+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "waypssts"
+  },
+  "103033": {
+    "clubId": "103033",
+    "skillRating": 1756,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:10+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:11+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "Lens de France"
+  },
+  "16140": {
+    "clubId": "16140",
+    "skillRating": 1571,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:13+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:14+00:00",
+    "currentDivision": 5,
+    "seasonPromotions": 3,
+    "seasonRelegations": 2,
+    "estimatedDivision": 4,
+    "clubName": "La Quinta FC"
+  },
+  "2427017": {
+    "clubId": "2427017",
+    "skillRating": 1951,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:16+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:17+00:00",
+    "currentDivision": 3,
+    "seasonPromotions": 3,
+    "seasonRelegations": 0,
+    "estimatedDivision": 2,
+    "clubName": "Ze shield"
+  },
+  "79595": {
+    "clubId": "79595",
+    "skillRating": 1784,
+    "skillRatingUpdatedAt": "2026-12-18T22:19:19+00:00",
+    "divisionUpdatedAt": "2026-12-18T22:19:20+00:00",
+    "currentDivision": 4,
+    "seasonPromotions": 6,
+    "seasonRelegations": 4,
+    "estimatedDivision": 3,
+    "clubName": "Vaughan FC"
   }
 }
